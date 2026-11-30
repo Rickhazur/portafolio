@@ -1,0 +1,3 @@
+es-MX-DaliaNeural
+rate=-5%
+count=95

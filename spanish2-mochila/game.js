@@ -5,16 +5,19 @@
   "use strict";
 
   /* ---------- Content ---------- */
-  // 4 "un" + 4 "una" so "always un" scores at most 50 % in Clasifica.
+  // 5 "un" + 5 "una". Clasifica draws 8 with a 3+5 or 5+3 split (never 4/4),
+  // so a "count to 4" guess cannot beat chance.
   const ITEMS = [
     { id: "lapiz", word: "lápiz", art: "un", src: "assets/img/lapiz.webp", desc: "lápiz amarillo" },
     { id: "libro", word: "libro", art: "un", src: "assets/img/libro.webp", desc: "libro amarillo" },
     { id: "cuaderno", word: "cuaderno", art: "un", src: "assets/img/cuaderno.webp", desc: "cuaderno morado" },
     { id: "borrador", word: "borrador", art: "un", src: "assets/img/borrador.webp", desc: "borrador morado y rosado" },
+    { id: "sacapuntas", word: "sacapuntas", art: "un", src: "assets/img/sacapuntas.webp", desc: "sacapuntas verde azulado" },
     { id: "regla", word: "regla", art: "una", src: "assets/img/regla.webp", desc: "regla amarilla" },
     { id: "tijera", word: "tijera", art: "una", src: "assets/img/tijera.webp", desc: "tijera amarilla" },
     { id: "carpeta", word: "carpeta", art: "una", src: "assets/img/carpeta.webp", desc: "carpeta morada" },
-    { id: "cartuchera", word: "cartuchera", art: "una", src: "assets/img/cartuchera.webp", desc: "cartuchera morada" }
+    { id: "cartuchera", word: "cartuchera", art: "una", src: "assets/img/cartuchera.webp", desc: "cartuchera morada" },
+    { id: "tiza", word: "tiza", art: "una", src: "assets/img/tiza.webp", desc: "tiza verde azulada" }
   ];
   const byId = (id) => ITEMS.find((x) => x.id === id);
 
@@ -24,10 +27,11 @@
     { id: "empaca", name: "Empaca", say: "Escucha. Busca la cosa y elige el bolsillo un o una." },
     { id: "tienes", name: "¿Tienes…?", say: "Mira tu mochila. Elige la respuesta correcta." }
   ];
-  const ESCUCHA_N = 6;   // 3 un + 3 una
-  const EMPACA_N = 5;    // leaves 3 unpacked for "No" questions
-  const TIENES_N = 6;    // 3 yes + 3 no
-  const SCORED_TOTAL = ESCUCHA_N + ITEMS.length + EMPACA_N + TIENES_N; // 25
+  const ESCUCHA_N = 6;    // 3 un + 3 una
+  const CLASIFICA_N = 8;  // drawn from the 10-item bank
+  const EMPACA_N = 5;
+  const TIENES_N = 6;     // 3 yes + 3 no
+  const SCORED_TOTAL = ESCUCHA_N + CLASIFICA_N + EMPACA_N + TIENES_N; // 25
 
   /* ---------- State (one reset for everything) ---------- */
   const state = {};
@@ -43,8 +47,10 @@
       attempts: 0,
       firstTry: 0,
       scored: new Set(),
-      roundStats: ROUNDS.map(() => ({ ok: 0, total: 0 })),
+      roundStats: ROUNDS.map(() => ({ ok: 0, total: 0, pocketOk: 0, pocketTotal: 0, objectOk: 0, objectTotal: 0 })),
       missesByItem: {},
+      objectTried: new Set(),
+      pocketTried: new Set(),
       queue: [],
       qIndex: 0,
       missesThis: 0,
@@ -109,11 +115,8 @@
   const tengo = (it) => `Tengo ${withArt(it)}.`;
   const siTengo = (it) => `Sí, tengo ${withArt(it)}.`;
   const noTengo = (it) => `No, no tengo ${withArt(it)}.`;
-  const elLa = (it) => (it.art === "una" ? "la" : "el") + " " + it.word;
   const packLines = (it) => [`Busca: ${it.word}.`, "Elige el bolsillo un o una."];
   const packPrompt = (it) => `Busca: ${it.word}. Elige el bolsillo un o una.`;
-  const arrastralo = (it) => it.art === "una" ? "Arrástrala a la mochila." : "Arrástralo a la mochila.";
-  const eseNoEs = (it) => it.art === "una" ? "Esa no es." : "Ese no es.";
   const listSentence = (items) => {
     const parts = items.map(withArt);
     if (parts.length === 1) return parts[0];
@@ -192,8 +195,8 @@
   function sentenceParts(items) {
     const parts = ["En mi mochila tengo"];
     items.forEach((it, i) => {
-      if (items.length > 1 && i === items.length - 1) parts.push("y");
-      parts.push(withArt(it));
+      if (items.length > 1 && i === items.length - 1) parts.push("y " + withArt(it));
+      else parts.push(withArt(it));
     });
     return parts;
   }
@@ -201,18 +204,21 @@
   function speak(texts) {
     const list = (Array.isArray(texts) ? texts : [texts]).filter((t) => t && String(t).trim());
     if (list.length) speechLog.push(...list);
-    if (!prefs.voice || !list.length) return;
+    if (!prefs.voice || !list.length) return Promise.resolve(false);
     unlockAudio();
     stopSpeak();
     const tok = playToken;
-    const playList = (i) => {
-      if (tok !== playToken || i >= list.length) return;
-      playOne(list[i], tok).then((ok) => {
-        if (tok !== playToken) return;
-        if (i + 1 < list.length) playList(i + 1);
-      });
-    };
-    playList(0);
+    return new Promise((resolve) => {
+      const playList = (i) => {
+        if (tok !== playToken) { resolve(false); return; }
+        if (i >= list.length) { resolve(true); return; }
+        playOne(list[i], tok).then(() => {
+          if (tok !== playToken) { resolve(false); return; }
+          playList(i + 1);
+        });
+      };
+      playList(0);
+    });
   }
 
   function playOne(text, tok) {
@@ -222,17 +228,29 @@
         if (tok !== playToken) { resolve(false); return; }
         const a = new Audio(AUDIO_BASE + file);
         currentAudio = a;
+        let fellBack = false;
         const done = (ok) => {
           if (currentAudio === a) currentAudio = null;
           resolve(ok);
         };
+        const toWeb = () => {
+          if (fellBack) { done(false); return; }
+          fellBack = true;
+          speakWeb(text, tok).then(done);
+        };
         a.onended = () => done(true);
-        a.onerror = () => speakWeb(text, tok).then(done);
+        a.onerror = toWeb;
         const p = a.play();
-        if (p && p.catch) p.catch(() => speakWeb(text, tok).then(done));
+        if (p && p.catch) p.catch(toWeb);
       });
     }
     return speakWeb(text, tok);
+  }
+
+  function isSpeaking() {
+    if (currentAudio && !currentAudio.paused && !currentAudio.ended) return true;
+    if (window.speechSynthesis && window.speechSynthesis.speaking) return true;
+    return false;
   }
 
   function speakWeb(text, tok) {
@@ -440,6 +458,23 @@
     setBusy(true);
     setTimeout(() => { if (tok !== state.token) return; setBusy(false); fn(); }, reduceMotion ? Math.min(ms, 350) : ms);
   }
+  // Wait for a speak() promise (and a minimum pause), with a cap and a session token.
+  function afterAudio(speakPromise, minMs, fn, capMs) {
+    const tok = state.token;
+    setBusy(true);
+    const min = reduceMotion ? Math.min(minMs, 300) : minMs;
+    const cap = reduceMotion ? Math.min(capMs || 5000, 900) : (capMs || 5000);
+    const audio = Promise.race([
+      Promise.resolve(speakPromise).then(() => {}, () => {}),
+      new Promise((r) => setTimeout(r, cap))
+    ]);
+    const floor = new Promise((r) => setTimeout(r, min));
+    Promise.all([audio, floor]).then(() => {
+      if (tok !== state.token) return;
+      setBusy(false);
+      fn();
+    });
+  }
   function focusPrompt() {
     const p = stage.querySelector(".prompt") || stage.querySelector("#btn-start") || stage.querySelector("[data-testid='start-btn']");
     if (!p) return;
@@ -486,7 +521,7 @@
         </div>
         <div>
           <span class="badge">Escucha, clasifica y di</span>
-          <p class="lead" style="margin-top:14px">Practica <strong>un</strong> y <strong>una</strong> con ocho cosas de la escuela.</p>
+          <p class="lead" style="margin-top:14px">Practica <strong>un</strong> y <strong>una</strong> con diez cosas de la escuela.</p>
           <ol class="steps" aria-label="Las 4 rondas">
             <li><strong>1</strong> Escucha</li>
             <li><strong>2</strong> Un o una</li>
@@ -530,10 +565,10 @@
         <h2 class="prompt">${ROUNDS[i].name}</h2>
         <p class="lead" style="margin:0 auto">${ROUNDS[i].say}</p>
       </section>`;
-    speak(ROUNDS[i].say);
+    const uttered = speak(ROUNDS[i].say);
     announce(`Ronda ${i + 1}: ${ROUNDS[i].name}. ${ROUNDS[i].say}`);
     focusPrompt();
-    later(1100, () => [setupEscucha, setupClasifica, setupEmpaca, setupTienes][i]());
+    afterAudio(uttered, 700, () => [setupEscucha, setupClasifica, setupEmpaca, setupTienes][i]());
   }
 
   /* ---------- Round 1: Escucha (worked example: tags + colors visible) ---------- */
@@ -569,6 +604,7 @@
     $("btn-play").onclick = () => speak(escuchaLine(item));
     $("btn-instr").onclick = () => speak("Toca lo que oyes.");
     stage.querySelectorAll(".pic").forEach((el) => el.addEventListener("click", () => guessListen(el.dataset.id, el)));
+    bindRoving(stage.querySelector(".play-grid"), ".pic");
     say("Escucha y toca.", "idle");
     announce(`Pregunta ${state.qIndex + 1} de ${state.queue.length}. Pulsa Escucha y toca la foto.`);
     speak(escuchaLine(item));
@@ -588,10 +624,10 @@
       setFeedback(`¡Sí! ${tengo(item)}`, true);
       say("¡Muy bien!", "happy");
       announce(`Sí. ${tengo(item)}`);
-      speak(tengo(item));
+      const uttered = speak(tengo(item));
       state.qIndex += 1;
       state.missesThis = 0;
-      later(900, () => (state.qIndex >= state.queue.length ? roundDone(1) : drawEscucha()));
+      afterAudio(uttered, 400, () => (state.qIndex >= state.queue.length ? roundDone(1) : drawEscucha()));
     } else {
       state.missesThis += 1;
       score(key, false, item.id);
@@ -616,12 +652,14 @@
 
   /* ---------- Round 2: Clasifica (no hints) ---------- */
   function setupClasifica() {
-    state.tray = shuffle(ITEMS);
+    const un = shuffle(ITEMS.filter((x) => x.art === "un"));
+    const una = shuffle(ITEMS.filter((x) => x.art === "una"));
+    const nUna = Math.random() < 0.5 ? 3 : 5;
+    state.tray = shuffle(una.slice(0, nUna).concat(un.slice(0, CLASIFICA_N - nUna)));
     state.sorted = { un: [], una: [] };
-    setSay("Children drag each object to un or una. No labels on the cards now: they decide.");
+    setSay("Children drag each object to un or una. No labels on the cards now: they decide. The number of una items is 3 or 5, never 4.");
     drawSort();
     say("¿Un o una? Arrastra cada cosa.", "idle");
-    speak("Pon cada cosa con un o con una.");
   }
   function plainCard(it, extra) {
     return `<button type="button" class="item plain ${extra || ""}" data-id="${it.id}" aria-label="${it.word}. Pulsa para tomar.">
@@ -652,6 +690,7 @@
       </div>`;
     $("btn-instr").onclick = () => speak("Pon cada cosa con un o con una.");
     bindDrag(stage, onSortDrop);
+    bindRoving(stage.querySelector(".tray"), ".item");
     const next = $("btn-next");
     next.onclick = () => { if (state.busy || state.tray.length) return; next.disabled = true; sfx.tap(); beginRound(2); };
     focusPrompt();
@@ -734,6 +773,7 @@
     $("btn-play").onclick = () => speak(packLines(item));
     $("btn-instr").onclick = () => speak(packLines(item));
     bindDrag(stage, onPackDrop);
+    bindRoving(stage.querySelector(".tray"), ".item");
     say("¿Qué cosa? ¿Un o una?", "idle");
     announce(packPrompt(item));
     speak(packLines(item));
@@ -746,8 +786,21 @@
     if (!item || !pocket) return;
     const key = "p:" + state.qIndex;
     const card = stage.querySelector(`.tray .item[data-id="${id}"]`);
+    const rs = state.roundStats[state.round];
+    const mark = (setName, okField) => {
+      const tried = state[setName];
+      if (tried.has(key)) return;
+      tried.add(key);
+      if (!rs) return;
+      if (okField === "pocket") { rs.pocketTotal += 1; rs.pocketOk += 1; }
+      else if (okField === "pocket-miss") { rs.pocketTotal += 1; }
+      else if (okField === "object") { rs.objectTotal += 1; rs.objectOk += 1; }
+      else if (okField === "object-miss") { rs.objectTotal += 1; }
+    };
     if (id === item.id && pocket === item.art) {
       const tok = state.token;
+      mark("objectTried", "object");
+      mark("pocketTried", "pocket");
       score(key, state.missesThis === 0, item.id);
       state.missesThis = 0;
       setBusy(true);
@@ -755,7 +808,7 @@
       say("¡Adentro!", "happy");
       setFeedback(`¡Sí! ${tengo(item)}`, true);
       announce(`Sí. ${tengo(item)}`);
-      speak(tengo(item));
+      const uttered = speak(tengo(item));
       const bagEl = stage.querySelector(".bag-scene");
       flyArc(card, bagEl, item.src).then(() => {
         if (tok !== state.token) return;
@@ -765,11 +818,12 @@
         if (dropBag) dropBag.classList.add("catch");
         sfx.ok();
         const c = centerOf(bagEl); burst(c.x, c.y - 40, 22);
-        setBusy(false);
-        later(500, drawPack);
+        afterAudio(uttered, 300, drawPack);
       });
     } else {
       state.missesThis += 1;
+      if (id !== item.id) mark("objectTried", "object-miss");
+      else { mark("objectTried", "object"); mark("pocketTried", "pocket-miss"); }
       score(key, false, item.id);
       sfx.oops();
       flagWrong(card);
@@ -890,10 +944,10 @@
       setFeedback("¡Sí!", true);
       say("¡Correcto!", "happy");
       announce(o.text);
-      speak(o.text);
+      const uttered = speak(o.text);
       state.qIndex += 1;
       state.missesThis = 0;
-      later(1100, () => (state.qIndex >= state.questions.length ? roundDone(4) : drawTienes()));
+      afterAudio(uttered, 400, () => (state.qIndex >= state.questions.length ? roundDone(4) : drawTienes()));
     } else {
       state.missesThis += 1;
       score(key, false, q.item.id);
@@ -919,6 +973,21 @@
 
   /* ---------- Fiesta ---------- */
   function starsFor(rate) { return rate >= 0.9 ? 3 : rate >= 0.7 ? 2 : 1; }
+  function objectivesMet() {
+    const cl = state.roundStats[1] || { ok: 0, total: 0 };
+    const em = state.roundStats[2] || { pocketOk: 0, pocketTotal: 0 };
+    const ti = state.roundStats[3] || { ok: 0, total: 0 };
+    const es = state.roundStats[0] || { ok: 0, total: 0 };
+    const obj1cl = cl.ok >= 7 && cl.total >= 8;
+    const obj1em = (em.pocketOk || 0) >= 4 && (em.pocketTotal || 0) >= 5;
+    const obj1 = obj1cl && obj1em;
+    const obj2 = ti.ok >= 5 && ti.total >= 6;
+    return {
+      obj1, obj1cl, obj1em, obj2,
+      clasifica: cl, empacaPocket: { ok: em.pocketOk || 0, total: em.pocketTotal || 0 },
+      tienes: ti, escucha: es
+    };
+  }
   function beginFiesta() {
     setScreen("fiesta");
     state.round = 4;
@@ -952,10 +1021,18 @@
         </ul>
         <details class="teacher-panel" data-testid="teacher-panel">
           <summary>Para el docente</summary>
-          <ul>
-            ${ROUNDS.map((r, i) => `<li>${r.name}: ${state.roundStats[i].ok} de ${state.roundStats[i].total} a la primera</li>`).join("")}
-          </ul>
-          <p>${review.length ? "Palabras para repasar: " + review.join(", ") + "." : "Sin palabras para repasar."}</p>
+          ${(() => {
+            const o = objectivesMet();
+            const yn = (ok) => ok ? "cumplido" : "no cumplido";
+            const em = state.roundStats[2] || {};
+            return `<ul>
+              <li data-testid="obj-1">Objetivo 1 (un o una sin etiqueta): ${yn(o.obj1)}. Clasifica ${o.clasifica.ok} de ${o.clasifica.total} (umbral 7 de 8). Empaca, solo el bolsillo: ${o.empacaPocket.ok} de ${o.empacaPocket.total} (umbral 4 de 5). Objeto equivocado no cuenta en este objetivo (${em.objectOk || 0} de ${em.objectTotal || 0} a la primera).</li>
+              <li data-testid="obj-2">Objetivo 2 (frase completa): ${yn(o.obj2)}. ¿Tienes…? ${o.tienes.ok} de ${o.tienes.total} (umbral 5 de 6).</li>
+              <li data-testid="obj-escucha">Escucha (ejemplo resuelto, con etiquetas): ${o.escucha.ok} de ${o.escucha.total}. No entra en el criterio de logro.</li>
+              ${ROUNDS.map((r, i) => `<li>${r.name}: ${state.roundStats[i].ok} de ${state.roundStats[i].total} a la primera (estrellas; 90 % y 70 % son independientes de los umbrales ABCD).</li>`).join("")}
+            </ul>
+            <p>${review.length ? "Palabras para repasar: " + review.join(", ") + "." : "Sin palabras para repasar."}</p>`;
+          })()}
         </details>
       </section>`;
     $("btn-again").onclick = () => { if (state.busy) return; sfx.tap(); startGame(); };
@@ -975,6 +1052,31 @@
   }
 
   /* ---------- Drag, tap-tap and keyboard pick-and-place ---------- */
+  function bindRoving(container, itemSelector) {
+    if (!container) return;
+    const itemsOf = () => [...container.querySelectorAll(itemSelector)];
+    const items0 = itemsOf();
+    if (!items0.length) return;
+    items0.forEach((el, i) => { el.tabIndex = i === 0 ? 0 : -1; });
+    container.addEventListener("keydown", (e) => {
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) return;
+      const items = itemsOf();
+      const i = items.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      const style = window.getComputedStyle(container);
+      const cols = Math.max(1, style.gridTemplateColumns.split(" ").filter(Boolean).length);
+      let next = i;
+      if (e.key === "ArrowRight") next = (i + 1) % items.length;
+      else if (e.key === "ArrowLeft") next = (i - 1 + items.length) % items.length;
+      else if (e.key === "ArrowDown") next = Math.min(items.length - 1, i + cols);
+      else if (e.key === "ArrowUp") next = Math.max(0, i - cols);
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = items.length - 1;
+      items.forEach((el, j) => { el.tabIndex = j === next ? 0 : -1; });
+      items[next].focus();
+    });
+  }
   let ghost = null;
   let onDropFn = null;
   function bindDrag(root, onDrop) {
@@ -1027,7 +1129,7 @@
     const where = state.screen === "empaca" ? "un bolsillo" : "una caja";
     const it = byId(el.dataset.id);
     say(`Ahora elige ${where}.`, "idle");
-    announce(`Tomaste ${it ? elLa(it) : el.dataset.id}. Ve a ${where} y pulsa Enter.`);
+    announce(`Tomaste: ${it ? it.word : el.dataset.id}. Ve a ${where} y pulsa Enter.`);
     focusFirstTarget();
   }
   function pick(e, el) {
@@ -1066,7 +1168,7 @@
         const where = state.screen === "empaca" ? "un bolsillo" : "una caja";
         const it = byId(el.dataset.id);
         say(`Ahora toca ${where}.`, "idle");
-        announce(`Tomaste ${it ? elLa(it) : el.dataset.id}. Ahora toca ${where}.`);
+        announce(`Tomaste: ${it ? it.word : el.dataset.id}. Ahora toca ${where}.`);
         focusFirstTarget();
       }
     };
@@ -1123,7 +1225,7 @@
     reset, startScreen, startGame, beginRound, beginFiesta,
     hasVoice, hasRecorded, audioWillPlay, starsFor, guessListen, onSortDrop, onPackDrop, answerTienes,
     AUDIO_MANIFEST, allSpokenPhrases, sentenceParts, speak, unlockAudio, stopSpeak,
-    tienesOptions, packPrompt, packLines, elLa, speechLog,
+    tienesOptions, packPrompt, packLines, speechLog, isSpeaking, afterAudio, objectivesMet, CLASIFICA_N, setupTienes, setupClasifica,
     clearSpeechLog() { speechLog.length = 0; },
     clearFx, focusPrompt, focusFirstTarget,
     // jump straight into a round for previews/tests (skips the splash).

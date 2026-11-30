@@ -20,40 +20,43 @@ Abre `index.html` en el navegador, o la versión publicada en GitHub Pages. No h
 
 Las estrellas cuentan solo los aciertos a la primera. Si te equivocas, puedes corregir y seguir, pero esa estrella ya no suma.
 
-**Pizarra** agranda el texto y los objetivos para proyectar. **Voz** reproduce grabaciones en español latinoamericano (voz Dalia, es-MX-DaliaNeural, un poco más despacio). Si un archivo no carga, el juego intenta la voz del dispositivo. Si la voz está apagada o no hay audio, aparece la palabra escrita. **Sonidos** son efectos hechos en el navegador.
+**Pizarra** agranda el texto y los objetivos para proyectar. **Voz** reproduce grabaciones en español mexicano de una voz neuronal (es-MX-DaliaNeural, un poco más despacio, tasa -5 %). Los archivos se generaron con la herramienta de código abierto edge-tts, que llama al servicio Read Aloud de Microsoft Edge. No hay una licencia comercial documentada para redistribuir ese audio; esta muestra se publica como prototipo, no como producto final con voz licenciada. Si un archivo no carga, el juego intenta la voz del dispositivo (una sola vez por clip). Si la voz está apagada o no hay audio, aparece la palabra escrita. **Sonidos** son efectos hechos en el navegador.
 
-En la pantalla final, **Para el docente** (un panel que se abre y se cierra) muestra los aciertos por ronda y las palabras para repasar. No hace falta activar Pizarra para verlo.
+En la pantalla final, **Para el docente** (un panel que se abre y se cierra) muestra si se cumplió cada objetivo ABCD, los aciertos por ronda y las palabras para repasar. No hace falta activar Pizarra para verlo.
 
 `window.Juego` es un gancho para las pruebas automatizadas (`tests/check.py`). No se muestra en la pantalla.
 
 ## Objetivos de aprendizaje (ABCD)
 
-1. Dado un objeto escolar ilustrado, sin etiqueta en la ficha, el alumno de la Unidad 2 elige el artículo **un** o **una** correcto en al menos 7 de 8 casos en Clasifica y en al menos 4 de 5 al empacar.
+1. Dado un objeto escolar ilustrado, sin etiqueta en la ficha, el alumno de la Unidad 2 elige el artículo **un** o **una** correcto en al menos 7 de 8 casos en Clasifica y, al empacar, en al menos 4 de 5 **soltadas en el bolsillo** (el error de elegir otra cosa se registra aparte y no cuenta en este objetivo).
 2. Dada la mochila que el mismo alumno empacó, elige la frase completa (Sí o No, y un o una) en al menos 5 de 6 preguntas de ¿Tienes...?
-3. Tras oír una frase como "¿Qué hay en mi mochila? ¡Un lápiz!", toca la ilustración correcta en al menos 5 de 6 turnos de Escucha (ejemplo resuelto, con etiquetas a la vista).
+3. Tras oír una frase como "¿Qué hay en mi mochila? ¡Un lápiz!", toca la ilustración correcta en al menos 5 de 6 turnos de Escucha. Esta ronda es un ejemplo resuelto, con etiquetas a la vista, y **no entra en el criterio de logro**.
 
-Las estrellas miden solo el acierto a la primera, no la participación.
+Las estrellas miden el acierto a la primera de los 25 ítems (90 % = 3 estrellas, 70 % = 2). Ese umbral de las estrellas es independiente de los criterios ABCD.
 
 ## Nivel de Miller
 
-- Escucha, Clasifica, Empaca y ¿Tienes...? evalúan **knows how** (reconocer y elegir un o una, y sí o no).
-- El paso "¡Ahora dilo tú!" / "¡Lo dije!" es **shows how** autoinformado: el alumno dice la frase en voz alta, pero esa producción no se puntúa.
+- Clasifica, Empaca y ¿Tienes...? evalúan **knows how** (reconocer y elegir un o una, y sí o no). Escucha es un ejemplo resuelto de la misma habilidad.
+- El paso "¡Ahora dilo tú!" / "¡Lo dije!" es producción oral practicada, no evaluada. Llegaría a **shows how** si el docente la observara con una rúbrica; el toque solo deja un autoinforme.
 
 ## Tabla objetivo, ronda y evidencia
 
 | Objetivo | Rondas de práctica | Evaluación en la misma partida | Evidencia |
 |---|---|---|---|
-| 1. Elegir un o una sin etiqueta | Clasifica (8), Empaca (5) | Los aciertos a la primera de esas dos rondas | `roundStats` de Clasifica y Empaca |
-| 2. Elegir la frase completa (Sí/No + artículo) | ¿Tienes...? (6), sobre la mochila empacada | Aciertos a la primera en ¿Tienes...? | `roundStats` de ¿Tienes...? |
-| 3. Tocar lo que se oye | Escucha (6), con etiquetas | Aciertos a la primera en Escucha | `roundStats` de Escucha |
-| Producción oral | "¡Lo dije!" después de empacar | No se puntúa (autoinforme) | El toque de "¡Lo dije!" |
+| 1. Elegir un o una sin etiqueta | Clasifica (8 de un banco de 10, con 3 o 5 "una") y Empaca (5) | Clasifica a la primera (7 de 8) y, en Empaca, solo el primer intento de bolsillo (4 de 5). Un objeto equivocado no cuenta aquí. | `roundStats` de Clasifica (`ok`/`total`) y Empaca (`pocketOk`/`pocketTotal`) |
+| 2. Elegir la frase completa (Sí/No + artículo) | ¿Tienes...? (6), sobre la mochila empacada | Aciertos a la primera en ¿Tienes...? (5 de 6) | `roundStats` de ¿Tienes...? |
+| Escucha (ejemplo, no es de logro) | Escucha (6), con etiquetas | Se registra, pero no entra en el `success` | `roundStats` de Escucha |
+| Producción oral | "¡Lo dije!" después de empacar | No se puntúa (autoinforme) | Statement `attempted` del toque (ver plan xAPI) |
 
 ## Plan xAPI (declarado, no implementado en esta muestra)
 
+Actividad: `https://torreslearning.example/xapi/activities/spanish2-mochila`.
+
 Si se conecta un LRS, el juego enviaría:
 
-- `answered` por cada ítem puntuable (25 en total: 6 Escucha, 8 Clasifica, 5 Empaca, 6 ¿Tienes...?), con `result.success` (acierto a la primera) y extensiones de ronda e ítem (`https://torreslearning.example/xapi/round`, `https://torreslearning.example/xapi/item`).
-- `completed` al terminar, con `result.score` igual a aciertos a la primera / 25, y `result.success` verdadero cuando se cumplen los tres umbrales ABCD (7/8, 4/5 y 5/6, más 5/6 en Escucha).
+- `http://adlnet.gov/expapi/verbs/answered` por cada ítem puntuable (25 en total: 6 Escucha, 8 Clasifica, 5 Empaca, 6 ¿Tienes...?), con `result.success` (acierto a la primera), `result.response` (opción elegida y tipo de error: `article`, `polarity` u `object`) y extensiones de ronda e ítem (`https://torreslearning.example/xapi/round`, `https://torreslearning.example/xapi/item`).
+- `http://adlnet.gov/expapi/verbs/attempted` al tocar "¡Lo dije!", con la extensión `https://torreslearning.example/xapi/self-reported` en verdadero y la frase modelo en `result.response`. No puntúa ni entra en el `success`.
+- `http://adlnet.gov/expapi/verbs/completed` al terminar, con `result.score.scaled` (aciertos a la primera / 25, de 0 a 1), `result.score.raw`, `result.score.min` (0) y `result.score.max` (25). `result.success` es verdadero solo si se cumplen los objetivos 1 y 2 (7 de 8 en Clasifica, 4 de 5 bolsillos en Empaca, 5 de 6 en ¿Tienes...?). Escucha no entra en ese `success` porque es un ejemplo resuelto.
 
 No se envían statements en esta muestra.
 

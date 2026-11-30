@@ -645,8 +645,9 @@ body.teacher .celebrate .stars { font-size: 2.1rem; }
 body.teacher .celebrate .full-sentence { font-size: 1.15rem; }
 body.teacher .celebrate .lead { font-size: 1.05rem; }
 body.teacher .recap { gap: 6px; }
-body.teacher .recap figure { width: 92px; padding: 4px; }
-body.teacher .recap img { width: 48px; height: 48px; }
+body.teacher .recap figure { width: 78px; padding: 3px; }
+body.teacher .recap img { width: 40px; height: 40px; }
+body.teacher .recap figcaption { font-size: 0.75rem; }
 body.teacher .teacher-panel { max-width: min(100%, 72ch); font-size: 1rem; padding: 4px 14px; }
 
 @media (max-width: 900px) {
@@ -697,33 +698,63 @@ body.teacher .teacher-panel { max-width: min(100%, 72ch); font-size: 1rem; paddi
 }
 
 @media (max-width: 520px) {
+  .kicker { display: none; }
   .top {
-    grid-template-columns: 1fr;
-    grid-template-areas: "kicker" "title" "actions";
-    gap: 4px;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "title actions";
+    gap: 2px 8px;
+    padding: 4px 10px 2px;
   }
-  .title { font-size: 1.35rem; }
-  .top-actions { justify-content: flex-start; }
-  .icon-btn { min-height: 44px; padding: 0 12px; font-size: 0.9rem; }
-  .pack-shot img, .drop-bag img.bag { max-height: 16vh; }
-  .ask-bag img.bag { max-height: 64px; }
-  .celebrate .pack-shot { display: none; }
-  .celebrate .lead { display: none; }
-  .recap figure { width: calc(33.33% - 8px); }
-  .recap img { width: 52px; height: 52px; }
-  .choice { min-width: 42%; }
-  .voice-banner { font-size: 0.82rem; padding: 6px 10px; margin: 0 16px 6px; }
-  .map .step { font-size: 0.78rem; padding: 3px 8px; min-height: 28px; }
-  .mascot svg { width: 52px; height: 60px; }
-  .bubble { font-size: 0.88rem; padding: 6px 8px; }
-  .choice.answer { font-size: 1.0rem; min-height: 44px; padding: 6px 10px; }
-  .pocket { min-height: 56px; padding: 28px 6px 6px; }
-  .prompt { font-size: 1.15rem; }
-  .ask-pic { width: 52px; height: 52px; }
+  .title { font-size: 1.05rem; line-height: 1.15; }
+  .top-actions { justify-content: flex-end; gap: 4px; }
+  .icon-btn { min-height: 36px; min-width: 36px; padding: 0 8px; font-size: 0.78rem; }
+  .map { padding: 2px 10px 2px; gap: 4px; flex-wrap: nowrap; overflow: hidden; }
+  .map .step { font-size: 0; letter-spacing: 0; padding: 2px 5px; min-height: 24px; }
+  .map .num { font-size: 0.78rem; width: 20px; height: 20px; margin: 0; }
+  .progress { padding: 0 10px 2px; }
+  .score { font-size: 0.8rem; }
+  .voice-banner { font-size: 0.78rem; padding: 4px 8px; margin: 0 10px 4px; }
+  body[data-screen="escucha"] .guide,
+  body[data-screen="clasifica"] .guide,
+  body[data-screen="empaca"] .guide,
   body[data-screen="tienes"] .guide { display: none; }
   body[data-screen="tienes"] .teacher-say { display: none; }
+  .play-shell { padding: 0 10px 8px; }
+  .stage { gap: 6px; }
+  .play-grid, .tray { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pic, .item { min-height: 76px; padding: 4px 2px 4px; border-width: 3px; border-radius: 14px; }
+  .pic img, .item img { max-height: 48px; }
+  .tag { font-size: 0.7rem; padding: 1px 5px; top: 4px; left: 4px; }
+  .prompt { font-size: 1.05rem; }
+  .prompt-row { gap: 6px; }
+  .speak-btn { min-height: 36px; min-width: 36px; }
+  .pack-shot img, .drop-bag img.bag { max-height: 72px; }
+  .ask-bag img.bag { max-height: 56px; }
+  .celebrate .pack-shot { display: none; }
+  .celebrate .lead { display: none; }
+  .recap { gap: 6px; }
+  .recap figure { width: calc(20% - 6px); padding: 4px 2px; }
+  .recap img { width: 36px; height: 36px; }
+  .recap figcaption { font-size: 0.68rem; }
+  .choice { min-width: 42%; }
+  .choice.answer { font-size: 1.0rem; min-height: 44px; padding: 6px 10px; }
+  .pocket { min-height: 44px; padding: 22px 4px 4px; }
+  .basket { padding: 28px 6px 6px; min-height: 0; }
+  .basket .item { width: 52px; min-height: 52px; }
+  .basket .item img { max-height: 32px; }
+  .baskets { gap: 8px; }
+  .sort-wrap { gap: 8px; }
+  .pack-grid { gap: 6px; }
+  .drop-bag, .ask-bag { min-height: 0; padding: 4px 8px; border-radius: 18px; border-width: 3px; }
+  .pockets { margin-top: 4px; }
+  .packed-in .item, .inside .mini { width: 36px; min-height: 36px; padding: 2px; }
+  .packed-in .item img, .inside .mini img { max-height: 28px; }
+  .count { font-size: 0.8rem; }
+  .actions { gap: 6px; }
+  .btn { font-size: 1rem; }
+  .ask-pic { width: 44px; height: 44px; }
+  .feedback { font-size: 0.95rem; }
 }
-
 
 @media (max-height: 820px) {
   .top { padding: 8px 20px 4px; }
