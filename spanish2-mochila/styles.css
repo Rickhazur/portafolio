@@ -315,6 +315,12 @@ body.is-busy .stage { pointer-events: none; }
   gap: 10px;
   flex-wrap: wrap;
 }
+.prompt:focus { outline: none; }
+.prompt:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
 .prompt {
   font-size: clamp(1.45rem, 3.4vw, 2.2rem);
   font-weight: 800;
@@ -390,7 +396,7 @@ body.is-busy .stage { pointer-events: none; }
   text-align: center;
 }
 .tag.una { background: var(--green); }
-.pic[aria-disabled="true"], .item[aria-disabled="true"] { opacity: 0.45; }
+.pic[aria-disabled="true"], .item[aria-disabled="true"], .choice[aria-disabled="true"] { opacity: 0.45; }
 .pic.correct, .item.correct {
   box-shadow: 0 0 0 4px var(--ink);
   border-color: var(--violet);
@@ -604,7 +610,6 @@ body.is-busy .stage { pointer-events: none; }
 .choice.answer { width: 100%; text-align: left; font-size: 1.2rem; min-height: calc(var(--target) + 8px); }
 .choice.answer.correct { box-shadow: 0 0 0 4px var(--ink); border-color: var(--green); }
 .teacher-panel { text-align: left; background: var(--white); border: 3px solid var(--line-strong); border-radius: 16px; padding: 8px 16px; width: 100%; max-width: 46ch; color: var(--ink); }
-body:not(.teacher) .teacher-panel { display: none; }
 .star { display: inline-block; }
 .star.on { color: var(--star); }
 .star.off { color: var(--line-strong); }
@@ -632,6 +637,17 @@ body.teacher .inside .mini, body.teacher .packed-in .item { width: 120px; min-he
 body.teacher .inside .mini img, body.teacher .packed-in .item img { max-height: 80px; }
 body.teacher .play-shell { max-width: calc(var(--max) + 220px); }
 body.teacher .bubble { font-size: 1.15rem; }
+body.teacher .celebrate { gap: 6px; max-width: 1400px; }
+body.teacher .celebrate .pack-shot { padding: 0; width: min(100%, 150px); min-height: 0; }
+body.teacher .celebrate .pack-shot img { max-height: 88px; }
+body.teacher .celebrate .prompt { font-size: clamp(1.3rem, 1.8vw, 1.85rem); }
+body.teacher .celebrate .stars { font-size: 2.1rem; }
+body.teacher .celebrate .full-sentence { font-size: 1.15rem; }
+body.teacher .celebrate .lead { font-size: 1.05rem; }
+body.teacher .recap { gap: 6px; }
+body.teacher .recap figure { width: 92px; padding: 4px; }
+body.teacher .recap img { width: 48px; height: 48px; }
+body.teacher .teacher-panel { max-width: min(100%, 72ch); font-size: 1rem; padding: 4px 14px; }
 
 @media (max-width: 900px) {
   .play-grid, .tray { grid-template-columns: repeat(3, 1fr); }
@@ -649,7 +665,33 @@ body.teacher .bubble { font-size: 1.15rem; }
   .map { padding: 4px 16px 8px; }
   .drop-bag img.bag, .ask-bag img.bag { max-height: 24vh; }
   .ask-grid { display: flex; flex-direction: column; }
-  .ask-side { order: -1; }
+  .ask-bag {
+    min-height: 0;
+    padding: 6px 10px;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 20px;
+  }
+  .ask-bag .bag-scene {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: flex-start;
+    place-items: unset;
+  }
+  .ask-bag img.bag { max-height: 64px; }
+  .ask-bag .inside {
+    position: static;
+    transform: none;
+    width: auto;
+    left: auto;
+    top: auto;
+    flex-wrap: nowrap;
+  }
+  .ask-bag .inside .mini { width: 48px; min-height: 48px; padding: 2px; }
+  .ask-bag .inside .mini img { max-height: 36px; }
 
   .voice-banner, .teacher-say, .progress { margin-left: 16px; margin-right: 16px; }
 }
@@ -663,7 +705,8 @@ body.teacher .bubble { font-size: 1.15rem; }
   .title { font-size: 1.35rem; }
   .top-actions { justify-content: flex-start; }
   .icon-btn { min-height: 44px; padding: 0 12px; font-size: 0.9rem; }
-  .pack-shot img, .drop-bag img.bag, .ask-bag img.bag { max-height: 16vh; }
+  .pack-shot img, .drop-bag img.bag { max-height: 16vh; }
+  .ask-bag img.bag { max-height: 64px; }
   .celebrate .pack-shot { display: none; }
   .celebrate .lead { display: none; }
   .recap figure { width: calc(33.33% - 8px); }
@@ -673,10 +716,14 @@ body.teacher .bubble { font-size: 1.15rem; }
   .map .step { font-size: 0.78rem; padding: 3px 8px; min-height: 28px; }
   .mascot svg { width: 52px; height: 60px; }
   .bubble { font-size: 0.88rem; padding: 6px 8px; }
-  .choice.answer { font-size: 1.05rem; min-height: 48px; padding: 8px 12px; }
+  .choice.answer { font-size: 1.0rem; min-height: 44px; padding: 6px 10px; }
   .pocket { min-height: 56px; padding: 28px 6px 6px; }
-  .prompt { font-size: 1.2rem; }
+  .prompt { font-size: 1.15rem; }
+  .ask-pic { width: 52px; height: 52px; }
+  body[data-screen="tienes"] .guide { display: none; }
+  body[data-screen="tienes"] .teacher-say { display: none; }
 }
+
 
 @media (max-height: 820px) {
   .top { padding: 8px 20px 4px; }
