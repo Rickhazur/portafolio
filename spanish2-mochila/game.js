@@ -5,19 +5,20 @@
   "use strict";
 
   /* ---------- Content ---------- */
-  // 5 "un" + 5 "una". Clasifica draws 8 with a 3+5 or 5+3 split (never 4/4),
-  // so a "count to 4" guess cannot beat chance.
+  // 6 "un" + 6 "una". Clasifica draws 10 with 4, 5 or 6 "una" (40-60%).
   const ITEMS = [
     { id: "lapiz", word: "lápiz", art: "un", src: "assets/img/lapiz.webp", desc: "lápiz amarillo" },
     { id: "libro", word: "libro", art: "un", src: "assets/img/libro.webp", desc: "libro amarillo" },
     { id: "cuaderno", word: "cuaderno", art: "un", src: "assets/img/cuaderno.webp", desc: "cuaderno morado" },
     { id: "borrador", word: "borrador", art: "un", src: "assets/img/borrador.webp", desc: "borrador morado y rosado" },
-    { id: "sacapuntas", word: "sacapuntas", art: "un", src: "assets/img/sacapuntas.webp", desc: "sacapuntas verde azulado" },
+    { id: "sacapuntas", word: "sacapuntas", art: "un", src: "assets/img/sacapuntas.webp", desc: "sacapuntas de metal rojo y plata" },
+    { id: "marcador", word: "marcador", art: "un", src: "assets/img/marcador.webp", desc: "marcador rojo" },
     { id: "regla", word: "regla", art: "una", src: "assets/img/regla.webp", desc: "regla amarilla" },
     { id: "tijera", word: "tijera", art: "una", src: "assets/img/tijera.webp", desc: "tijera amarilla" },
     { id: "carpeta", word: "carpeta", art: "una", src: "assets/img/carpeta.webp", desc: "carpeta morada" },
     { id: "cartuchera", word: "cartuchera", art: "una", src: "assets/img/cartuchera.webp", desc: "cartuchera morada" },
-    { id: "tiza", word: "tiza", art: "una", src: "assets/img/tiza.webp", desc: "tiza verde azulada" }
+    { id: "tiza", word: "tiza", art: "una", src: "assets/img/tiza.webp", desc: "una tiza blanca" },
+    { id: "grapadora", word: "grapadora", art: "una", src: "assets/img/grapadora.webp", desc: "grapadora de metal" }
   ];
   const byId = (id) => ITEMS.find((x) => x.id === id);
 
@@ -28,10 +29,10 @@
     { id: "tienes", name: "¿Tienes…?", say: "Mira tu mochila. Elige la respuesta correcta." }
   ];
   const ESCUCHA_N = 6;    // 3 un + 3 una
-  const CLASIFICA_N = 8;  // drawn from the 10-item bank
+  const CLASIFICA_N = 10; // drawn from the 12-item bank
   const EMPACA_N = 5;
   const TIENES_N = 6;     // 3 yes + 3 no
-  const SCORED_TOTAL = ESCUCHA_N + CLASIFICA_N + EMPACA_N + TIENES_N; // 25
+  const SCORED_TOTAL = ESCUCHA_N + CLASIFICA_N + EMPACA_N + TIENES_N; // 27
 
   /* ---------- State (one reset for everything) ---------- */
   const state = {};
@@ -201,6 +202,27 @@
     return parts;
   }
 
+  let playingResolvers = [];
+  function notifyAudioPlaying() {
+    const rs = playingResolvers.splice(0);
+    rs.forEach((fn) => fn(true));
+  }
+  function waitForAudioPlaying(ms) {
+    if (currentAudio && !currentAudio.paused && !currentAudio.ended) return Promise.resolve(true);
+    if (window.speechSynthesis && window.speechSynthesis.speaking) return Promise.resolve(true);
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = (v) => { if (settled) return; settled = true; resolve(v); };
+      const wrapped = (v) => { clearTimeout(t); finish(v); };
+      const t = setTimeout(() => {
+        const i = playingResolvers.indexOf(wrapped);
+        if (i >= 0) playingResolvers.splice(i, 1);
+        finish(false);
+      }, ms);
+      playingResolvers.push(wrapped);
+    });
+  }
+
   function speak(texts) {
     const list = (Array.isArray(texts) ? texts : [texts]).filter((t) => t && String(t).trim());
     if (list.length) speechLog.push(...list);
@@ -239,6 +261,7 @@
           speakWeb(text, tok).then(done);
         };
         a.onended = () => done(true);
+        a.onplaying = notifyAudioPlaying;
         a.onerror = toWeb;
         const p = a.play();
         if (p && p.catch) p.catch(toWeb);
@@ -261,6 +284,7 @@
       u.voice = esVoice;
       u.lang = esVoice.lang || "es-MX";
       u.rate = 0.88;
+      u.onstart = notifyAudioPlaying;
       u.onend = () => resolve(true);
       u.onerror = () => resolve(false);
       window.speechSynthesis.speak(u);
@@ -463,11 +487,17 @@
     const tok = state.token;
     setBusy(true);
     const min = reduceMotion ? Math.min(minMs, 300) : minMs;
-    const cap = reduceMotion ? Math.min(capMs || 5000, 900) : (capMs || 5000);
-    const audio = Promise.race([
-      Promise.resolve(speakPromise).then(() => {}, () => {}),
-      new Promise((r) => setTimeout(r, cap))
-    ]);
+    const cap = capMs || 5000;
+    const finished = Promise.resolve(speakPromise).then(() => {}, () => {});
+    const audio = new Promise((resolve) => {
+      let done = false;
+      const end = () => { if (!done) { done = true; resolve(); } };
+      finished.then(end);
+      waitForAudioPlaying(cap).then((didPlay) => {
+        if (!didPlay) end();
+        else setTimeout(end, cap);
+      });
+    });
     const floor = new Promise((r) => setTimeout(r, min));
     Promise.all([audio, floor]).then(() => {
       if (tok !== state.token) return;
@@ -521,7 +551,7 @@
         </div>
         <div>
           <span class="badge">Escucha, clasifica y di</span>
-          <p class="lead" style="margin-top:14px">Practica <strong>un</strong> y <strong>una</strong> con diez cosas de la escuela.</p>
+          <p class="lead" style="margin-top:14px">Practica <strong>un</strong> y <strong>una</strong> con doce cosas de la escuela.</p>
           <ol class="steps" aria-label="Las 4 rondas">
             <li><strong>1</strong> Escucha</li>
             <li><strong>2</strong> Un o una</li>
@@ -654,10 +684,10 @@
   function setupClasifica() {
     const un = shuffle(ITEMS.filter((x) => x.art === "un"));
     const una = shuffle(ITEMS.filter((x) => x.art === "una"));
-    const nUna = Math.random() < 0.5 ? 3 : 5;
+    const nUna = [4, 5, 6][Math.floor(Math.random() * 3)];
     state.tray = shuffle(una.slice(0, nUna).concat(un.slice(0, CLASIFICA_N - nUna)));
     state.sorted = { un: [], una: [] };
-    setSay("Children drag each object to un or una. No labels on the cards now: they decide. The number of una items is 3 or 5, never 4.");
+    setSay("Children drag each object to un or una. No labels on the cards now: they decide. Of 10 cards, 4, 5 or 6 are una (40-60%).");
     drawSort();
     say("¿Un o una? Arrastra cada cosa.", "idle");
   }
@@ -978,7 +1008,7 @@
     const em = state.roundStats[2] || { pocketOk: 0, pocketTotal: 0 };
     const ti = state.roundStats[3] || { ok: 0, total: 0 };
     const es = state.roundStats[0] || { ok: 0, total: 0 };
-    const obj1cl = cl.ok >= 7 && cl.total >= 8;
+    const obj1cl = cl.ok >= 9 && cl.total >= 10;
     const obj1em = (em.pocketOk || 0) >= 4 && (em.pocketTotal || 0) >= 5;
     const obj1 = obj1cl && obj1em;
     const obj2 = ti.ok >= 5 && ti.total >= 6;
@@ -1026,7 +1056,7 @@
             const yn = (ok) => ok ? "cumplido" : "no cumplido";
             const em = state.roundStats[2] || {};
             return `<ul>
-              <li data-testid="obj-1">Objetivo 1 (un o una sin etiqueta): ${yn(o.obj1)}. Clasifica ${o.clasifica.ok} de ${o.clasifica.total} (umbral 7 de 8). Empaca, solo el bolsillo: ${o.empacaPocket.ok} de ${o.empacaPocket.total} (umbral 4 de 5). Objeto equivocado no cuenta en este objetivo (${em.objectOk || 0} de ${em.objectTotal || 0} a la primera).</li>
+              <li data-testid="obj-1">Objetivo 1 (un o una sin etiqueta): ${yn(o.obj1)}. Clasifica ${o.clasifica.ok} de ${o.clasifica.total} (umbral 9 de 10). Empaca, solo el bolsillo: ${o.empacaPocket.ok} de ${o.empacaPocket.total} (umbral 4 de 5). Objeto equivocado no cuenta en este objetivo (${em.objectOk || 0} de ${em.objectTotal || 0} a la primera).</li>
               <li data-testid="obj-2">Objetivo 2 (frase completa): ${yn(o.obj2)}. ¿Tienes…? ${o.tienes.ok} de ${o.tienes.total} (umbral 5 de 6).</li>
               <li data-testid="obj-escucha">Escucha (ejemplo resuelto, con etiquetas): ${o.escucha.ok} de ${o.escucha.total}. No entra en el criterio de logro.</li>
               ${ROUNDS.map((r, i) => `<li>${r.name}: ${state.roundStats[i].ok} de ${state.roundStats[i].total} a la primera (estrellas; 90 % y 70 % son independientes de los umbrales ABCD).</li>`).join("")}

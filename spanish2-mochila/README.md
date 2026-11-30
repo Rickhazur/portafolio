@@ -9,6 +9,8 @@ Abre `index.html` en el navegador, o la versión publicada en GitHub Pages. No h
 - **borrador** (Colombia y gran parte de América Latina). En México también se dice **goma**.
 - **tijera** (singular, habitual en varios países). En otros lugares es más común **las tijeras**.
 - **cartuchera** (Colombia, Argentina y otros). En México se usa más **estuche**.
+- **sacapuntas**. En Colombia también se dice **tajalápiz**. En otros países, **afilalápiz**.
+- **tiza**. En México se usa más **gis**.
 
 ## Cómo se juega
 
@@ -28,11 +30,11 @@ En la pantalla final, **Para el docente** (un panel que se abre y se cierra) mue
 
 ## Objetivos de aprendizaje (ABCD)
 
-1. Dado un objeto escolar ilustrado, sin etiqueta en la ficha, el alumno de la Unidad 2 elige el artículo **un** o **una** correcto en al menos 7 de 8 casos en Clasifica y, al empacar, en al menos 4 de 5 **soltadas en el bolsillo** (el error de elegir otra cosa se registra aparte y no cuenta en este objetivo).
+1. Dado un objeto escolar ilustrado, sin etiqueta en la ficha, el alumno de 2.º de primaria (niños de 7 a 9 años, Year 2), Spanish 2, elige el artículo **un** o **una** correcto en al menos 9 de 10 casos en Clasifica y, al empacar, en al menos 4 de 5 **soltadas en el bolsillo** (el error de elegir otra cosa se registra aparte y no cuenta en este objetivo).
 2. Dada la mochila que el mismo alumno empacó, elige la frase completa (Sí o No, y un o una) en al menos 5 de 6 preguntas de ¿Tienes...?
 3. Tras oír una frase como "¿Qué hay en mi mochila? ¡Un lápiz!", toca la ilustración correcta en al menos 5 de 6 turnos de Escucha. Esta ronda es un ejemplo resuelto, con etiquetas a la vista, y **no entra en el criterio de logro**.
 
-Las estrellas miden el acierto a la primera de los 25 ítems (90 % = 3 estrellas, 70 % = 2). Ese umbral de las estrellas es independiente de los criterios ABCD.
+Las estrellas miden el acierto a la primera de los 27 ítems (90 % = 3 estrellas, 70 % = 2). Ese umbral de las estrellas es independiente de los criterios ABCD.
 
 ## Nivel de Miller
 
@@ -43,7 +45,7 @@ Las estrellas miden el acierto a la primera de los 25 ítems (90 % = 3 estrellas
 
 | Objetivo | Rondas de práctica | Evaluación en la misma partida | Evidencia |
 |---|---|---|---|
-| 1. Elegir un o una sin etiqueta | Clasifica (8 de un banco de 10, con 3 o 5 "una") y Empaca (5) | Clasifica a la primera (7 de 8) y, en Empaca, solo el primer intento de bolsillo (4 de 5). Un objeto equivocado no cuenta aquí. | `roundStats` de Clasifica (`ok`/`total`) y Empaca (`pocketOk`/`pocketTotal`) |
+| 1. Elegir un o una sin etiqueta | Clasifica (10 de un banco de 12, con 4, 5 o 6 "una", o sea 40-60 %) y Empaca (5) | Clasifica a la primera (9 de 10) y, en Empaca, solo el primer intento de bolsillo (4 de 5). Un objeto equivocado no cuenta aquí. La estrategia de conteo bayesiana sobre ese reparto acierta cerca del 58 % (límite de la prueba: 60 %). No se puede bajar de ~55 % y cumplir a la vez la regla 50 ± 10 %; se priorizó el reparto. | `roundStats` de Clasifica (`ok`/`total`) y Empaca (`pocketOk`/`pocketTotal`) |
 | 2. Elegir la frase completa (Sí/No + artículo) | ¿Tienes...? (6), sobre la mochila empacada | Aciertos a la primera en ¿Tienes...? (5 de 6) | `roundStats` de ¿Tienes...? |
 | Escucha (ejemplo, no es de logro) | Escucha (6), con etiquetas | Se registra, pero no entra en el `success` | `roundStats` de Escucha |
 | Producción oral | "¡Lo dije!" después de empacar | No se puntúa (autoinforme) | Statement `attempted` del toque (ver plan xAPI) |
@@ -54,9 +56,9 @@ Actividad: `https://torreslearning.example/xapi/activities/spanish2-mochila`.
 
 Si se conecta un LRS, el juego enviaría:
 
-- `http://adlnet.gov/expapi/verbs/answered` por cada ítem puntuable (25 en total: 6 Escucha, 8 Clasifica, 5 Empaca, 6 ¿Tienes...?), con `result.success` (acierto a la primera), `result.response` (opción elegida y tipo de error: `article`, `polarity` u `object`) y extensiones de ronda e ítem (`https://torreslearning.example/xapi/round`, `https://torreslearning.example/xapi/item`).
+- `http://adlnet.gov/expapi/verbs/answered` por cada ítem puntuable (27 en total: 6 Escucha, 10 Clasifica, 5 Empaca, 6 ¿Tienes...?), con `result.success` (acierto a la primera), `result.response` (opción elegida y tipo de error: `article`, `polarity` u `object`) y extensiones de ronda e ítem (`https://torreslearning.example/xapi/round`, `https://torreslearning.example/xapi/item`).
 - `http://adlnet.gov/expapi/verbs/attempted` al tocar "¡Lo dije!", con la extensión `https://torreslearning.example/xapi/self-reported` en verdadero y la frase modelo en `result.response`. No puntúa ni entra en el `success`.
-- `http://adlnet.gov/expapi/verbs/completed` al terminar, con `result.score.scaled` (aciertos a la primera / 25, de 0 a 1), `result.score.raw`, `result.score.min` (0) y `result.score.max` (25). `result.success` es verdadero solo si se cumplen los objetivos 1 y 2 (7 de 8 en Clasifica, 4 de 5 bolsillos en Empaca, 5 de 6 en ¿Tienes...?). Escucha no entra en ese `success` porque es un ejemplo resuelto.
+- `http://adlnet.gov/expapi/verbs/completed` al terminar, con `result.score.scaled` (aciertos a la primera / 27, de 0 a 1), `result.score.raw`, `result.score.min` (0) y `result.score.max` (27). `result.success` es verdadero solo si se cumplen los objetivos 1 y 2 (9 de 10 en Clasifica, 4 de 5 bolsillos en Empaca, 5 de 6 en ¿Tienes...?). Escucha no entra en ese `success` porque es un ejemplo resuelto.
 
 No se envían statements en esta muestra.
 
