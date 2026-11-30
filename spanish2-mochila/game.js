@@ -108,9 +108,16 @@
     return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   }
 
-  /* ---------- Voice (Web Speech) with detection + visible fallback ---------- */
+  /* ---------- Voice: pre-recorded MP3s (Dalia) first, Web Speech only as fallback ---------- */
+  const AUDIO_BASE = "assets/audio/";
+  const AUDIO_MANIFEST = window.AUDIO_MANIFEST || {};
+  const hasRecorded = Object.keys(AUDIO_MANIFEST).length > 0;
   let esVoice = null;
   let voicesChecked = false;
+  let audioUnlocked = false;
+  let currentAudio = null;
+  let playToken = 0;
+
   function findSpanishVoice() {
     if (!window.speechSynthesis) return null;
     const voices = window.speechSynthesis.getVoices() || [];
@@ -124,7 +131,8 @@
   }
   function refreshVoices() {
     esVoice = findSpanishVoice();
-    const missing = !esVoice;
+    // Banner only if we have no recorded clips AND no Spanish system voice.
+    const missing = !hasRecorded && !esVoice;
     document.body.classList.toggle("no-voice", missing && voicesChecked);
     $("voice-banner").hidden = !(missing && voicesChecked);
     if (voicesChecked) rerenderReadWord();
@@ -133,20 +141,98 @@
     window.speechSynthesis.onvoiceschanged = refreshVoices;
     refreshVoices();
   }
-  setTimeout(() => { voicesChecked = true; refreshVoices(); }, 1200);
-  function hasVoice() { return !!esVoice; }
+  setTimeout(() => { voicesChecked = true; refreshVoices(); }, 400);
+  function hasVoice() { return hasRecorded || !!esVoice; }
+
+  function unlockAudio() {
+    const c = ctx();
+    if (c && c.state === "suspended") c.resume();
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try {
+      const prime = new Audio(AUDIO_BASE + "silence.mp3");
+      prime.volume = 0.01;
+      const p = prime.play();
+      if (p && p.then) p.then(() => { prime.pause(); prime.currentTime = 0; }).catch(() => {});
+    } catch (_) { /* ignore */ }
+  }
+  function onFirstGesture() {
+    unlockAudio();
+  }
+  document.addEventListener("pointerdown", onFirstGesture, true);
+  document.addEventListener("keydown", onFirstGesture, true);
+  document.addEventListener("click", onFirstGesture, true);
+
+  function stopSpeak() {
+    playToken += 1;
+    if (currentAudio) {
+      try { currentAudio.pause(); currentAudio.removeAttribute("src"); currentAudio.load(); } catch (_) { /* ignore */ }
+      currentAudio = null;
+    }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+  }
+
+  function sentenceParts(items) {
+    const parts = ["En mi mochila tengo"];
+    items.forEach((it, i) => {
+      if (items.length > 1 && i === items.length - 1) parts.push("y");
+      parts.push(withArt(it));
+    });
+    return parts;
+  }
 
   function speak(texts) {
-    const list = Array.isArray(texts) ? texts : [texts];
-    if (!prefs.voice || !window.speechSynthesis || !esVoice) return;
-    window.speechSynthesis.cancel();
-    list.forEach((text) => {
+    const list = (Array.isArray(texts) ? texts : [texts]).filter((t) => t && String(t).trim());
+    if (!prefs.voice || !list.length) return;
+    unlockAudio();
+    stopSpeak();
+    const tok = playToken;
+    const playList = (i) => {
+      if (tok !== playToken || i >= list.length) return;
+      playOne(list[i], tok).then((ok) => {
+        if (tok !== playToken) return;
+        if (i + 1 < list.length) playList(i + 1);
+      });
+    };
+    playList(0);
+  }
+
+  function playOne(text, tok) {
+    const file = AUDIO_MANIFEST[text];
+    if (file) {
+      return new Promise((resolve) => {
+        if (tok !== playToken) { resolve(false); return; }
+        const a = new Audio(AUDIO_BASE + file);
+        currentAudio = a;
+        const done = (ok) => {
+          if (currentAudio === a) currentAudio = null;
+          resolve(ok);
+        };
+        a.onended = () => done(true);
+        a.onerror = () => speakWeb(text, tok).then(done);
+        const p = a.play();
+        if (p && p.catch) p.catch(() => speakWeb(text, tok).then(done));
+      });
+    }
+    return speakWeb(text, tok);
+  }
+
+  function speakWeb(text, tok) {
+    return new Promise((resolve) => {
+      if (!window.speechSynthesis || !esVoice) { resolve(false); return; }
+      if (tok !== playToken) { resolve(false); return; }
       const u = new SpeechSynthesisUtterance(text);
       u.voice = esVoice;
-      u.lang = esVoice.lang;
+      u.lang = esVoice.lang || "es-MX";
       u.rate = 0.88;
+      u.onend = () => resolve(true);
+      u.onerror = () => resolve(false);
       window.speechSynthesis.speak(u);
     });
+  }
+
+  function allSpokenPhrases() {
+    return Object.keys(AUDIO_MANIFEST);
   }
 
   /* ---------- Sound effects (Web Audio, no files) ---------- */
@@ -370,6 +456,7 @@
   }
 
   function startGame() {
+    unlockAudio();
     reset();
     beginRound(0);
   }
@@ -662,7 +749,7 @@
           <p class="feedback" data-testid="feedback"></p>
         </div>
       </div>`;
-    $("btn-hear").onclick = () => speak(sentence);
+    $("btn-hear").onclick = () => speak(sentenceParts(state.bag));
     $("btn-said").onclick = () => {
       if (state.busy) return;
       $("btn-said").disabled = true;
@@ -672,7 +759,7 @@
       later(1000, () => beginRound(3));
     };
     say("¡Ahora dilo tú!", "happy");
-    speak([sentence, "Ahora dilo tú."]);
+    speak(sentenceParts(state.bag).concat(["Ahora dilo tú."]));
     announce(sentence + " Ahora dilo tú.");
   }
 
@@ -824,7 +911,7 @@
     setTimeout(() => { const s = stage.querySelector(".stars"); if (s) { const c = centerOf(s); burst(c.x, c.y, 40, 9); } }, 300);
     say(stars === 3 ? "¡Tres estrellas!" : "¡Lo lograste!", "happy");
     announce(`Juego terminado. ${stars} de 3 estrellas. A la primera, ${state.firstTry} de ${state.attempts}. ${sentence}`);
-    speak([stars === 3 ? "¡Excelente!" : "¡Terminaste!", sentence]);
+    speak([stars === 3 ? "¡Excelente!" : "¡Terminaste!"].concat(sentenceParts(bag)));
   }
 
   /* ---------- Drag, tap-tap and keyboard pick-and-place ---------- */
@@ -937,10 +1024,16 @@
 
   /* ---------- Top controls ---------- */
   $("btn-voice").onclick = () => {
+    unlockAudio();
     prefs.voice = !prefs.voice;
     $("btn-voice").setAttribute("aria-pressed", prefs.voice ? "true" : "false");
-    if (!prefs.voice && window.speechSynthesis) window.speechSynthesis.cancel();
-    announce(prefs.voice ? "Voz activada." : "Voz silenciada.");
+    if (!prefs.voice) {
+      stopSpeak();
+      announce("Voz silenciada.");
+    } else {
+      announce("Voz activada.");
+      speak("Voz activada.");
+    }
   };
   $("btn-sfx").onclick = () => {
     prefs.sfx = !prefs.sfx;
@@ -954,7 +1047,8 @@
   window.Juego = {
     state, ITEMS, ROUNDS, SCORED_TOTAL, prefs,
     reset, startScreen, startGame, beginRound, beginFiesta,
-    hasVoice, starsFor, guessListen, onSortDrop, onPackDrop, answerTienes,
+    hasVoice, hasRecorded, starsFor, guessListen, onSortDrop, onPackDrop, answerTienes,
+    AUDIO_MANIFEST, allSpokenPhrases, sentenceParts, speak, unlockAudio, stopSpeak,
     // jump straight into a round for previews/tests (skips the splash)
     goto(i) {
       reset();

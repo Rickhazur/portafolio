@@ -18,6 +18,6 @@ Se usa **borrador** (Colombia y gran parte de América Latina). En México tambi
 
 Las estrellas cuentan solo los aciertos **a la primera**. Si te equivocas, puedes corregir y seguir, pero esa estrella ya no suma.
 
-**Pizarra** agranda el texto y los objetivos para proyectar. **Voz** usa la voz en español del dispositivo; si no hay, aparece la palabra escrita. **Sonidos** son efectos hechos en el navegador, sin archivos de audio.
+**Pizarra** agranda el texto y los objetivos para proyectar. **Voz** reproduce grabaciones en español latinoamericano (voz Dalia, es-MX-DaliaNeural). Si un archivo no carga, el juego intenta la voz del dispositivo. **Sonidos** son efectos hechos en el navegador.
 
 `window.Juego` es un gancho para las pruebas automatizadas (`tests/check.py`), no se muestra en la pantalla.
