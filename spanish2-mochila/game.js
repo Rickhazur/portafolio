@@ -1,0 +1,974 @@
+/* ¿Qué hay en mi mochila? Unit 2 interactive game.
+   Kid UI in Spanish; teacher strip in English (Pizarra mode).
+   No build step. window.Juego is a test hook used by tests/check.py. */
+(function () {
+  "use strict";
+
+  /* ---------- Content ---------- */
+  // 4 "un" + 4 "una" so "always un" scores at most 50 % in Clasifica.
+  const ITEMS = [
+    { id: "lapiz", word: "lápiz", art: "un", src: "assets/img/lapiz.webp", desc: "lápiz amarillo" },
+    { id: "libro", word: "libro", art: "un", src: "assets/img/libro.webp", desc: "libro amarillo" },
+    { id: "cuaderno", word: "cuaderno", art: "un", src: "assets/img/cuaderno.webp", desc: "cuaderno morado" },
+    { id: "borrador", word: "borrador", art: "un", src: "assets/img/borrador.webp", desc: "borrador morado y rosado" },
+    { id: "regla", word: "regla", art: "una", src: "assets/img/regla.webp", desc: "regla amarilla" },
+    { id: "tijera", word: "tijera", art: "una", src: "assets/img/tijera.webp", desc: "tijera amarilla" },
+    { id: "carpeta", word: "carpeta", art: "una", src: "assets/img/carpeta.webp", desc: "carpeta amarilla" },
+    { id: "cartuchera", word: "cartuchera", art: "una", src: "assets/img/cartuchera.webp", desc: "cartuchera amarilla" }
+  ];
+  const byId = (id) => ITEMS.find((x) => x.id === id);
+
+  const ROUNDS = [
+    { id: "escucha", name: "Escucha", say: "Escucha y toca." },
+    { id: "clasifica", name: "Un o una", say: "Pon cada cosa con un o con una." },
+    { id: "empaca", name: "Empaca", say: "Escucha. Busca la cosa y métela en el bolsillo un o una." },
+    { id: "tienes", name: "¿Tienes…?", say: "Mira tu mochila. Elige la respuesta correcta." }
+  ];
+  const ESCUCHA_N = 6;   // 3 un + 3 una
+  const EMPACA_N = 5;    // leaves 3 unpacked for "No" questions
+  const TIENES_N = 6;    // 3 yes + 3 no
+  const SCORED_TOTAL = ESCUCHA_N + ITEMS.length + EMPACA_N + TIENES_N; // 25
+
+  /* ---------- State (one reset for everything) ---------- */
+  const state = {};
+  function reset() {
+    Object.assign(state, {
+      screen: "start",
+      round: -1,
+      busy: false,
+      attempts: 0,
+      firstTry: 0,
+      scored: new Set(),
+      roundStats: ROUNDS.map(() => ({ ok: 0, total: 0 })),
+      missesByItem: {},
+      queue: [],
+      qIndex: 0,
+      missesThis: 0,
+      tray: [],
+      sorted: { un: [], una: [] },
+      packList: [],
+      bag: [],
+      questions: [],
+      held: null,
+      token: (state.token || 0) + 1
+    });
+    clearHold();
+  }
+  const prefs = { voice: true, sfx: true, teacher: false };
+
+  /* ---------- DOM helpers ---------- */
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const live = $("live");
+  const teacherSay = $("teacher-say");
+  const bubble = $("bubble");
+  const mascot = $("mascot");
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function announce(msg) {
+    live.textContent = "";
+    requestAnimationFrame(() => { live.textContent = msg; });
+  }
+  function say(text, mood) {
+    bubble.textContent = text;
+    mascot.dataset.mood = mood || "idle";
+    if (mood === "happy") setTimeout(() => { if (mascot.dataset.mood === "happy") mascot.dataset.mood = "idle"; }, 600);
+  }
+  function setTeacher(on) {
+    prefs.teacher = on;
+    document.body.classList.toggle("teacher", on);
+    $("btn-teacher").setAttribute("aria-pressed", on ? "true" : "false");
+    teacherSay.hidden = !on || !teacherSay.textContent;
+  }
+  function setSay(en) {
+    teacherSay.textContent = en ? "SAY: " + en : "";
+    teacherSay.hidden = !prefs.teacher || !en;
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const withArt = (it) => `${it.art} ${it.word}`;
+  const tengo = (it) => `Tengo ${withArt(it)}.`;
+  const siTengo = (it) => `Sí, tengo ${withArt(it)}.`;
+  const noTengo = (it) => `No, no tengo ${withArt(it)}.`;
+  const arrastralo = (it) => it.art === "una" ? "Arrástrala a la mochila." : "Arrástralo a la mochila.";
+  const eseNoEs = (it) => it.art === "una" ? "Esa no es." : "Ese no es.";
+  const listSentence = (items) => {
+    const parts = items.map(withArt);
+    if (parts.length === 1) return parts[0];
+    return parts.slice(0, -1).join(", ") + " y " + parts[parts.length - 1];
+  };
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  }
+
+  /* ---------- Voice (Web Speech) with detection + visible fallback ---------- */
+  let esVoice = null;
+  let voicesChecked = false;
+  function findSpanishVoice() {
+    if (!window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    const norm = (v) => (v.lang || "").replace("_", "-").toLowerCase();
+    const pref = ["es-419", "es-mx", "es-us", "es-co", "es-ar", "es-cl", "es-pe", "es-es"];
+    for (const code of pref) {
+      const v = voices.find((x) => norm(x).startsWith(code));
+      if (v) return v;
+    }
+    return voices.find((x) => norm(x).startsWith("es")) || null;
+  }
+  function refreshVoices() {
+    esVoice = findSpanishVoice();
+    const missing = !esVoice;
+    document.body.classList.toggle("no-voice", missing && voicesChecked);
+    $("voice-banner").hidden = !(missing && voicesChecked);
+    if (voicesChecked) rerenderReadWord();
+  }
+  if (window.speechSynthesis) {
+    window.speechSynthesis.onvoiceschanged = refreshVoices;
+    refreshVoices();
+  }
+  setTimeout(() => { voicesChecked = true; refreshVoices(); }, 1200);
+  function hasVoice() { return !!esVoice; }
+
+  function speak(texts) {
+    const list = Array.isArray(texts) ? texts : [texts];
+    if (!prefs.voice || !window.speechSynthesis || !esVoice) return;
+    window.speechSynthesis.cancel();
+    list.forEach((text) => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = esVoice;
+      u.lang = esVoice.lang;
+      u.rate = 0.88;
+      window.speechSynthesis.speak(u);
+    });
+  }
+
+  /* ---------- Sound effects (Web Audio, no files) ---------- */
+  let actx = null;
+  function ctx() {
+    if (!actx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      actx = new C();
+    }
+    if (actx.state === "suspended") actx.resume();
+    return actx;
+  }
+  function tone(freq, start, dur, type, gain) {
+    const c = ctx();
+    if (!c) return;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, c.currentTime + start);
+    g.gain.setValueAtTime(0.0001, c.currentTime + start);
+    g.gain.exponentialRampToValueAtTime(gain || 0.18, c.currentTime + start + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + start + dur);
+    o.connect(g).connect(c.destination);
+    o.start(c.currentTime + start);
+    o.stop(c.currentTime + start + dur + 0.05);
+  }
+  const sfx = {
+    tap() { if (prefs.sfx) tone(660, 0, 0.08, "triangle", 0.08); },
+    ok() { if (!prefs.sfx) return; tone(784, 0, 0.14, "triangle"); tone(1047, 0.1, 0.22, "triangle"); },
+    oops() { if (!prefs.sfx) return; tone(330, 0, 0.16, "sine", 0.12); tone(262, 0.12, 0.2, "sine", 0.1); },
+    whoosh() {
+      if (!prefs.sfx) return;
+      const c = ctx(); if (!c) return;
+      const o = c.createOscillator(); const g = c.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(300, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(900, c.currentTime + 0.25);
+      g.gain.setValueAtTime(0.0001, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.1, c.currentTime + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.3);
+      o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + 0.35);
+    },
+    round() { if (!prefs.sfx) return; [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.18, "triangle", 0.14)); },
+    fanfare() { if (!prefs.sfx) return; [523, 659, 784, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.26, "square", 0.07)); }
+  };
+
+  /* ---------- FX canvas: confetti + sparkles ---------- */
+  const fx = $("fx");
+  const fctx = fx.getContext("2d");
+  let parts = [];
+  let fxRunning = false;
+  function sizeFx() { fx.width = window.innerWidth; fx.height = window.innerHeight; }
+  window.addEventListener("resize", sizeFx);
+  sizeFx();
+  const FX_COLORS = ["#0F7C80", "#6B4FBB", "#F2B705", "#B8336A", "#1F6FD1", "#1A7F44"];
+  function burst(x, y, n, spread) {
+    if (reduceMotion) return;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = (spread || 6) * (0.4 + Math.random());
+      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 3, g: 0.22, life: 60 + Math.random() * 30,
+        c: FX_COLORS[i % FX_COLORS.length], r: 3 + Math.random() * 4, star: Math.random() < 0.35, rot: Math.random() * 6 });
+    }
+    runFx();
+  }
+  function confetti() {
+    if (reduceMotion) return;
+    for (let i = 0; i < 140; i++) {
+      parts.push({ x: Math.random() * fx.width, y: -20 - Math.random() * fx.height * 0.4, vx: (Math.random() - 0.5) * 2,
+        vy: 2 + Math.random() * 3, g: 0.04, life: 200 + Math.random() * 80, c: FX_COLORS[i % FX_COLORS.length],
+        r: 4 + Math.random() * 4, star: false, rot: Math.random() * 6, rect: true });
+    }
+    runFx();
+  }
+  function drawStar(c, x, y, r) {
+    c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rr = i % 2 ? r * 0.45 : r;
+      const a = (Math.PI / 5) * i - Math.PI / 2;
+      c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+    }
+    c.closePath(); c.fill();
+  }
+  function runFx() {
+    if (fxRunning) return;
+    fxRunning = true;
+    const step = () => {
+      fctx.clearRect(0, 0, fx.width, fx.height);
+      parts = parts.filter((p) => p.life > 0 && p.y < fx.height + 40);
+      parts.forEach((p) => {
+        p.vy += p.g; p.x += p.vx; p.y += p.vy; p.life -= 1; p.rot += 0.1;
+        fctx.fillStyle = p.c;
+        fctx.globalAlpha = Math.max(0, Math.min(1, p.life / 40));
+        if (p.star) drawStar(fctx, p.x, p.y, p.r * 1.6);
+        else if (p.rect) { fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.rot); fctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); fctx.restore(); }
+        else { fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fctx.fill(); }
+      });
+      fctx.globalAlpha = 1;
+      if (parts.length) requestAnimationFrame(step);
+      else { fxRunning = false; fctx.clearRect(0, 0, fx.width, fx.height); }
+    };
+    requestAnimationFrame(step);
+  }
+  function centerOf(el) {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  // Item flies in an arc from a card to a target (decorative; skipped with reduced motion).
+  function flyArc(fromEl, toEl, src) {
+    return new Promise((resolve) => {
+      if (reduceMotion || !fromEl || !toEl || !fromEl.animate) { resolve(); return; }
+      const a = centerOf(fromEl);
+      const b = centerOf(toEl);
+      const img = document.createElement("img");
+      img.src = src; img.alt = ""; img.className = "fly";
+      Object.assign(img.style, { position: "fixed", left: "0", top: "0", width: "96px", height: "96px", objectFit: "contain",
+        zIndex: 26, pointerEvents: "none" });
+      document.body.appendChild(img);
+      const peak = Math.min(a.y, b.y) - 140;
+      const frames = [];
+      for (let i = 0; i <= 10; i++) {
+        const t = i / 10;
+        const x = a.x + (b.x - a.x) * t - 48;
+        const y = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * peak + t * t * b.y - 48;
+        frames.push({ transform: `translate(${x}px, ${y}px) rotate(${t * 300}deg) scale(${1 - t * 0.45})`, opacity: t > 0.9 ? 0.2 : 1 });
+      }
+      const anim = img.animate(frames, { duration: 620, easing: "cubic-bezier(.3,.7,.4,1)" });
+      anim.onfinish = () => { img.remove(); resolve(); };
+    });
+  }
+
+  /* ---------- Scoring (each scored item once) ---------- */
+  function score(key, ok, itemId) {
+    if (state.scored.has(key)) return false;
+    state.scored.add(key);
+    state.attempts += 1;
+    const rs = state.roundStats[state.round];
+    if (rs) { rs.total += 1; if (ok) rs.ok += 1; }
+    if (ok) state.firstTry += 1;
+    else if (itemId) state.missesByItem[itemId] = (state.missesByItem[itemId] || 0) + 1;
+    renderProgress();
+    return true;
+  }
+  function renderProgress() {
+    $("scoreline").textContent = state.attempts ? `A la primera: ${state.firstTry} de ${state.attempts}` : "";
+  }
+
+  /* ---------- Chrome: map, progress, busy ---------- */
+  function renderMap() {
+    const map = $("map");
+    const inGame = state.screen !== "start";
+    map.hidden = !inGame;
+    $("progress").hidden = !inGame || state.screen === "fiesta";
+    $("btn-home").hidden = !inGame;
+    if (!inGame) return;
+    map.innerHTML = ROUNDS.map((r, i) => {
+      let cls = "step";
+      if (state.screen === "fiesta" || i < state.round) cls += " done";
+      else if (i === state.round) cls += " now";
+      const status = cls.includes("done") ? "hecha" : cls.includes("now") ? "ahora" : "pendiente";
+      return `<span class="${cls}" aria-label="Ronda ${i + 1}, ${r.name}, ${status}"><span class="num" aria-hidden="true">${i + 1}</span>${r.name}</span>`;
+    }).join("");
+  }
+  function setBusy(on) {
+    state.busy = on;
+    document.body.classList.toggle("is-busy", on);
+  }
+  // Run fn after ms unless the game was reset meanwhile.
+  function later(ms, fn) {
+    const tok = state.token;
+    setBusy(true);
+    setTimeout(() => { if (tok !== state.token) return; setBusy(false); fn(); }, reduceMotion ? Math.min(ms, 350) : ms);
+  }
+  function setFeedback(text, ok) {
+    const el = stage.querySelector(".feedback");
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle("ok", !!ok);
+  }
+  function flagWrong(el) {
+    if (!el) return;
+    el.classList.remove("wrong");
+    void el.offsetWidth;
+    el.classList.add("wrong");
+    setTimeout(() => el.classList.remove("wrong"), 900);
+  }
+
+  /* ---------- Start ---------- */
+  function startScreen() {
+    reset();
+    $("kicker").textContent = "Unidad 2";
+    $("title").textContent = "¿Qué hay en mi mochila?";
+    setSay("");
+    renderMap();
+    renderProgress();
+    say("¡Hola! Soy Mochi. ¿Jugamos?", "happy");
+    stage.innerHTML = `
+      <section class="hero enter" data-testid="start">
+        <div class="pack-shot">
+          <img src="assets/img/mochila-abierta.webp" alt="Una mochila abierta y vacía">
+        </div>
+        <div>
+          <span class="badge">Escucha, clasifica y di</span>
+          <p class="lead" style="margin-top:14px">Practica <strong>un</strong> y <strong>una</strong> con ocho cosas de la escuela.</p>
+          <ol class="steps" aria-label="Las 4 rondas">
+            <li><strong>1</strong> Escucha</li>
+            <li><strong>2</strong> Un o una</li>
+            <li><strong>3</strong> Empaca</li>
+            <li><strong>4</strong> ¿Tienes…?</li>
+          </ol>
+          <div class="actions">
+            <button class="btn" type="button" id="btn-start" data-testid="start-btn">¡Jugar!</button>
+            <button class="speak-btn" type="button" id="btn-hear-intro" aria-label="Escuchar las instrucciones">🔊</button>
+          </div>
+        </div>
+      </section>`;
+    $("btn-start").onclick = () => { sfx.tap(); startGame(); };
+    $("btn-hear-intro").onclick = () => speak("Vamos a practicar un y una. Escucha, clasifica y empaca tu mochila. Toca Jugar.");
+    announce("Pantalla de inicio. Pulsa Jugar.");
+  }
+
+  function startGame() {
+    reset();
+    beginRound(0);
+  }
+
+  // Splash between rounds, then the round itself.
+  function beginRound(i) {
+    state.round = i;
+    state.screen = ROUNDS[i].id;
+    state.missesThis = 0;
+    state.qIndex = 0;
+    $("kicker").textContent = `Unidad 2 · Ronda ${i + 1} de 4`;
+    $("title").textContent = "¿Qué hay en mi mochila?";
+    renderMap();
+    renderProgress();
+    sfx.round();
+    say(ROUNDS[i].say, "happy");
+    stage.innerHTML = `
+      <section class="splash enter" data-testid="splash">
+        <p class="splash-num">Ronda ${i + 1}</p>
+        <h2 class="prompt">${ROUNDS[i].name}</h2>
+        <p class="lead" style="margin:0 auto">${ROUNDS[i].say}</p>
+      </section>`;
+    speak(ROUNDS[i].say);
+    announce(`Ronda ${i + 1}: ${ROUNDS[i].name}. ${ROUNDS[i].say}`);
+    later(1100, () => [setupEscucha, setupClasifica, setupEmpaca, setupTienes][i]());
+  }
+
+  /* ---------- Round 1: Escucha (worked example: tags + colors visible) ---------- */
+  function setupEscucha() {
+    const un = shuffle(ITEMS.filter((x) => x.art === "un")).slice(0, ESCUCHA_N / 2);
+    const una = shuffle(ITEMS.filter((x) => x.art === "una")).slice(0, ESCUCHA_N / 2);
+    state.queue = shuffle(un.concat(una));
+    state.qIndex = 0;
+    setSay("Model: '¿Qué hay en mi mochila? ¡Un lápiz!' Children tap the picture. Labels and colors are visible here as the worked example.");
+    drawEscucha();
+  }
+  function escuchaLine(it) { return `¿Qué hay en mi mochila? ¡${cap(withArt(it))}!`; }
+  function drawEscucha() {
+    const item = state.queue[state.qIndex];
+    if (!item) return;
+    const grid = shuffle(ITEMS);
+    stage.innerHTML = `
+      <div class="prompt-row">
+        <p class="prompt">Toca lo que oyes</p>
+        <button class="speak-btn" type="button" id="btn-instr" aria-label="Escuchar la consigna">🔊</button>
+      </div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn" type="button" id="btn-play" data-testid="play-audio">Escucha</button>
+      </div>
+      <p class="read-word" id="read-word" data-testid="read-word" ${hasVoice() ? "hidden" : ""}>${cap(withArt(item))}</p>
+      <p class="feedback" data-testid="feedback"></p>
+      <ul class="play-grid plain-list" data-testid="listen-grid">
+        ${grid.map((it) => `<li><button type="button" class="pic ${it.art}" data-id="${it.id}" aria-label="${withArt(it)}">
+          <span class="tag ${it.art}" aria-hidden="true">${it.art}</span>
+          <img src="${it.src}" alt=""></button></li>`).join("")}
+      </ul>
+      <p class="count" aria-hidden="true">${state.qIndex + 1} / ${state.queue.length}</p>`;
+    $("btn-play").onclick = () => speak(escuchaLine(item));
+    $("btn-instr").onclick = () => speak("Toca lo que oyes.");
+    stage.querySelectorAll(".pic").forEach((el) => el.addEventListener("click", () => guessListen(el.dataset.id, el)));
+    say("Escucha y toca.", "idle");
+    announce(`Pregunta ${state.qIndex + 1} de ${state.queue.length}. Pulsa Escucha y toca la foto.`);
+    speak(escuchaLine(item));
+  }
+  function guessListen(id, el) {
+    if (state.busy || state.screen !== "escucha") return;
+    const item = state.queue[state.qIndex];
+    if (!item || !el || el.getAttribute("aria-disabled") === "true") return;
+    const key = "e:" + state.qIndex;
+    if (id === item.id) {
+      score(key, state.missesThis === 0, item.id);
+      el.classList.add("correct");
+      stage.querySelectorAll(".pic").forEach((b) => { b.disabled = true; });
+      sfx.ok();
+      const c = centerOf(el); burst(c.x, c.y, 24);
+      setFeedback(`¡Sí! ${tengo(item)}`, true);
+      say("¡Muy bien!", "happy");
+      announce(`Sí. ${tengo(item)}`);
+      speak(tengo(item));
+      state.qIndex += 1;
+      state.missesThis = 0;
+      later(900, () => (state.qIndex >= state.queue.length ? roundDone(1) : drawEscucha()));
+    } else {
+      state.missesThis += 1;
+      score(key, false, item.id);
+      el.setAttribute("aria-disabled", "true");
+      flagWrong(el);
+      sfx.oops();
+      setFeedback("Todavía no. Escucha otra vez.");
+      say("¡Casi! Escucha otra vez.", "think");
+      announce("Todavía no. Escucha otra vez.");
+      speak(escuchaLine(item));
+      if (state.missesThis >= 2) {
+        const right = stage.querySelector(`.pic[data-id="${item.id}"]`);
+        if (right) right.classList.add("correct");
+        setFeedback(`Mira: ${withArt(item)}.`);
+      }
+    }
+  }
+  function rerenderReadWord() {
+    const rw = $("read-word");
+    if (rw) rw.hidden = hasVoice();
+  }
+
+  /* ---------- Round 2: Clasifica (no hints) ---------- */
+  function setupClasifica() {
+    state.tray = shuffle(ITEMS);
+    state.sorted = { un: [], una: [] };
+    setSay("Children drag each object to un or una. No labels on the cards now: they decide.");
+    drawSort();
+    say("¿Un o una? Arrastra cada cosa.", "idle");
+    speak("Pon cada cosa con un o con una.");
+  }
+  function plainCard(it, extra) {
+    return `<button type="button" class="item plain ${extra || ""}" data-id="${it.id}" aria-label="${it.word}. Pulsa para tomar.">
+      <img src="${it.src}" alt=""></button>`;
+  }
+  function placedCard(it) {
+    return `<div class="item ${it.art} placed" data-placed="${it.id}">
+      <span class="tag ${it.art}" aria-hidden="true">${it.art}</span>
+      <img src="${it.src}" alt="${withArt(it)}"></div>`;
+  }
+  function drawSort() {
+    const done = state.tray.length === 0;
+    stage.innerHTML = `
+      <div class="prompt-row">
+        <p class="prompt">Pon cada cosa con <span class="art">un</span> o <span class="art una">una</span></p>
+        <button class="speak-btn" type="button" id="btn-instr" aria-label="Escuchar la consigna">🔊</button>
+      </div>
+      <p class="feedback" data-testid="feedback"></p>
+      <div class="sort-wrap">
+        <div class="baskets">
+          ${["un", "una"].map((art) => `<div class="basket ${art}" data-basket="${art}" role="button" tabindex="0" aria-label="Caja ${art}">
+            <h3 aria-hidden="true">${art}</h3>${state.sorted[art].map(placedCard).join("")}</div>`).join("")}
+        </div>
+        <div class="tray" data-testid="sort-tray">${state.tray.map((it) => plainCard(it)).join("")}</div>
+      </div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn" type="button" id="btn-next" data-testid="sort-done" ${done ? "" : "disabled"}>Siguiente</button>
+      </div>`;
+    $("btn-instr").onclick = () => speak("Pon cada cosa con un o con una.");
+    bindDrag(stage, onSortDrop);
+    const next = $("btn-next");
+    next.onclick = () => { if (state.busy || state.tray.length) return; next.disabled = true; sfx.tap(); beginRound(2); };
+  }
+  function onSortDrop(id, target) {
+    if (state.busy || state.screen !== "clasifica") return;
+    const art = target && target.dataset.basket;
+    const it = byId(id);
+    if (!it || !art || !state.tray.some((x) => x.id === id)) return; // placed tiles are locked
+    const key = "c:" + id;
+    if (art === it.art) {
+      score(key, true, id);
+      state.tray = state.tray.filter((x) => x.id !== id);
+      state.sorted[art].push(it);
+      sfx.ok();
+      const c = centerOf(target); burst(c.x, c.y, 18);
+      speak(withArt(it));
+      announce(`¡Sí! ${withArt(it)}.`);
+      drawSort();
+      setFeedback(`¡Sí! ${cap(withArt(it))}.`, true);
+      say("¡Bien hecho!", "happy");
+      if (!state.tray.length) {
+        say("¡Todas en su caja!", "happy");
+        confetti();
+        sfx.round();
+        const next = $("btn-next"); if (next) next.focus();
+      }
+    } else {
+      score(key, false, id);
+      sfx.oops();
+      const card = stage.querySelector(`.tray .item[data-id="${id}"]`);
+      flagWrong(card);
+      flagWrong(target);
+      setFeedback("Mmm… ¿un o una? Prueba otra vez.");
+      say("Mmm… prueba otra vez.", "think");
+      announce("Todavía no. Prueba otra vez.");
+      speak("Prueba otra vez.");
+    }
+  }
+
+  /* ---------- Round 3: Empaca (object + article, no hints) ---------- */
+  function setupEmpaca() {
+    const un = shuffle(ITEMS.filter((x) => x.art === "un"));
+    const una = shuffle(ITEMS.filter((x) => x.art === "una"));
+    const nUna = Math.random() < 0.5 ? 2 : 3;
+    state.packList = shuffle(una.slice(0, nUna).concat(un.slice(0, EMPACA_N - nUna)));
+    state.bag = [];
+    state.qIndex = 0;
+    setSay("Children hear 'Tengo un lápiz', find the object and drop it in the un or una pocket. Cards have no labels.");
+    drawPack();
+  }
+  function packPrompt(it) { return `Tengo ___ ${it.word}.`; }
+  function drawPack() {
+    const item = state.packList[state.qIndex];
+    if (!item) { drawPackDone(); return; }
+    const tray = ITEMS.filter((x) => !state.bag.some((b) => b.id === x.id));
+    const shown = shuffle(tray);
+    stage.innerHTML = `
+      <div class="prompt-row">
+        <p class="prompt" data-testid="pack-prompt">${packPrompt(item)}</p>
+        <button class="speak-btn" type="button" id="btn-instr" aria-label="Escuchar la consigna">🔊</button>
+      </div>
+      <div class="actions" style="justify-content:center">
+        <button class="btn" type="button" id="btn-play">Escucha</button>
+      </div>
+      <p class="feedback" data-testid="feedback"></p>
+      <div class="pack-grid">
+        <div class="drop-bag" data-testid="backpack">
+          <div class="bag-scene">
+            <img class="bag" src="assets/img/mochila-abierta.webp" alt="Mochila abierta con ${state.bag.length} cosas adentro">
+            <div class="packed-in">${state.bag.map((b) => `<div class="item ${b.art} mini-in"><img src="${b.src}" alt="${withArt(b)}"></div>`).join("")}</div>
+          </div>
+          <div class="pockets">
+            ${["un", "una"].map((art) => `<div class="pocket ${art}" data-pocket="${art}" role="button" tabindex="0" aria-label="Bolsillo ${art}" data-testid="pocket-${art}">
+              <h3 aria-hidden="true">${art}</h3></div>`).join("")}
+          </div>
+        </div>
+        <div class="tray" data-testid="pack-tray">${shown.map((it) => plainCard(it)).join("")}</div>
+      </div>
+      <p class="count" aria-hidden="true">${state.qIndex + 1} / ${state.packList.length}</p>`;
+    $("btn-play").onclick = () => speak(tengo(item));
+    $("btn-instr").onclick = () => speak("Escucha. Busca la cosa y métela en el bolsillo un o una.");
+    bindDrag(stage, onPackDrop);
+    say("¿Qué cosa? ¿Un o una?", "idle");
+    announce(`${packPrompt(item)} ${arrastralo(item)} Elige el bolsillo un o una.`);
+    speak([tengo(item), arrastralo(item)]);
+  }
+  function onPackDrop(id, target) {
+    if (state.busy || state.screen !== "empaca") return;
+    const item = state.packList[state.qIndex];
+    const pocket = target && target.dataset.pocket;
+    if (!item || !pocket) return;
+    const key = "p:" + state.qIndex;
+    const card = stage.querySelector(`.tray .item[data-id="${id}"]`);
+    if (id === item.id && pocket === item.art) {
+      score(key, state.missesThis === 0, item.id);
+      state.missesThis = 0;
+      setBusy(true);
+      sfx.whoosh();
+      say("¡Adentro!", "happy");
+      setFeedback(`¡Sí! ${tengo(item)}`, true);
+      announce(`Sí. ${tengo(item)}`);
+      speak(tengo(item));
+      const bagEl = stage.querySelector(".bag-scene");
+      flyArc(card, bagEl, item.src).then(() => {
+        state.bag.push(item);
+        state.qIndex += 1;
+        const dropBag = stage.querySelector(".drop-bag");
+        if (dropBag) dropBag.classList.add("catch");
+        sfx.ok();
+        const c = centerOf(bagEl); burst(c.x, c.y - 40, 22);
+        setBusy(false);
+        later(500, drawPack);
+      });
+    } else {
+      state.missesThis += 1;
+      score(key, false, item.id);
+      sfx.oops();
+      flagWrong(card);
+      flagWrong(target);
+      const dropped = byId(id);
+      const msg = id !== item.id
+        ? `${dropped ? eseNoEs(dropped) + " " : ""}Escucha otra vez.`
+        : "Mmm… ¿un o una? Prueba otra vez.";
+      setFeedback(msg);
+      say(id !== item.id ? "Escucha otra vez." : "¿Un o una?", "think");
+      announce(msg);
+      speak(id !== item.id ? tengo(item) : "Prueba otra vez.");
+    }
+  }
+  function drawPackDone() {
+    const sentence = `En mi mochila tengo ${listSentence(state.bag)}.`;
+    setSay("Children repeat the full sentence aloud. Tap 'Lo dije' when they say it (not scored).");
+    stage.innerHTML = `
+      <div class="pack-grid">
+        <div class="drop-bag catch">
+          <div class="bag-scene">
+            <img class="bag" src="assets/img/mochila-abierta.webp" alt="Mochila con ${state.bag.length} cosas adentro">
+            <div class="packed-in">${state.bag.map((b) => `<div class="item ${b.art} mini-in"><img src="${b.src}" alt="${withArt(b)}"></div>`).join("")}</div>
+          </div>
+        </div>
+        <div class="say-it">
+          <p class="prompt" data-testid="full-sentence">${sentence}</p>
+          <p class="lead">¡Ahora dilo tú, en voz alta!</p>
+          <div class="actions">
+            <button class="btn" type="button" id="btn-hear">Escucha la frase</button>
+            <button class="btn violet" type="button" id="btn-said" data-testid="said">¡Lo dije!</button>
+          </div>
+          <p class="feedback" data-testid="feedback"></p>
+        </div>
+      </div>`;
+    $("btn-hear").onclick = () => speak(sentence);
+    $("btn-said").onclick = () => {
+      if (state.busy) return;
+      $("btn-said").disabled = true;
+      sfx.ok(); confetti();
+      setFeedback("¡Muy bien dicho!", true);
+      say("¡Muy bien dicho!", "happy");
+      later(1000, () => beginRound(3));
+    };
+    say("¡Ahora dilo tú!", "happy");
+    speak([sentence, "Ahora dilo tú."]);
+    announce(sentence + " Ahora dilo tú.");
+  }
+
+  /* ---------- Round 4: ¿Tienes…? (uses what the child packed; article counts) ---------- */
+  function setupTienes() {
+    const packed = state.bag.length ? state.bag.slice() : shuffle(ITEMS).slice(0, EMPACA_N);
+    if (!state.bag.length) state.bag = packed;
+    const notPacked = ITEMS.filter((x) => !packed.some((p) => p.id === x.id));
+    const yes = shuffle(packed).slice(0, TIENES_N / 2);
+    const no = shuffle(notPacked).slice(0, TIENES_N / 2);
+    state.questions = shuffle(yes.map((it) => ({ item: it, yes: true })).concat(no.map((it) => ({ item: it, yes: false }))));
+    state.qIndex = 0;
+    setSay("Ask '¿Tienes lápiz?'. Children look in the backpack and choose the full answer with the right article.");
+    drawTienes();
+  }
+  function tienesOptions(q) {
+    const it = q.item;
+    const other = { ...it, art: it.art === "un" ? "una" : "un" };
+    const correct = q.yes ? siTengo(it) : noTengo(it);
+    const wrongArt = q.yes ? siTengo(other) : noTengo(other);
+    const wrongPol = q.yes ? noTengo(it) : siTengo(it);
+    return shuffle([
+      { text: correct, ok: true, kind: "ok" },
+      { text: wrongArt, ok: false, kind: "art" },
+      { text: wrongPol, ok: false, kind: "pol" }
+    ]);
+  }
+  function drawTienes() {
+    const q = state.questions[state.qIndex];
+    if (!q) return;
+    const opts = tienesOptions(q);
+    state.currentOpts = opts;
+    const text = `¿Tienes ${q.item.word}?`;
+    stage.innerHTML = `
+      <div class="ask-grid">
+        <div class="ask-bag" data-testid="ask-bag">
+          <div class="bag-scene">
+            <img class="bag" src="assets/img/mochila-abierta.webp" alt="Tu mochila">
+            <div class="inside">${state.bag.map((b) => `<span class="mini"><img src="${b.src}" alt="${b.word}"></span>`).join("")}</div>
+          </div>
+        </div>
+        <div class="ask-side">
+          <div class="prompt-row">
+            <img class="ask-pic" src="${q.item.src}" alt="${q.item.desc}">
+            <p class="prompt" data-testid="ask-q">${text}</p>
+            <button class="speak-btn" type="button" id="btn-play" aria-label="Escuchar la pregunta">🔊</button>
+          </div>
+          <p class="feedback" data-testid="feedback"></p>
+          <div class="answers" data-testid="answers">
+            ${opts.map((o, i) => `<button type="button" class="choice answer" data-i="${i}" data-kind="${o.kind}">${o.text}</button>`).join("")}
+          </div>
+          <p class="count" aria-hidden="true">${state.qIndex + 1} / ${state.questions.length}</p>
+        </div>
+      </div>`;
+    $("btn-play").onclick = () => speak(text);
+    stage.querySelectorAll(".answer").forEach((b) => b.addEventListener("click", () => answerTienes(Number(b.dataset.i), b)));
+    say("Mira tu mochila.", "idle");
+    announce(`${text} Elige la respuesta.`);
+    speak(text);
+  }
+  function answerTienes(i, btn) {
+    if (state.busy || state.screen !== "tienes") return;
+    const q = state.questions[state.qIndex];
+    const o = state.currentOpts && state.currentOpts[i];
+    if (!q || !o || btn.getAttribute("aria-disabled") === "true") return;
+    const key = "t:" + state.qIndex;
+    if (o.ok) {
+      score(key, state.missesThis === 0, q.item.id);
+      btn.classList.add("correct");
+      stage.querySelectorAll(".answer").forEach((b) => { b.disabled = true; });
+      sfx.ok();
+      const c = centerOf(btn); burst(c.x, c.y, 20);
+      setFeedback("¡Sí!", true);
+      say("¡Correcto!", "happy");
+      announce(o.text);
+      speak(o.text);
+      state.qIndex += 1;
+      state.missesThis = 0;
+      later(1100, () => (state.qIndex >= state.questions.length ? roundDone(4) : drawTienes()));
+    } else {
+      state.missesThis += 1;
+      score(key, false, q.item.id);
+      btn.setAttribute("aria-disabled", "true");
+      flagWrong(btn);
+      const bag = stage.querySelector(".ask-bag"); flagWrong(bag);
+      sfx.oops();
+      const msg = o.kind === "art" ? "Mmm… ¿un o una? Prueba otra vez." : "Mira otra vez la mochila.";
+      setFeedback(msg);
+      say(o.kind === "art" ? "¿Un o una?" : "Mira la mochila.", "think");
+      announce(msg);
+      speak(msg);
+    }
+  }
+
+  /* ---------- Between rounds ---------- */
+  function roundDone(n) {
+    confetti();
+    sfx.round();
+    say("¡Ronda completa!", "happy");
+    if (n >= 4) later(900, beginFiesta);
+    else later(900, () => beginRound(n));
+  }
+
+  /* ---------- Fiesta ---------- */
+  function starsFor(rate) { return rate >= 0.9 ? 3 : rate >= 0.7 ? 2 : 1; }
+  function beginFiesta() {
+    state.screen = "fiesta";
+    state.round = 4;
+    $("kicker").textContent = "Unidad 2 · ¡Terminaste!";
+    $("title").textContent = "¿Qué hay en mi mochila?";
+    renderMap();
+    const total = state.attempts || 1;
+    const rate = state.firstTry / total;
+    const stars = starsFor(rate);
+    const pct = Math.round(rate * 100);
+    const bag = state.bag.length ? state.bag : ITEMS.slice(0, EMPACA_N);
+    const sentence = `En mi mochila tengo ${listSentence(bag)}.`;
+    const review = Object.keys(state.missesByItem).map((id) => withArt(byId(id)));
+    setSay("Stars = first-try accuracy. Ask children to say the full sentence again. Teacher summary below.");
+    stage.innerHTML = `
+      <section class="celebrate enter" data-testid="fiesta">
+        <h2 class="prompt">¡Ya sé qué hay en mi mochila!</h2>
+        <div class="pack-shot"><img src="assets/img/mochila.webp" alt="Una mochila cerrada"></div>
+        <div class="stars" role="img" aria-label="${stars} de 3 estrellas" data-testid="stars">
+          ${[0, 1, 2].map((k) => `<span class="star ${k < stars ? "on" : "off"}" style="animation-delay:${k * 0.25}s">${k < stars ? "★" : "☆"}</span>`).join("")}
+        </div>
+        <p class="prompt">A la primera: ${state.firstTry} de ${state.attempts} (${pct} %)</p>
+        <p class="full-sentence" data-testid="fiesta-sentence">${sentence}</p>
+        <p class="lead">${stars === 3 ? "¡Excelente! Lo hiciste muy bien." : "¡Terminaste! Juega otra vez para ganar más estrellas."}</p>
+        <div class="actions" style="justify-content:center">
+          <button class="btn" type="button" id="btn-again" data-testid="again">Jugar otra vez</button>
+          <button class="btn secondary" type="button" id="btn-home2">Inicio</button>
+        </div>
+        <ul class="recap plain-list">
+          ${ITEMS.map((it) => `<li><figure class="${it.art}"><img src="${it.src}" alt=""><figcaption>${withArt(it)}</figcaption></figure></li>`).join("")}
+        </ul>
+        <details class="teacher-panel" data-testid="teacher-panel">
+          <summary>Para el docente</summary>
+          <ul>
+            ${ROUNDS.map((r, i) => `<li>${r.name}: ${state.roundStats[i].ok} de ${state.roundStats[i].total} a la primera</li>`).join("")}
+          </ul>
+          <p>${review.length ? "Palabras para repasar: " + review.join(", ") + "." : "Sin palabras para repasar."}</p>
+        </details>
+      </section>`;
+    $("btn-again").onclick = () => { if (state.busy) return; sfx.tap(); startGame(); };
+    $("btn-home2").onclick = () => startScreen();
+    sfx.fanfare();
+    confetti();
+    setTimeout(() => { const s = stage.querySelector(".stars"); if (s) { const c = centerOf(s); burst(c.x, c.y, 40, 9); } }, 300);
+    say(stars === 3 ? "¡Tres estrellas!" : "¡Lo lograste!", "happy");
+    announce(`Juego terminado. ${stars} de 3 estrellas. A la primera, ${state.firstTry} de ${state.attempts}. ${sentence}`);
+    speak([stars === 3 ? "¡Excelente!" : "¡Terminaste!", sentence]);
+  }
+
+  /* ---------- Drag, tap-tap and keyboard pick-and-place ---------- */
+  let ghost = null;
+  let onDropFn = null;
+  function bindDrag(root, onDrop) {
+    onDropFn = onDrop;
+    root.querySelectorAll(".tray .item").forEach((el) => {
+      el.addEventListener("pointerdown", (e) => pick(e, el));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleHold(el); }
+        if (e.key === "Escape") clearHold();
+      });
+      el.addEventListener("click", (e) => { if (e.detail === 0) return; e.preventDefault(); });
+    });
+    root.querySelectorAll("[data-basket], [data-pocket]").forEach((t) => {
+      t.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && state.held) {
+          e.preventDefault();
+          const id = state.held.dataset.id;
+          clearHold();
+          onDropFn(id, t);
+        }
+      });
+      t.addEventListener("pointerup", () => {
+        if (state.held && !ghost) {
+          const id = state.held.dataset.id;
+          clearHold();
+          onDropFn(id, t);
+        }
+      });
+      t.addEventListener("pointerenter", () => { if (ghost) t.classList.add("over"); });
+      t.addEventListener("pointerleave", () => t.classList.remove("over"));
+    });
+  }
+  function toggleHold(el) {
+    if (state.busy) return;
+    if (state.held === el) { clearHold(); announce("Soltado."); return; }
+    clearHold();
+    state.held = el;
+    el.classList.add("held");
+    el.setAttribute("aria-pressed", "true");
+    sfx.tap();
+    const where = state.screen === "empaca" ? "un bolsillo" : "una caja";
+    say(`Ahora elige ${where}.`, "idle");
+    announce(`Tomaste ${el.getAttribute("aria-label").split(".")[0]}. Ve a ${where} y pulsa Enter.`);
+  }
+  function pick(e, el) {
+    if (state.busy) return;
+    if (e.button != null && e.button !== 0) return;
+    e.preventDefault();
+    clearHold();
+    state.held = el;
+    el.classList.add("dragging");
+    ghost = el.cloneNode(true);
+    ghost.classList.add("ghost");
+    ghost.removeAttribute("data-id");
+    document.body.appendChild(ghost);
+    moveGhost(e);
+    try { el.setPointerCapture(e.pointerId); } catch (_) { /* synthetic */ }
+    const move = (ev) => {
+      moveGhost(ev);
+      const t = dropTarget(ev);
+      stage.querySelectorAll(".over").forEach((x) => { if (x !== t) x.classList.remove("over"); });
+      if (t) t.classList.add("over");
+    };
+    const up = (ev) => {
+      try { el.releasePointerCapture(ev.pointerId); } catch (_) { /* ignore */ }
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+      const t = dropTarget(ev);
+      stage.querySelectorAll(".over").forEach((x) => x.classList.remove("over"));
+      if (ghost) { ghost.remove(); ghost = null; }
+      if (t) { const id = el.dataset.id; clearHold(); onDropFn(id, t); }
+      else {
+        el.classList.remove("dragging");
+        el.classList.add("held");
+        el.setAttribute("aria-pressed", "true");
+        sfx.tap();
+        const where = state.screen === "empaca" ? "un bolsillo" : "una caja";
+        say(`Ahora toca ${where}.`, "idle");
+        announce(`Tomaste ${el.getAttribute("aria-label").split(".")[0]}. Ahora toca ${where}.`);
+      }
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+  }
+  function moveGhost(e) {
+    if (!ghost) return;
+    ghost.style.left = e.clientX - 60 + "px";
+    ghost.style.top = e.clientY - 60 + "px";
+  }
+  function dropTarget(e) {
+    if (ghost) ghost.style.display = "none";
+    const node = document.elementFromPoint(e.clientX, e.clientY);
+    if (ghost) ghost.style.display = "";
+    return node && node.closest("[data-basket], [data-pocket]");
+  }
+  function clearHold() {
+    const h = state && state.held;
+    if (h) {
+      h.classList.remove("dragging", "held");
+      h.removeAttribute("aria-pressed");
+    }
+    if (state) state.held = null;
+    if (ghost) { ghost.remove(); ghost = null; }
+  }
+
+  /* ---------- Top controls ---------- */
+  $("btn-voice").onclick = () => {
+    prefs.voice = !prefs.voice;
+    $("btn-voice").setAttribute("aria-pressed", prefs.voice ? "true" : "false");
+    if (!prefs.voice && window.speechSynthesis) window.speechSynthesis.cancel();
+    announce(prefs.voice ? "Voz activada." : "Voz silenciada.");
+  };
+  $("btn-sfx").onclick = () => {
+    prefs.sfx = !prefs.sfx;
+    $("btn-sfx").setAttribute("aria-pressed", prefs.sfx ? "true" : "false");
+    announce(prefs.sfx ? "Sonidos activados." : "Sonidos silenciados.");
+  };
+  $("btn-teacher").onclick = () => setTeacher(!prefs.teacher);
+  $("btn-home").onclick = () => { if (window.speechSynthesis) window.speechSynthesis.cancel(); startScreen(); };
+
+  /* ---------- Test hook (documented in README; not shown on screen) ---------- */
+  window.Juego = {
+    state, ITEMS, ROUNDS, SCORED_TOTAL, prefs,
+    reset, startScreen, startGame, beginRound, beginFiesta,
+    hasVoice, starsFor, guessListen, onSortDrop, onPackDrop, answerTienes,
+    // jump straight into a round for previews/tests (skips the splash)
+    goto(i) {
+      reset();
+      state.round = i;
+      state.screen = ROUNDS[i].id;
+      $("kicker").textContent = "Unidad 2 · Ronda " + (i + 1) + " de 4";
+      renderMap();
+      [setupEscucha, setupClasifica, setupEmpaca, setupTienes][i]();
+    },
+    escuchaTarget() { const it = state.queue[state.qIndex]; return it && it.id; },
+    packTarget() { const it = state.packList[state.qIndex]; return it && { id: it.id, art: it.art }; },
+    tienesCorrectIndex() { return (state.currentOpts || []).findIndex((o) => o.ok); }
+  };
+
+  reset();
+  startScreen();
+})();

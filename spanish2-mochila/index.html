@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¿Qué hay en mi mochila? Juego Unidad 2</title>
+  <meta name="description" content="Juego interactivo de español: un y una, y el vocabulario de la mochila. Unidad 2.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#stage">Ir al juego</a>
+
+  <header class="top">
+    <p class="kicker" id="kicker">Unidad 2</p>
+    <h1 class="title" id="title">¿Qué hay en mi mochila?</h1>
+    <div class="top-actions">
+      <button type="button" id="btn-home" class="icon-btn" hidden data-testid="home">Inicio</button>
+      <button type="button" id="btn-voice" class="icon-btn" aria-pressed="true" aria-label="Activar o silenciar la voz">Voz</button>
+      <button type="button" id="btn-sfx" class="icon-btn" aria-pressed="true" aria-label="Activar o silenciar los sonidos">Sonidos</button>
+      <button type="button" id="btn-teacher" class="icon-btn" aria-pressed="false" aria-label="Modo pizarra para la maestra o el maestro">Pizarra</button>
+    </div>
+  </header>
+
+  <p id="voice-banner" class="voice-banner" hidden data-testid="voice-banner">
+    No hay voz en español en este dispositivo. Pide a tu maestra que lea en voz alta. También puedes leer la palabra en la pantalla.
+  </p>
+
+  <nav class="map" id="map" hidden data-testid="map" aria-label="Las 4 rondas"></nav>
+
+  <div class="progress" id="progress" hidden>
+    <p class="score" id="scoreline"></p>
+  </div>
+
+  <p class="teacher-say" id="teacher-say" hidden></p>
+
+  <div class="play-shell">
+    <aside class="guide" id="guide" aria-hidden="false">
+      <div class="mascot" id="mascot" data-mood="idle">
+        <!-- Friendly backpack buddy: decorative, labelled by the speech bubble -->
+        <svg viewBox="0 0 120 140" width="120" height="140" aria-hidden="true" focusable="false">
+          <ellipse cx="60" cy="128" rx="32" ry="6" fill="rgba(35,48,59,.12)"/>
+          <path d="M36 58 h48 v52 c0 14-10 24-24 24s-24-10-24-24z" fill="#6B4FBB"/>
+          <path d="M44 58 h32 v44 c0 10-7 18-16 18s-16-8-16-18z" fill="#F3EEFC"/>
+          <path d="M42 38 c0-18 36-18 36 0 v22 H42z" fill="#6B4FBB"/>
+          <circle cx="60" cy="36" r="22" fill="#6B4FBB"/>
+          <circle cx="60" cy="36" r="18" fill="#E8DFFC"/>
+          <g class="eyes">
+            <circle cx="52" cy="36" r="5" fill="#23303B"/>
+            <circle cx="68" cy="36" r="5" fill="#23303B"/>
+            <circle cx="53.5" cy="34.5" r="1.6" fill="#FFF"/>
+            <circle cx="69.5" cy="34.5" r="1.6" fill="#FFF"/>
+          </g>
+          <path class="brow" d="M46 28 q6-4 12 0" fill="none" stroke="#23303B" stroke-width="2" stroke-linecap="round"/>
+          <path class="brow brow-r" d="M62 28 q6-4 12 0" fill="none" stroke="#23303B" stroke-width="2" stroke-linecap="round"/>
+          <path class="mouth" d="M52 44 q8 8 16 0" fill="none" stroke="#23303B" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="60" cy="78" r="5" fill="#F2B705"/>
+        </svg>
+      </div>
+      <p class="bubble" id="bubble">¡Hola! ¿Jugamos?</p>
+    </aside>
+
+    <main id="stage" class="stage" tabindex="-1"></main>
+  </div>
+
+  <p id="live" class="live" aria-live="polite" aria-atomic="true"></p>
+  <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <script src="game.js"></script>
+</body>
+</html>
