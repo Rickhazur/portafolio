@@ -32,7 +32,8 @@
   const CLASIFICA_N = 10; // drawn from the 12-item bank
   const EMPACA_N = 5;
   const TIENES_N = 6;     // 3 yes + 3 no
-  const SCORED_TOTAL = ESCUCHA_N + CLASIFICA_N + EMPACA_N + TIENES_N; // 27
+  const SCORED_TOTAL = ESCUCHA_N + CLASIFICA_N + EMPACA_N + TIENES_N; // 27 (stars)
+  const EVALUATED_ITEMS = CLASIFICA_N + EMPACA_N + TIENES_N; // 21 (ABCD / Kirkpatrick N2)
 
   /* ---------- State (one reset for everything) ---------- */
   const state = {};
@@ -48,7 +49,7 @@
       attempts: 0,
       firstTry: 0,
       scored: new Set(),
-      roundStats: ROUNDS.map(() => ({ ok: 0, total: 0, pocketOk: 0, pocketTotal: 0, objectOk: 0, objectTotal: 0 })),
+      roundStats: ROUNDS.map(() => ({ ok: 0, total: 0, pocketOk: 0, pocketTotal: 0, objectOk: 0, objectTotal: 0, pocketHinted: 0, objectHinted: 0 })),
       missesByItem: {},
       objectTried: new Set(),
       pocketTried: new Set(),
@@ -56,8 +57,10 @@
       qIndex: 0,
       missesThis: 0,
       consecArticleMiss: 0,
+      articleMissed: new Set(),
       hintQueued: false,
       hintItemId: null,
+      hintAllLabels: false,
       hintsUsed: 0,
       hintedIds: [],
       tray: [],
@@ -449,11 +452,13 @@
   function score(key, ok, itemId) {
     if (state.scored.has(key)) return false;
     state.scored.add(key);
+    const hinted = !!(itemId && state.hintedIds.includes(itemId));
+    if (hinted) ok = false;
     state.attempts += 1;
     const rs = state.roundStats[state.round];
     if (rs) { rs.total += 1; if (ok) rs.ok += 1; }
     if (ok) state.firstTry += 1;
-    else if (itemId) state.missesByItem[itemId] = (state.missesByItem[itemId] || 0) + 1;
+    else if (itemId && !hinted) state.missesByItem[itemId] = (state.missesByItem[itemId] || 0) + 1;
     renderProgress();
     return true;
   }
@@ -693,18 +698,23 @@
     state.tray = shuffle(una.slice(0, nUna).concat(un.slice(0, CLASIFICA_N - nUna)));
     state.sorted = { un: [], una: [] };
     state.consecArticleMiss = 0;
+    state.articleMissed = new Set();
     state.hintQueued = false;
     state.hintItemId = null;
+    state.hintAllLabels = false;
     setSay("Children drag each object to un or una. Cards start without labels; they decide.");
     drawSort();
     say("¿Un o una? Arrastra cada cosa.", "idle");
   }
   function plainCard(it, extra) {
-    const hinted = state.hintItemId === it.id;
-    const tag = hinted
-      ? `<span class="tag ${it.art}" data-testid="hint-tag" aria-hidden="true">${it.art}</span>`
+    const showLabel = state.hintAllLabels || state.hintItemId === it.id;
+    const tag = showLabel
+      ? `<span class="tag ${it.art}" data-testid="hint-tag">${it.art}</span>`
       : "";
-    return `<button type="button" class="item plain${hinted ? " hinted" : ""} ${extra || ""}" data-id="${it.id}"${hinted ? ' data-hinted="true"' : ""} aria-label="${it.word}. Pulsa para tomar.">
+    const label = showLabel
+      ? `${it.word}, pista: ${it.art}. Pulsa para tomar.`
+      : `${it.word}. Pulsa para tomar.`;
+    return `<button type="button" class="item plain${showLabel ? " hinted" : ""} ${extra || ""}" data-id="${it.id}"${showLabel ? ' data-hinted="true"' : ""} aria-label="${label}">
       ${tag}<img src="${it.src}" alt=""></button>`;
   }
   function placedCard(it) {
@@ -745,7 +755,6 @@
     const key = "c:" + id;
     if (art === it.art) {
       score(key, true, id);
-      state.consecArticleMiss = 0;
       if (state.hintItemId === id) state.hintItemId = null;
       state.tray = state.tray.filter((x) => x.id !== id);
       state.sorted[art].push(it);
@@ -764,28 +773,35 @@
       }
     } else {
       score(key, false, id);
-      state.consecArticleMiss += 1;
+      // Only the first article miss on each card feeds the hint streak.
+      if (!state.articleMissed.has(id)) {
+        state.articleMissed.add(id);
+        state.consecArticleMiss += 1;
+      }
       let hintedNow = false;
       if (state.consecArticleMiss >= 2 && !state.hintItemId) {
-        const others = state.tray.filter((x) => x.id !== id);
-        const pick = others[0] || state.tray.find((x) => x.id === id);
+        const unanswered = state.tray.filter((x) => x.id !== id && !state.scored.has("c:" + x.id));
+        const pick = unanswered[0];
         if (pick) {
           state.hintItemId = pick.id;
           state.hintsUsed += 1;
           if (!state.hintedIds.includes(pick.id)) state.hintedIds.push(pick.id);
+          state.consecArticleMiss = 0;
           hintedNow = true;
-          drawSort();
         }
       }
+      if (hintedNow) drawSort();
       sfx.oops();
-      if (!hintedNow) {
-        const card = stage.querySelector(`.tray .item[data-id="${id}"]`);
-        flagWrong(card);
-        flagWrong(target);
-      }
-      setFeedback("Mmm… ¿un o una? Prueba otra vez.");
-      say("Mmm… prueba otra vez.", "think");
-      announce("Todavía no. Prueba otra vez.");
+      const card = stage.querySelector(`.tray .item[data-id="${id}"]`);
+      const basket = stage.querySelector(`[data-basket="${art}"]`);
+      flagWrong(card);
+      flagWrong(basket);
+      const hintNote = hintedNow ? " Pista: mira la etiqueta en la ficha." : "";
+      setFeedback("Mmm… ¿un o una? Prueba otra vez." + hintNote);
+      say(hintedNow ? "Pista: mira la etiqueta." : "Mmm… prueba otra vez.", "think");
+      announce(hintedNow
+        ? "Todavía no. Prueba otra vez. Pista: mira la etiqueta en la ficha."
+        : "Todavía no. Prueba otra vez.");
       speak("Prueba otra vez.");
     }
   }
@@ -799,19 +815,26 @@
     state.bag = [];
     state.qIndex = 0;
     state.consecArticleMiss = 0;
+    state.articleMissed = new Set();
     state.hintQueued = false;
     state.hintItemId = null;
+    state.hintAllLabels = false;
     setSay("Children hear the object name, find it and drop it in the un or una pocket. The article is modelled only after a correct drop. Cards start without labels.");
     drawPack();
   }
   function drawPack() {
     const item = state.packList[state.qIndex];
     if (!item) { drawPackDone(); return; }
+    let justHinted = false;
     if (state.hintQueued) {
-      state.hintItemId = item.id;
+      // Labels on every tray card; never uniquely mark the target.
+      state.hintAllLabels = true;
+      state.hintItemId = null;
       state.hintsUsed += 1;
       if (!state.hintedIds.includes(item.id)) state.hintedIds.push(item.id);
       state.hintQueued = false;
+      state.consecArticleMiss = 0;
+      justHinted = true;
     }
     const tray = ITEMS.filter((x) => !state.bag.some((b) => b.id === x.id));
     const shown = shuffle(tray);
@@ -842,8 +865,11 @@
     $("btn-instr").onclick = () => speak(packLines(item));
     bindDrag(stage, onPackDrop);
     bindRoving(stage.querySelector(".tray"), ".item");
-    say("¿Qué cosa? ¿Un o una?", "idle");
-    announce(packPrompt(item));
+    say(justHinted ? "Pista: mira la etiqueta." : "¿Qué cosa? ¿Un o una?", "idle");
+    if (justHinted) setFeedback("Pista: mira la etiqueta en la ficha.");
+    announce(justHinted
+      ? packPrompt(item) + " Pista: mira la etiqueta en la ficha."
+      : packPrompt(item));
     speak(packLines(item));
     focusPrompt();
   }
@@ -862,16 +888,19 @@
       if (!rs) return;
       if (okField === "pocket") { rs.pocketTotal += 1; rs.pocketOk += 1; }
       else if (okField === "pocket-miss") { rs.pocketTotal += 1; }
+      else if (okField === "pocket-hinted") { rs.pocketTotal += 1; rs.pocketHinted = (rs.pocketHinted || 0) + 1; }
       else if (okField === "object") { rs.objectTotal += 1; rs.objectOk += 1; }
       else if (okField === "object-miss") { rs.objectTotal += 1; }
+      else if (okField === "object-hinted") { rs.objectTotal += 1; rs.objectHinted = (rs.objectHinted || 0) + 1; }
     };
     if (id === item.id && pocket === item.art) {
       const tok = state.token;
-      mark("objectTried", "object");
-      mark("pocketTried", "pocket");
+      const hinted = state.hintedIds.includes(item.id);
+      mark("objectTried", hinted ? "object-hinted" : "object");
+      mark("pocketTried", hinted ? "pocket-hinted" : "pocket");
       score(key, state.missesThis === 0, item.id);
       state.missesThis = 0;
-      state.consecArticleMiss = 0;
+      state.hintAllLabels = false;
       if (state.hintItemId === item.id) state.hintItemId = null;
       setBusy(true);
       sfx.whoosh();
@@ -896,8 +925,11 @@
       else {
         mark("objectTried", "object");
         mark("pocketTried", "pocket-miss");
-        state.consecArticleMiss += 1;
-        if (state.consecArticleMiss >= 2) state.hintQueued = true;
+        if (!state.articleMissed.has(item.id)) {
+          state.articleMissed.add(item.id);
+          state.consecArticleMiss += 1;
+          if (state.consecArticleMiss >= 2) state.hintQueued = true;
+        }
       }
       score(key, false, item.id);
       sfx.oops();
@@ -1101,10 +1133,10 @@
             const yn = (ok) => ok ? "cumplido" : "no cumplido";
             const em = state.roundStats[2] || {};
             return `<ul>
-              <li data-testid="obj-1">Objetivo 1 (un o una sin etiqueta): ${yn(o.obj1)}. Clasifica ${o.clasifica.ok} de ${o.clasifica.total} (umbral 9 de 10). Empaca, solo el bolsillo: ${o.empacaPocket.ok} de ${o.empacaPocket.total} (umbral 4 de 5). Objeto equivocado no cuenta en este objetivo (${em.objectOk || 0} de ${em.objectTotal || 0} a la primera).</li>
+              <li data-testid="obj-1">Objetivo 1 (un o una sin etiqueta): ${yn(o.obj1)}. Clasifica ${o.clasifica.ok} de ${o.clasifica.total} (umbral 9 de 10). Empaca, solo el bolsillo: ${o.empacaPocket.ok} de ${o.empacaPocket.total} (umbral 4 de 5). Un acierto con pista no suma aquí. Objeto a la primera: ${em.objectOk || 0} de ${em.objectTotal || 0}${(em.objectHinted || 0) ? ` (${em.objectHinted} con pista, no cuentan como acierto)` : ""}.</li>
               <li data-testid="obj-2">Objetivo 2 (frase completa): ${yn(o.obj2)}. ¿Tienes…? ${o.tienes.ok} de ${o.tienes.total} (umbral 5 de 6).</li>
               <li data-testid="obj-escucha">Escucha (ejemplo resuelto, con etiquetas): ${o.escucha.ok} de ${o.escucha.total}. No entra en el criterio de logro.</li>
-              <li data-testid="hints-used">Pistas de etiqueta un/una (tras 2 errores seguidos en Clasifica o Empaca): ${state.hintsUsed}.</li>
+              <li data-testid="hints-used">Pistas de etiqueta un/una (tras el primer error de artículo en 2 fichas distintas, en Clasifica o Empaca): ${state.hintsUsed}.</li>
               ${ROUNDS.map((r, i) => `<li>${r.name}: ${state.roundStats[i].ok} de ${state.roundStats[i].total} a la primera (estrellas; 90 % y 70 % son independientes de los umbrales ABCD).</li>`).join("")}
             </ul>
             <p>${review.length ? "Palabras para repasar: " + review.join(", ") + "." : "Sin palabras para repasar."}</p>`;
@@ -1297,11 +1329,12 @@
 
   /* ---------- Test hook (documented in README; not shown on screen) ---------- */
   window.Juego = {
-    state, ITEMS, ROUNDS, SCORED_TOTAL, prefs,
+    state, ITEMS, ROUNDS, SCORED_TOTAL, EVALUATED_ITEMS, prefs,
     reset, startScreen, startGame, beginRound, beginFiesta,
     hasVoice, hasRecorded, audioWillPlay, starsFor, guessListen, onSortDrop, onPackDrop, answerTienes,
     AUDIO_MANIFEST, allSpokenPhrases, sentenceParts, speak, unlockAudio, stopSpeak,
-    tienesOptions, packPrompt, packLines, speechLog, isSpeaking, afterAudio, objectivesMet, CLASIFICA_N, setupTienes, setupClasifica,
+    tienesOptions, packPrompt, packLines, speechLog, isSpeaking, afterAudio, objectivesMet,
+    ESCUCHA_N, CLASIFICA_N, EMPACA_N, TIENES_N, setupTienes, setupClasifica,
     clearSpeechLog() { speechLog.length = 0; },
     clearFx, focusPrompt, focusFirstTarget,
     // jump straight into a round for previews/tests (skips the splash).

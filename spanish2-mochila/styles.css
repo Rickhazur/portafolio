@@ -819,6 +819,38 @@ body.teacher[data-screen="clasifica"] .prompt { font-size: clamp(1.55rem, 2.3vw,
   .basket .item img { max-height: 40px; }
   body[data-screen="clasifica"] .tray .item { min-height: 68px; }
   body[data-screen="clasifica"] .tray .item img { max-height: 50px; }
+  /* Fiesta at 1280×800 and 1366×768 (height ≤820, width ≥521): 2 rows of 6, no scroll.
+     390×844 is narrower than 521px and taller than 820px, so this does not apply there. */
+  body[data-screen="fiesta"] .celebrate .pack-shot { display: none; }
+  body[data-screen="fiesta"] .celebrate .lead { display: none; }
+  body[data-screen="fiesta"] .stars { font-size: 1.7rem; letter-spacing: 0.12em; }
+  body[data-screen="fiesta"] .celebrate .prompt { font-size: clamp(1.05rem, 2.2vw, 1.35rem); }
+  body[data-screen="fiesta"] .full-sentence { font-size: clamp(0.95rem, 1.8vw, 1.2rem); }
+  body[data-screen="fiesta"] .recap,
+  body[data-screen="fiesta"] .recap.plain-list {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    max-width: 920px;
+    margin-inline: auto;
+  }
+  body[data-screen="fiesta"] .recap.plain-list > li { width: auto; min-width: 0; }
+  body[data-screen="fiesta"] .recap figure { width: auto; padding: 4px 2px; }
+  body[data-screen="fiesta"] .recap img { width: 56px; height: 56px; }
+  body[data-screen="fiesta"] .recap figcaption { font-size: 0.72rem; }
+  body[data-screen="fiesta"] .teacher-panel { padding: 2px 10px; font-size: 0.85rem; }
+}
+
+@media (max-width: 400px) {
+  /* Title on its own row so "¿Qué hay en mi mochila?" stays within 2 lines at 360 px. */
+  .top {
+    grid-template-columns: 1fr;
+    grid-template-areas: "title" "actions";
+    gap: 2px;
+  }
+  .title { font-size: 1.05rem; line-height: 1.2; max-width: 100%; }
+  .top-actions { justify-content: flex-start; }
 }
 
 /* Short phones (e.g. 360×740): Fiesta recap + buttons stay on one screen.
