@@ -650,6 +650,25 @@ body.teacher .recap img { width: 40px; height: 40px; }
 body.teacher .recap figcaption { font-size: 0.75rem; }
 body.teacher .teacher-panel { max-width: min(100%, 72ch); font-size: 1rem; padding: 4px 14px; }
 
+/* 10 Clasifica tiles in two rows on the board, so nothing sits below the fold. */
+body.teacher[data-screen="clasifica"] .tray {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+body.teacher[data-screen="clasifica"] .tray .item {
+  min-height: 132px;
+  padding: 8px 6px;
+}
+body.teacher[data-screen="clasifica"] .tray .item img { max-height: 100px; }
+body.teacher[data-screen="clasifica"] .basket {
+  min-height: 110px;
+  padding: 40px 8px 8px;
+}
+body.teacher[data-screen="clasifica"] .basket .item { width: 80px; min-height: 64px; }
+body.teacher[data-screen="clasifica"] .basket .item img { max-height: 48px; }
+body.teacher[data-screen="clasifica"] .sort-wrap { gap: 10px; }
+body.teacher[data-screen="clasifica"] .prompt { font-size: clamp(1.55rem, 2.3vw, 2.35rem); }
+
 @media (max-width: 900px) {
   .play-grid, .tray { grid-template-columns: repeat(3, 1fr); }
 }
@@ -751,7 +770,17 @@ body.teacher .teacher-panel { max-width: min(100%, 72ch); font-size: 1rem; paddi
   }
   .choice { min-width: 42%; }
   .choice.answer { font-size: 1.0rem; min-height: 44px; padding: 6px 10px; }
-  .pocket { min-height: 44px; padding: 22px 4px 4px; }
+  .pocket {
+    min-height: 58px;
+    padding: 26px 6px 6px;
+    overflow: visible;
+  }
+  .pocket h3 {
+    top: 4px;
+    left: 6px;
+    font-size: 1.05rem;
+    line-height: 1;
+  }
   .basket { padding: 28px 6px 6px; min-height: 0; }
   .basket .item { width: 52px; min-height: 52px; }
   .basket .item img { max-height: 32px; }
@@ -783,4 +812,28 @@ body.teacher .teacher-panel { max-width: min(100%, 72ch); font-size: 1rem; paddi
   .celebrate .pack-shot img { max-height: 90px; }
   .stars { font-size: 2rem; }
   .play-shell { padding-bottom: 8px; }
+  .sort-wrap { gap: 8px; }
+  .baskets { gap: 8px; }
+  .basket { min-height: 96px; padding: 36px 8px 8px; }
+  .basket .item { width: 72px; min-height: 56px; }
+  .basket .item img { max-height: 40px; }
+  body[data-screen="clasifica"] .tray .item { min-height: 68px; }
+  body[data-screen="clasifica"] .tray .item img { max-height: 50px; }
+}
+
+/* Short phones (e.g. 360×740): Fiesta recap + buttons stay on one screen.
+   390×844 is taller than 760, so its recap figure size is unchanged. */
+@media (max-height: 760px) {
+  .celebrate { gap: 4px; }
+  .celebrate .prompt { font-size: 1.05rem; }
+  .celebrate .full-sentence { font-size: 0.9rem; }
+  .celebrate .pack-shot { display: none; }
+  .celebrate .lead { display: none; }
+  .stars { font-size: 1.55rem; letter-spacing: 0.1em; }
+  .recap, .recap.plain-list { gap: 4px; }
+  .recap figure { padding: 3px 2px; }
+  .recap img { width: 32px; height: 32px; }
+  .recap figcaption { font-size: 0.62rem; }
+  .teacher-panel { padding: 2px 8px; font-size: 0.82rem; }
+  .actions .btn { font-size: 0.95rem; }
 }

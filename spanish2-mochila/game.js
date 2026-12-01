@@ -11,14 +11,14 @@
     { id: "libro", word: "libro", art: "un", src: "assets/img/libro.webp", desc: "libro amarillo" },
     { id: "cuaderno", word: "cuaderno", art: "un", src: "assets/img/cuaderno.webp", desc: "cuaderno morado" },
     { id: "borrador", word: "borrador", art: "un", src: "assets/img/borrador.webp", desc: "borrador morado y rosado" },
-    { id: "sacapuntas", word: "sacapuntas", art: "un", src: "assets/img/sacapuntas.webp", desc: "sacapuntas de metal rojo y plata" },
+    { id: "sacapuntas", word: "sacapuntas", art: "un", src: "assets/img/sacapuntas.webp", desc: "sacapuntas de metal plateado" },
     { id: "marcador", word: "marcador", art: "un", src: "assets/img/marcador.webp", desc: "marcador rojo" },
     { id: "regla", word: "regla", art: "una", src: "assets/img/regla.webp", desc: "regla amarilla" },
     { id: "tijera", word: "tijera", art: "una", src: "assets/img/tijera.webp", desc: "tijera amarilla" },
     { id: "carpeta", word: "carpeta", art: "una", src: "assets/img/carpeta.webp", desc: "carpeta morada" },
     { id: "cartuchera", word: "cartuchera", art: "una", src: "assets/img/cartuchera.webp", desc: "cartuchera morada" },
     { id: "tiza", word: "tiza", art: "una", src: "assets/img/tiza.webp", desc: "una tiza blanca" },
-    { id: "grapadora", word: "grapadora", art: "una", src: "assets/img/grapadora.webp", desc: "grapadora de metal" }
+    { id: "grapadora", word: "grapadora", art: "una", src: "assets/img/grapadora.webp", desc: "grapadora roja" }
   ];
   const byId = (id) => ITEMS.find((x) => x.id === id);
 
@@ -55,6 +55,11 @@
       queue: [],
       qIndex: 0,
       missesThis: 0,
+      consecArticleMiss: 0,
+      hintQueued: false,
+      hintItemId: null,
+      hintsUsed: 0,
+      hintedIds: [],
       tray: [],
       sorted: { un: [], una: [] },
       packList: [],
@@ -680,20 +685,27 @@
     if (rw) rw.hidden = audioWillPlay();
   }
 
-  /* ---------- Round 2: Clasifica (no hints) ---------- */
+  /* ---------- Round 2: Clasifica (labels hidden; hint after 2 article misses) ---------- */
   function setupClasifica() {
     const un = shuffle(ITEMS.filter((x) => x.art === "un"));
     const una = shuffle(ITEMS.filter((x) => x.art === "una"));
     const nUna = [4, 5, 6][Math.floor(Math.random() * 3)];
     state.tray = shuffle(una.slice(0, nUna).concat(un.slice(0, CLASIFICA_N - nUna)));
     state.sorted = { un: [], una: [] };
-    setSay("Children drag each object to un or una. No labels on the cards now: they decide. Of 10 cards, 4, 5 or 6 are una (40-60%).");
+    state.consecArticleMiss = 0;
+    state.hintQueued = false;
+    state.hintItemId = null;
+    setSay("Children drag each object to un or una. Cards start without labels; they decide.");
     drawSort();
     say("¿Un o una? Arrastra cada cosa.", "idle");
   }
   function plainCard(it, extra) {
-    return `<button type="button" class="item plain ${extra || ""}" data-id="${it.id}" aria-label="${it.word}. Pulsa para tomar.">
-      <img src="${it.src}" alt=""></button>`;
+    const hinted = state.hintItemId === it.id;
+    const tag = hinted
+      ? `<span class="tag ${it.art}" data-testid="hint-tag" aria-hidden="true">${it.art}</span>`
+      : "";
+    return `<button type="button" class="item plain${hinted ? " hinted" : ""} ${extra || ""}" data-id="${it.id}"${hinted ? ' data-hinted="true"' : ""} aria-label="${it.word}. Pulsa para tomar.">
+      ${tag}<img src="${it.src}" alt=""></button>`;
   }
   function placedCard(it) {
     return `<div class="item ${it.art} placed" data-placed="${it.id}">
@@ -733,6 +745,8 @@
     const key = "c:" + id;
     if (art === it.art) {
       score(key, true, id);
+      state.consecArticleMiss = 0;
+      if (state.hintItemId === id) state.hintItemId = null;
       state.tray = state.tray.filter((x) => x.id !== id);
       state.sorted[art].push(it);
       sfx.ok();
@@ -750,10 +764,25 @@
       }
     } else {
       score(key, false, id);
+      state.consecArticleMiss += 1;
+      let hintedNow = false;
+      if (state.consecArticleMiss >= 2 && !state.hintItemId) {
+        const others = state.tray.filter((x) => x.id !== id);
+        const pick = others[0] || state.tray.find((x) => x.id === id);
+        if (pick) {
+          state.hintItemId = pick.id;
+          state.hintsUsed += 1;
+          if (!state.hintedIds.includes(pick.id)) state.hintedIds.push(pick.id);
+          hintedNow = true;
+          drawSort();
+        }
+      }
       sfx.oops();
-      const card = stage.querySelector(`.tray .item[data-id="${id}"]`);
-      flagWrong(card);
-      flagWrong(target);
+      if (!hintedNow) {
+        const card = stage.querySelector(`.tray .item[data-id="${id}"]`);
+        flagWrong(card);
+        flagWrong(target);
+      }
       setFeedback("Mmm… ¿un o una? Prueba otra vez.");
       say("Mmm… prueba otra vez.", "think");
       announce("Todavía no. Prueba otra vez.");
@@ -761,7 +790,7 @@
     }
   }
 
-  /* ---------- Round 3: Empaca (object + article, no hints) ---------- */
+  /* ---------- Round 3: Empaca (object + article; hint after 2 article misses) ---------- */
   function setupEmpaca() {
     const un = shuffle(ITEMS.filter((x) => x.art === "un"));
     const una = shuffle(ITEMS.filter((x) => x.art === "una"));
@@ -769,12 +798,21 @@
     state.packList = shuffle(una.slice(0, nUna).concat(un.slice(0, EMPACA_N - nUna)));
     state.bag = [];
     state.qIndex = 0;
-    setSay("Children hear the object name, find it and drop it in the un or una pocket. The article is modelled only after a correct drop. Cards have no labels.");
+    state.consecArticleMiss = 0;
+    state.hintQueued = false;
+    state.hintItemId = null;
+    setSay("Children hear the object name, find it and drop it in the un or una pocket. The article is modelled only after a correct drop. Cards start without labels.");
     drawPack();
   }
   function drawPack() {
     const item = state.packList[state.qIndex];
     if (!item) { drawPackDone(); return; }
+    if (state.hintQueued) {
+      state.hintItemId = item.id;
+      state.hintsUsed += 1;
+      if (!state.hintedIds.includes(item.id)) state.hintedIds.push(item.id);
+      state.hintQueued = false;
+    }
     const tray = ITEMS.filter((x) => !state.bag.some((b) => b.id === x.id));
     const shown = shuffle(tray);
     stage.innerHTML = `
@@ -833,6 +871,8 @@
       mark("pocketTried", "pocket");
       score(key, state.missesThis === 0, item.id);
       state.missesThis = 0;
+      state.consecArticleMiss = 0;
+      if (state.hintItemId === item.id) state.hintItemId = null;
       setBusy(true);
       sfx.whoosh();
       say("¡Adentro!", "happy");
@@ -853,7 +893,12 @@
     } else {
       state.missesThis += 1;
       if (id !== item.id) mark("objectTried", "object-miss");
-      else { mark("objectTried", "object"); mark("pocketTried", "pocket-miss"); }
+      else {
+        mark("objectTried", "object");
+        mark("pocketTried", "pocket-miss");
+        state.consecArticleMiss += 1;
+        if (state.consecArticleMiss >= 2) state.hintQueued = true;
+      }
       score(key, false, item.id);
       sfx.oops();
       flagWrong(card);
@@ -1059,6 +1104,7 @@
               <li data-testid="obj-1">Objetivo 1 (un o una sin etiqueta): ${yn(o.obj1)}. Clasifica ${o.clasifica.ok} de ${o.clasifica.total} (umbral 9 de 10). Empaca, solo el bolsillo: ${o.empacaPocket.ok} de ${o.empacaPocket.total} (umbral 4 de 5). Objeto equivocado no cuenta en este objetivo (${em.objectOk || 0} de ${em.objectTotal || 0} a la primera).</li>
               <li data-testid="obj-2">Objetivo 2 (frase completa): ${yn(o.obj2)}. ¿Tienes…? ${o.tienes.ok} de ${o.tienes.total} (umbral 5 de 6).</li>
               <li data-testid="obj-escucha">Escucha (ejemplo resuelto, con etiquetas): ${o.escucha.ok} de ${o.escucha.total}. No entra en el criterio de logro.</li>
+              <li data-testid="hints-used">Pistas de etiqueta un/una (tras 2 errores seguidos en Clasifica o Empaca): ${state.hintsUsed}.</li>
               ${ROUNDS.map((r, i) => `<li>${r.name}: ${state.roundStats[i].ok} de ${state.roundStats[i].total} a la primera (estrellas; 90 % y 70 % son independientes de los umbrales ABCD).</li>`).join("")}
             </ul>
             <p>${review.length ? "Palabras para repasar: " + review.join(", ") + "." : "Sin palabras para repasar."}</p>`;
