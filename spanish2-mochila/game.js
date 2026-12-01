@@ -139,8 +139,10 @@
   /* ---------- Voice: pre-recorded MP3s (Dalia) first, Web Speech only as fallback ---------- */
   const AUDIO_BASE = "assets/audio/";
   const AUDIO_MANIFEST = window.AUDIO_MANIFEST || {};
+  const AUDIO_DURATION = window.AUDIO_DURATION || {};
   const hasRecorded = Object.keys(AUDIO_MANIFEST).length > 0;
   let esVoice = null;
+  let lastSpoken = [];
   let voicesChecked = false;
   let audioUnlocked = false;
   let currentAudio = null;
@@ -232,8 +234,26 @@
     });
   }
 
+  function sequenceDurationMs(texts) {
+    const list = (Array.isArray(texts) ? texts : [texts]).filter((t) => t && String(t).trim());
+    let sum = 0;
+    for (const t of list) {
+      const file = AUDIO_MANIFEST[t];
+      const ms = file && AUDIO_DURATION[file];
+      sum += (typeof ms === "number" && ms > 0) ? ms : 4000;
+    }
+    return sum;
+  }
+  function audioCapMs(texts) {
+    const list = texts == null ? lastSpoken : texts;
+    const n = (Array.isArray(list) ? list : [list]).filter((t) => t && String(t).trim()).length;
+    if (!n) return 5000;
+    return Math.max(5000, sequenceDurationMs(list) + 2000);
+  }
+
   function speak(texts) {
     const list = (Array.isArray(texts) ? texts : [texts]).filter((t) => t && String(t).trim());
+    lastSpoken = list.slice();
     if (list.length) speechLog.push(...list);
     if (!prefs.voice || !list.length) return Promise.resolve(false);
     unlockAudio();
@@ -265,8 +285,11 @@
           resolve(ok);
         };
         const toWeb = () => {
-          if (fellBack) { done(false); return; }
+          // onerror and play().catch can both fire. The second call must not
+          // resolve the promise early: wait for the system voice (or its cap).
+          if (fellBack) return;
           fellBack = true;
+          if (currentAudio === a) currentAudio = null;
           speakWeb(text, tok).then(done);
         };
         a.onended = () => done(true);
@@ -290,13 +313,22 @@
       if (!window.speechSynthesis || !esVoice) { resolve(false); return; }
       if (tok !== playToken) { resolve(false); return; }
       const u = new SpeechSynthesisUtterance(text);
-      u.voice = esVoice;
-      u.lang = esVoice.lang || "es-MX";
+      try {
+        u.voice = esVoice;
+      } catch (_) { /* a test stub may not be a real SpeechSynthesisVoice */ }
+      u.lang = (esVoice && esVoice.lang) || "es-MX";
       u.rate = 0.88;
+      let settled = false;
+      const finish = (ok) => { if (settled) return; settled = true; clearTimeout(capTimer); resolve(ok); };
+      const capTimer = setTimeout(() => finish(false), audioCapMs([text]));
       u.onstart = notifyAudioPlaying;
-      u.onend = () => resolve(true);
-      u.onerror = () => resolve(false);
-      window.speechSynthesis.speak(u);
+      u.onend = () => finish(true);
+      u.onerror = () => finish(false);
+      try {
+        window.speechSynthesis.speak(u);
+      } catch (_) {
+        finish(false);
+      }
     });
   }
 
@@ -498,7 +530,9 @@
     const tok = state.token;
     setBusy(true);
     const min = reduceMotion ? Math.min(minMs, 300) : minMs;
-    const cap = capMs || 5000;
+    // Cap covers the whole sequence from first play, not a flat 5 s.
+    // Reduced motion only shortens the minimum pause, never the cap.
+    const cap = (typeof capMs === "number" && capMs > 0) ? capMs : audioCapMs(lastSpoken);
     const finished = Promise.resolve(speakPromise).then(() => {}, () => {});
     const audio = new Promise((resolve) => {
       let done = false;
@@ -1340,8 +1374,11 @@
     state, ITEMS, ROUNDS, SCORED_TOTAL, EVALUATED_ITEMS, prefs,
     reset, startScreen, startGame, beginRound, beginFiesta,
     hasVoice, hasRecorded, audioWillPlay, starsFor, guessListen, onSortDrop, onPackDrop, answerTienes,
-    AUDIO_MANIFEST, allSpokenPhrases, sentenceParts, speak, unlockAudio, stopSpeak,
-    tienesOptions, packPrompt, packLines, speechLog, isSpeaking, afterAudio, objectivesMet,
+    AUDIO_MANIFEST, AUDIO_DURATION, allSpokenPhrases, sentenceParts, speak, unlockAudio, stopSpeak,
+    tienesOptions, packPrompt, packLines, HINT_LINE, speechLog, isSpeaking, afterAudio, objectivesMet,
+    sequenceDurationMs, audioCapMs, refreshVoices,
+    setEsVoice(v) { esVoice = v; },
+    lastSpokenList() { return lastSpoken.slice(); },
     ESCUCHA_N, CLASIFICA_N, EMPACA_N, TIENES_N, setupTienes, setupClasifica,
     clearSpeechLog() { speechLog.length = 0; },
     clearFx, focusPrompt, focusFirstTarget,

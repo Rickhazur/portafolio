@@ -389,8 +389,8 @@ body.is-busy .stage { pointer-events: none; }
 .item:has(.tag) {
   padding-top: 34px;
 }
-.pic:has(.tag) img,
 .item:has(.tag) img { max-height: 100px; }
+.pic:has(.tag) img { max-height: 100px; }
 .tag {
   position: absolute;
   top: 6px;
@@ -645,8 +645,8 @@ body.teacher .pic, body.teacher .item { min-height: 180px; }
 body.teacher .pic img, body.teacher .item img { max-height: 160px; }
 body.teacher .pic:has(.tag),
 body.teacher .item:has(.tag) { padding-top: 40px; }
-body.teacher .pic:has(.tag) img,
 body.teacher .item:has(.tag) img { max-height: 130px; }
+body.teacher .pic:has(.tag) img { max-height: 160px; }
 body.teacher .choice { min-height: 88px; font-size: 2.1rem; }
 body.teacher .inside .mini, body.teacher .packed-in .item { width: 120px; min-height: 88px; }
 body.teacher .inside .mini img, body.teacher .packed-in .item img { max-height: 80px; }
@@ -675,6 +675,14 @@ body.teacher[data-screen="clasifica"] .tray .item {
   padding: 8px 6px;
 }
 body.teacher[data-screen="clasifica"] .tray .item img { max-height: 100px; }
+body.teacher[data-screen="clasifica"] .tray .item:has(.tag) {
+  padding-top: 40px;
+}
+body.teacher[data-screen="clasifica"] .tray .item:has(.tag) img { max-height: 74px; }
+body.teacher[data-screen="empaca"] .tray .item:has(.tag) img { max-height: 120px; }
+body.teacher[data-screen="escucha"] .play-grid {
+  grid-template-columns: repeat(6, 1fr);
+}
 body.teacher[data-screen="clasifica"] .basket {
   min-height: 110px;
   padding: 40px 8px 8px;
@@ -760,8 +768,8 @@ body.teacher[data-screen="clasifica"] .prompt { font-size: clamp(1.55rem, 2.3vw,
   .pic img, .item img { max-height: 48px; }
   .pic:has(.tag),
   .item:has(.tag) { padding-top: 18px; }
-  .pic:has(.tag) img,
   .item:has(.tag) img { max-height: 36px; }
+  .pic:has(.tag) img { max-height: 48px; }
   .tag { font-size: 0.7rem; padding: 1px 5px; min-width: 0; top: 3px; }
   .prompt { font-size: 1.05rem; }
   .prompt-row { gap: 6px; }
@@ -828,8 +836,9 @@ body.teacher[data-screen="clasifica"] .prompt { font-size: clamp(1.55rem, 2.3vw,
   .pic img, .item img { max-height: min(11vh, 68px); }
   .pic:has(.tag),
   .item:has(.tag) { padding-top: 22px; }
-  .pic:has(.tag) img,
   .item:has(.tag) img { max-height: min(8vh, 48px); }
+  .pic:has(.tag) img { max-height: min(11vh, 68px); }
+  body[data-screen="escucha"] .play-grid { grid-template-columns: repeat(6, 1fr); gap: 8px; }
   .tag { font-size: 0.85rem; padding: 2px 8px; top: 4px; min-width: 48px; }
   .count { flex-shrink: 0; padding-bottom: 6px; }
   .celebrate { gap: 6px; }
