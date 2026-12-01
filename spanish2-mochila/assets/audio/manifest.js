@@ -9,6 +9,7 @@ window.AUDIO_MANIFEST = {
     "Mira tu mochila. Elige la respuesta correcta.": "mira-tu-mochila-elige-la-respuesta-correcta.mp3",
     "Toca lo que oyes.": "toca-lo-que-oyes.mp3",
     "Prueba otra vez.": "prueba-otra-vez.mp3",
+    "Pista: mira la etiqueta.": "pista-mira-la-etiqueta.mp3",
     "Ahora dilo tú.": "ahora-dilo-tu.mp3",
     "¡Excelente!": "excelente.mp3",
     "¡Terminaste!": "terminaste.mp3",

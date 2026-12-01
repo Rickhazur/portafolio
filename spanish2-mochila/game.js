@@ -126,6 +126,7 @@
   const noTengo = (it) => `No, no tengo ${withArt(it)}.`;
   const packLines = (it) => [`Busca: ${it.word}.`, "Elige el bolsillo un o una."];
   const packPrompt = (it) => `Busca: ${it.word}. Elige el bolsillo un o una.`;
+  const HINT_LINE = "Pista: mira la etiqueta.";
   const listSentence = (items) => {
     const parts = items.map(withArt);
     if (parts.length === 1) return parts[0];
@@ -802,7 +803,10 @@
       announce(hintedNow
         ? "Todavía no. Prueba otra vez. Pista: mira la etiqueta en la ficha."
         : "Todavía no. Prueba otra vez.");
-      speak("Prueba otra vez.");
+      const uttered = hintedNow
+        ? speak(["Prueba otra vez.", HINT_LINE])
+        : speak("Prueba otra vez.");
+      if (hintedNow && prefs.voice) afterAudio(uttered, 300, () => {});
     }
   }
 
@@ -861,16 +865,20 @@
         <div class="tray" data-testid="pack-tray">${shown.map((it) => plainCard(it)).join("")}</div>
       </div>
       <p class="count" aria-hidden="true">${state.qIndex + 1} / ${state.packList.length}</p>`;
-    $("btn-play").onclick = () => speak(packLines(item));
-    $("btn-instr").onclick = () => speak(packLines(item));
+    const packSpeak = () => (
+      state.hintAllLabels ? packLines(item).concat(HINT_LINE) : packLines(item)
+    );
+    $("btn-play").onclick = () => speak(packSpeak());
+    $("btn-instr").onclick = () => speak(packSpeak());
     bindDrag(stage, onPackDrop);
     bindRoving(stage.querySelector(".tray"), ".item");
-    say(justHinted ? "Pista: mira la etiqueta." : "¿Qué cosa? ¿Un o una?", "idle");
+    say(justHinted ? HINT_LINE : "¿Qué cosa? ¿Un o una?", "idle");
     if (justHinted) setFeedback("Pista: mira la etiqueta en la ficha.");
     announce(justHinted
       ? packPrompt(item) + " Pista: mira la etiqueta en la ficha."
       : packPrompt(item));
-    speak(packLines(item));
+    const uttered = speak(packSpeak());
+    if (justHinted && prefs.voice) afterAudio(uttered, 300, () => {});
     focusPrompt();
   }
   function onPackDrop(id, target) {

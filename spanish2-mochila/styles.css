@@ -382,10 +382,20 @@ body.is-busy .stage { pointer-events: none; }
 .pic.una, .item.una { border-color: var(--green); }
 .item.plain { border-color: var(--line-strong); }
 .pic img, .item img { width: auto; max-width: 78%; max-height: 140px; object-fit: contain; pointer-events: none; }
+/* Reserve a top strip for the un/una tag so it never covers the art.
+   The strip comes out of the existing card height (image shrinks); the
+   card itself does not grow, so Escucha still fits at 1280 and Pizarra. */
+.pic:has(.tag),
+.item:has(.tag) {
+  padding-top: 34px;
+}
+.pic:has(.tag) img,
+.item:has(.tag) img { max-height: 100px; }
 .tag {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
   min-width: 64px;
   padding: 4px 14px;
   border-radius: 999px;
@@ -394,6 +404,7 @@ body.is-busy .stage { pointer-events: none; }
   font-weight: 800;
   font-size: 1.15rem;
   text-align: center;
+  line-height: 1.1;
 }
 .tag.una { background: var(--green); }
 .pic[aria-disabled="true"], .item[aria-disabled="true"], .choice[aria-disabled="true"] { opacity: 0.45; }
@@ -632,6 +643,10 @@ body.teacher .prompt { font-size: clamp(2rem, 3.2vw, 3.1rem); }
 body.teacher .teacher-say { font-size: 1.25rem; color: var(--ink); }
 body.teacher .pic, body.teacher .item { min-height: 180px; }
 body.teacher .pic img, body.teacher .item img { max-height: 160px; }
+body.teacher .pic:has(.tag),
+body.teacher .item:has(.tag) { padding-top: 40px; }
+body.teacher .pic:has(.tag) img,
+body.teacher .item:has(.tag) img { max-height: 130px; }
 body.teacher .choice { min-height: 88px; font-size: 2.1rem; }
 body.teacher .inside .mini, body.teacher .packed-in .item { width: 120px; min-height: 88px; }
 body.teacher .inside .mini img, body.teacher .packed-in .item img { max-height: 80px; }
@@ -743,7 +758,11 @@ body.teacher[data-screen="clasifica"] .prompt { font-size: clamp(1.55rem, 2.3vw,
   .play-grid, .tray { grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .pic, .item { min-height: 76px; padding: 4px 2px 4px; border-width: 3px; border-radius: 14px; }
   .pic img, .item img { max-height: 48px; }
-  .tag { font-size: 0.7rem; padding: 1px 5px; top: 4px; left: 4px; }
+  .pic:has(.tag),
+  .item:has(.tag) { padding-top: 18px; }
+  .pic:has(.tag) img,
+  .item:has(.tag) img { max-height: 36px; }
+  .tag { font-size: 0.7rem; padding: 1px 5px; min-width: 0; top: 3px; }
   .prompt { font-size: 1.05rem; }
   .prompt-row { gap: 6px; }
   .speak-btn { min-height: 36px; min-width: 36px; }
@@ -807,6 +826,11 @@ body.teacher[data-screen="clasifica"] .prompt { font-size: clamp(1.55rem, 2.3vw,
   .prompt { font-size: clamp(1.1rem, 2.6vw, 1.5rem); }
   .pic, .item { min-height: 78px; }
   .pic img, .item img { max-height: min(11vh, 68px); }
+  .pic:has(.tag),
+  .item:has(.tag) { padding-top: 22px; }
+  .pic:has(.tag) img,
+  .item:has(.tag) img { max-height: min(8vh, 48px); }
+  .tag { font-size: 0.85rem; padding: 2px 8px; top: 4px; min-width: 48px; }
   .count { flex-shrink: 0; padding-bottom: 6px; }
   .celebrate { gap: 6px; }
   .celebrate .pack-shot img { max-height: 90px; }
