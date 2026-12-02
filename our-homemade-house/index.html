@@ -92,11 +92,30 @@ body.locked #authGate{display:grid;place-items:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:16px}
 .lessonGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:16px;margin-top:16px}
 .card{background:var(--paper);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);border-top:6px solid var(--sc,var(--green))}
+.card.classCard{border-top:0}
 .cardHead{padding:16px 18px 0}
 .subj{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sc,var(--green))}
 .cardHead h3{font-size:22px;margin:6px 0 2px}
+.classBanner{position:relative;min-height:132px;padding:22px 20px 20px;background:linear-gradient(145deg,var(--gc) 0%,var(--gc2,var(--gc)) 100%);color:#fff;overflow:hidden}
+.classBanner .bannerText{position:relative;z-index:1;max-width:calc(100% - 108px)}
+.classBanner h3{font-size:26px;font-weight:500;color:#fff;margin:0 0 8px;line-height:1.2;letter-spacing:-.01em;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.classBanner .subj{color:#fff;text-transform:none;letter-spacing:.01em;font-size:14px;font-weight:500;opacity:1}
+.classBanner .meta{color:#fff;font-size:14px;margin-top:2px}
+.bannerArt{position:absolute;right:-6px;bottom:-16px;width:150px;height:150px;color:#fff;pointer-events:none;z-index:0;opacity:.28}
+.bannerArt svg{width:100%;height:100%;display:block}
 .meta{color:var(--muted);font-size:15px}
 .body{padding:12px 18px 18px}
+.subjectLegend,.gradeLegend{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:12px 0 0;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.subjectLegend .leg,.gradeLegend .leg{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);font-weight:500}
+.subjectLegend i,.gradeLegend i{width:14px;height:14px;border-radius:4px;display:inline-block;flex-shrink:0;box-shadow:0 0 0 1px rgba(31,42,36,.08)}
+.gradeDot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0;background:var(--gc,var(--green));box-shadow:0 0 0 1px rgba(31,42,36,.08)}
+.rosterChip.classChip{background:color-mix(in srgb,var(--gc) 14%,#fff);color:var(--ink);border:1px solid color-mix(in srgb,var(--gc) 40%,#fff)}
+.rosterChip.classChip .chipX{color:var(--ink)}
+.schedItem{background:color-mix(in srgb,var(--gc) 12%,var(--paper));border-left:5px solid var(--gc);border-radius:8px;padding:8px 10px 8px 12px;margin:8px 0;color:var(--ink)}
+.schedItem strong{display:block;font-size:14px}
+.schedItem .st{display:block;font-weight:500;margin-top:1px}
+.schedItem .sm{display:block;font-size:13px;color:var(--muted)}
+.addToClass select option[data-subject]{font-weight:500}
 .body p{margin:8px 0}
 .kidtag{display:inline-block;background:var(--soft);color:var(--forest);font-weight:500;font-size:13px;padding:3px 10px;border-radius:999px;margin:2px 4px 2px 0}
 .pill{display:inline-block;background:var(--sage);color:var(--forest);font-weight:500;font-size:12px;letter-spacing:.03em;padding:4px 11px;border-radius:999px;margin:2px}
@@ -270,6 +289,10 @@ body.dnd-on *{cursor:grabbing!important}
  .kv{grid-template-columns:100px 1fr}
  .monthNav b{min-width:0;flex:1;font-size:20px}
  .sectionHead h2{font-size:25px}
+ .classBanner{min-height:118px;padding:18px 16px 16px}
+ .classBanner h3{font-size:22px}
+ .classBanner .bannerText{max-width:calc(100% - 86px)}
+ .bannerArt{width:120px;height:120px;right:-8px;bottom:-18px}
  .wrap{padding:16px 12px 48px}
  .btn{padding:10px 16px}
  .seg button{padding:6px 11px}
@@ -359,9 +382,136 @@ const SB_ROW_ID='main';
 const SB_KEY='sb_publishable_Ct2o8eu-hSrxOeEavFobUQ_NniT-fAe'; /* publishable key: public by design, safe in the page. Access is protected by sign-in + database rules. */
 const PAGE_URL='https://rickhazur.github.io/portafolio/our-homemade-house/';
 
-const SUBJECT_COLOR={Spanish:'#A9573A',Math:'#B58A1B',Reading:'#6E4F7D',Language:'#7B5E8F',Science:'#2F7F72',STEM:'#3D6E93',Art:'#A44E6B','Social Studies':'#3D6E93',Other:'#3E6B57'};
 const AV=['#2F5A47','#A9573A','#6E4F7D','#2F7F72','#3D6E93','#7A5810'];
 const DAY_COLORS={Mon:'#A9573A',Tue:'#B58A1B',Wed:'#2F7F72',Thu:'#3D6E93',Fri:'#6E4F7D',Sat:'#3E6B57',Sun:'#3E6B57'};
+/* Subject colors: vivid Classroom-style banners, white text meets WCAG AA (4.5:1) on every swatch. */
+const SUBJECTS=[
+  {id:'spanish',label:'Spanish',color:'#C2410C',color2:'#9A3412',aliases:['spanish','espanol','español','castellano']},
+  {id:'english',label:'English',color:'#4338CA',color2:'#3730A3',aliases:['english','ela','esl','language']},
+  {id:'math',label:'Math',color:'#B45309',color2:'#92400E',aliases:['math','maths','mathematics','arithmetic','algebra','geometry']},
+  {id:'reading',label:'Reading / Literacy',color:'#0E7490',color2:'#0A5A70',aliases:['reading','literacy','reading / literacy','reading/literacy','phonics','lectura']},
+  {id:'science',label:'Science',color:'#15803D',color2:'#166534',aliases:['science','stem','biology','chemistry','physics','nature']},
+  {id:'history',label:'History / Social Studies',color:'#1D4ED8',color2:'#1E40AF',aliases:['history','social studies','history / social studies','history/social studies','geography','civics','cultures']},
+  {id:'art',label:'Art',color:'#BE185D',color2:'#9D174D',aliases:['art','arts','drawing','painting']},
+  {id:'music',label:'Music',color:'#7E22CE',color2:'#6B21A8',aliases:['music','choir','piano','band','musica','música']},
+  {id:'pe',label:'PE',color:'#0F766E',color2:'#115E59',aliases:['pe','p.e.','p.e','phys ed','physical education','gym','sports']},
+  {id:'writing',label:'Writing',color:'#B91C1C',color2:'#991B1B',aliases:['writing','composition','handwriting','writer']},
+  {id:'other',label:'Other',color:'#44403C',color2:'#292524',aliases:['other']}
+];
+const SUBJECT_BY_ID=Object.fromEntries(SUBJECTS.map(s=>[s.id,s]));
+const SUBJECT_COLOR=Object.fromEntries(SUBJECTS.map(s=>[s.label,s.color]));
+const SUBJECT_BANDS=SUBJECTS.filter(s=>s.id!=='other');
+
+function normalizeSubjectKey(raw){
+  return String(raw==null?'':raw).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[_/]+/g,' ').replace(/\s+/g,' ').trim();
+}
+function subjectFromAlias(raw){
+  const k=normalizeSubjectKey(raw);
+  if(!k) return null;
+  for(let i=0;i<SUBJECTS.length;i++){
+    const s=SUBJECTS[i];
+    if(s.id===k || normalizeSubjectKey(s.label)===k) return s;
+    if((s.aliases||[]).some(a=>normalizeSubjectKey(a)===k)) return s;
+  }
+  return null;
+}
+function inferSubjectFromTitle(title){
+  const t=' '+normalizeSubjectKey(title)+' ';
+  const rules=[
+    ['pe',/\b(p\.?\s*e\.?|phys(?:ical)? ed(?:ucation)?|gym|sports?)\b/],
+    ['social',/\b(social studies|history|geography|civics|cultures?)\b/],
+    ['reading',/\b(reading|literacy|phonics|lectura)\b/],
+    ['writing',/\b(writing|composition|handwriting)\b/],
+    ['spanish',/\b(spanish|espanol|castellano)\b/],
+    ['english',/\b(english|esl|\bela\b|language arts)\b/],
+    ['math',/\b(maths?|mathematics|arithmetic|algebra|geometry)\b/],
+    ['science',/\b(science|stem|biology|chemistry|physics|nature study)\b/],
+    ['music',/\b(music|choir|piano|band|musica)\b/],
+    ['art',/\b(arts?|drawing|painting|collage)\b/]
+  ];
+  for(let i=0;i<rules.length;i++){
+    if(rules[i][0]==='social'){ if(rules[i][1].test(t)) return SUBJECT_BY_ID.history; continue; }
+    if(rules[i][1].test(t)) return SUBJECT_BY_ID[rules[i][0]];
+  }
+  return null;
+}
+function stableSubjectFromTitle(title){
+  const s=String(title||'');
+  let h=2166136261;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+  return SUBJECT_BANDS[(h>>>0)%SUBJECT_BANDS.length];
+}
+function classSubject(c){
+  const raw=String(c&&c.subject||'').trim();
+  const known=subjectFromAlias(raw);
+  if(known && known.id!=='other') return known;
+  if(!raw){
+    const inferred=inferSubjectFromTitle(c&&c.title);
+    if(inferred) return inferred;
+    return stableSubjectFromTitle(c&&c.title);
+  }
+  return SUBJECT_BY_ID.other;
+}
+function classSubjectId(c){ return classSubject(c).id; }
+function classVars(c){ const s=classSubject(c); return '--sc:'+s.color+';--gc:'+s.color+';--gc2:'+s.color2; }
+function subjColor(s){ const known=subjectFromAlias(s); return (known||SUBJECT_BY_ID.other).color; }
+function subjectLabelOf(c){
+  const known=subjectFromAlias(c&&c.subject);
+  if(known && known.id!=='other') return known.label;
+  const custom=String(c&&c.subject||'').trim();
+  if(custom && normalizeSubjectKey(custom)!=='other') return custom;
+  return classSubject(c).label;
+}
+function subjectArt(subject){
+  const s=classSubject({subject:subject,title:''}).id;
+  const books='<svg viewBox="0 0 120 120" fill="none"><path d="M18 30h46a8 8 0 0 1 8 8v60H26a8 8 0 0 1-8-8V30z" fill="currentColor" fill-opacity=".35"/><path d="M28 26h62a8 8 0 0 1 8 8v68H36a8 8 0 0 1-8-8V26z" fill="currentColor" fill-opacity=".7"/><path d="M42 48h46M42 64h38M42 80h26" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/></svg>';
+  const pencil='<svg viewBox="0 0 120 120" fill="none"><g transform="rotate(-28 60 62)"><rect x="46" y="10" width="28" height="70" rx="5" fill="currentColor" fill-opacity=".7"/><rect x="46" y="10" width="28" height="16" fill="currentColor" fill-opacity=".4"/><path d="M46 80h28L60 112z" fill="currentColor" fill-opacity=".9"/><path d="M54 98h12" stroke="#fff" stroke-width="3" opacity=".5"/></g></svg>';
+  const globe='<svg viewBox="0 0 120 120" fill="none"><circle cx="58" cy="54" r="34" stroke="currentColor" stroke-width="6" fill="currentColor" fill-opacity=".18"/><ellipse cx="58" cy="54" rx="15" ry="34" stroke="currentColor" stroke-width="4"/><path d="M24 54h68M32 38h52M32 70h52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M40 100h36" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".7"/></svg>';
+  const notes='<svg viewBox="0 0 120 120" fill="none"><circle cx="36" cy="90" r="13" fill="currentColor"/><circle cx="84" cy="78" r="13" fill="currentColor"/><path d="M49 90V28h46v50" stroke="currentColor" stroke-width="8" fill="none"/><path d="M49 40h46" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg>';
+  const palette='<svg viewBox="0 0 120 120" fill="none"><path d="M62 18c24 0 42 18 42 38 0 14-10 24-22 24-6 0-10-4-14-4-6 0-8 6-16 6-20 0-34-20-34-38C18 32 38 18 62 18z" fill="currentColor" fill-opacity=".75"/><circle cx="48" cy="42" r="6" fill="#fff" fill-opacity=".85"/><circle cx="68" cy="36" r="6" fill="#fff" fill-opacity=".7"/><circle cx="82" cy="50" r="6" fill="#fff" fill-opacity=".8"/><circle cx="58" cy="58" r="6" fill="#fff" fill-opacity=".55"/></svg>';
+  const ball='<svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="58" r="34" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="6"/><path d="M60 24c12 12 14 28 14 34s-2 22-14 34c-12-12-14-28-14-34s2-22 14-34z" stroke="currentColor" stroke-width="4"/><path d="M28 50h64M28 68h64" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+  if(s==='music') return notes;
+  if(s==='art') return palette;
+  if(s==='pe') return ball;
+  if(s==='science'||s==='history') return globe;
+  if(s==='math'||s==='other') return pencil;
+  return books;
+}
+function classBannerHtml(c, metaHtml){
+  const sub=subjectLabelOf(c);
+  const sched=[sub,c.time, (c.days&&c.days.length)?c.days.join(', '):''].filter(Boolean).join(' · ');
+  return `<div class="cardHead classBanner"><div class="bannerText"><h3>${esc(c.title)}</h3><div class="subj">${esc(sched)}</div><div class="meta">${metaHtml}</div></div><div class="bannerArt" aria-hidden="true">${subjectArt(c.subject||sub)}</div></div>`;
+}
+function subjectLegendHtml(){
+  return `<div class="subjectLegend" role="list" aria-label="Class colors by subject">${SUBJECTS.map(s=>`<span class="leg" role="listitem"><i style="background:${s.color}" aria-hidden="true"></i>${esc(s.label)}</span>`).join('')}</div>`;
+}
+function classOptionHtml(c){
+  const s=classSubject(c);
+  return `<option value="${c.id}" data-subject="${s.id}" style="background:${s.color};color:#fff">● ${esc(c.title)}</option>`;
+}
+function subjectSelectValue(c){
+  const known=subjectFromAlias(c&&c.subject);
+  if(known && known.id!=='other') return known.id;
+  if(String(c&&c.subject||'').trim() && normalizeSubjectKey(c.subject)!=='other') return 'other';
+  if(known && known.id==='other') return 'other';
+  return 'spanish';
+}
+function subjectOtherValue(c){
+  return subjectSelectValue(c)==='other' && normalizeSubjectKey(c.subject)!=='other' ? String(c.subject||'').trim() : '';
+}
+function toggleSubjectOther(sel){
+  const wrap=document.getElementById('f-subject-other-wrap');
+  if(wrap) wrap.style.display=(sel&&sel.value==='other')?'block':'none';
+}
+function readSubjectFromForm(){
+  const sel=document.getElementById('f-subject');
+  const id=sel?sel.value:'spanish';
+  if(id!=='other'){ const s=SUBJECT_BY_ID[id]; return s?s.label:'Spanish'; }
+  const custom=((document.getElementById('f-subject-other')||{}).value||'').trim();
+  if(!custom) return 'Other';
+  const known=subjectFromAlias(custom);
+  return known && known.id!=='other' ? known.label : custom.slice(0,80);
+}
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const DAY_NAMES={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
 const REMINDERS=[
@@ -435,7 +585,7 @@ function sanitizeDB(d){
  o.families=(Array.isArray(d.families)?d.families:[]).map(f=>{f=f||{};return {id:sidOk(f.id),name:str(f.name),parents:str(f.parents!=null?f.parents:f.parent),phone:str(f.phone).slice(0,40),email:str(f.email).slice(0,200),
    status:['active','paused','waitlist'].includes(f.status)?f.status:'active',startDate:ds(f.startDate),notes:str(f.notes),fee:amt(f.fee),okWhatsApp:f.okWhatsApp===true,okEmail:f.okEmail===true,messenger:messengerInfo(f.messenger).url}});
  o.students=(Array.isArray(d.students)?d.students:[]).map(s=>{s=s||{};return {id:sidOk(s.id),name:str(s.name),age:Math.max(0,Math.min(99,+s.age||0)),grade:str(s.grade).slice(0,40),familyId:sidOk(s.familyId),color:Math.abs(+s.color||0)%6,needs:str(s.needs),did:str(s.did)}});
- o.classes=(Array.isArray(d.classes)?d.classes:[]).map(c=>{c=c||{};return {id:sidOk(c.id),title:str(c.title),subject:str(c.subject),teacher:c.teacher==='Ricardo'?'Ricardo':'Samantha',days:(Array.isArray(c.days)?c.days:[]).filter(x=>daysOk.includes(x)),time:str(c.time),studentIds:(Array.isArray(c.studentIds)?c.studentIds:[]).map(sidOk),topic:str(c.topic),materials:str(c.materials),canva:url(c.canva),steps:str(c.steps),plan:(function(c){ const titles=['Warm-up','Presentation','Practice','Wrap-up'];
+ o.classes=(Array.isArray(d.classes)?d.classes:[]).map(c=>{c=c||{};return {id:sidOk(c.id),title:str(c.title),subject:str(c.subject).slice(0,80),teacher:c.teacher==='Ricardo'?'Ricardo':'Samantha',days:(Array.isArray(c.days)?c.days:[]).filter(x=>daysOk.includes(x)),time:str(c.time),studentIds:(Array.isArray(c.studentIds)?c.studentIds:[]).map(sidOk),topic:str(c.topic),materials:str(c.materials),canva:url(c.canva),steps:str(c.steps),plan:(function(c){ const titles=['Warm-up','Presentation','Practice','Wrap-up'];
    const clean=(a,i0)=>(Array.isArray(a)?a:[]).filter(s=>s&&typeof s==='object').map((s,i)=>{const n=i0+i; return {id:sidOk(s.id||('p'+(n+1))),title:str(s.title).slice(0,80)||(titles[n]||('Step '+(n+1))),text:str(s.text),materials:str(s.materials).slice(0,500)};});
    const fromArr=clean(c.plan,0); if(fromArr.length) return fromArr;
    const raw=str(c.steps).trim();
@@ -644,7 +794,6 @@ function fmtDate(s){const d=parseYmd(s); return d?d.toLocaleDateString('en-US',{
 function fmtDay(s){const d=parseYmd(s); return d?d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):''}
 function money(n){const c=DB.billing.currency; n=Math.round((+n||0)*100)/100; return c+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
 function initial(s){return esc(String(s||'?').trim().charAt(0).toUpperCase()||'?')}
-function subjColor(s){return SUBJECT_COLOR[s]||SUBJECT_COLOR.Other}
 function sender(){return DB.user==='Ricardo'?'Ricardo':'Samantha'}
 function toast(m){const el=document.getElementById('toast'); el.textContent=m; el.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.display='none',3400)}
 function openDlg(html){document.getElementById('dlgContent').innerHTML=html; const d=document.getElementById('dlg'); if(!d.open) d.showModal()}
@@ -975,11 +1124,13 @@ function editClass(id){
  if(id&&!existing){ toast('That class could not be found.'); return; }
  if(existing&&!canMutateClass(existing)){ toast('You can only edit your own classes.'); return; }
  const c=existing||{title:'',subject:'Spanish',teacher:DB.user,days:[],time:'',studentIds:[],topic:'',materials:'',canva:'',steps:'',plan:emptyPlan()};
- const subs=Object.keys(SUBJECT_COLOR); const plan=classPlan(c);
+ const plan=classPlan(c);
  const teacherSel=isOwner()?`<select id="f-teacher"><option ${c.teacher==='Samantha'?'selected':''}>Samantha</option><option ${c.teacher==='Ricardo'?'selected':''}>Ricardo</option></select>`:`<select id="f-teacher" disabled><option selected>${esc(DB.user)}</option></select>`;
+ const subVal=subjectSelectValue(c); const subOther=subjectOtherValue(c);
+ const subSel=`<select id="f-subject" onchange="toggleSubjectOther(this)">${SUBJECTS.map(s=>`<option value="${s.id}" ${subVal===s.id?'selected':''}>${esc(s.label)}</option>`).join('')}</select>`;
  const rosterKids=(function(){ const ids=new Set(c.studentIds||[]); visibleKidsForTray().forEach(s=>ids.add(s.id)); return [...ids].map(stu).filter(Boolean).sort(sortPeople); })();
  openDlg(`<h2>${id?'Edit':'New'} class</h2><label for="f-title">Title</label><input id="f-title" value="${esc(c.title)}" placeholder="e.g. Spanish — Beginners">
- <div class="row2"><div><label for="f-subject">Subject</label><select id="f-subject">${subs.map(s=>`<option ${c.subject===s?'selected':''}>${s}</option>`).join('')}</select></div><div><label for="f-teacher">Teacher</label>${teacherSel}</div></div>
+ <div class="row2"><div><label for="f-subject">Subject</label>${subSel}<div id="f-subject-other-wrap" style="display:${subVal==='other'?'block':'none'}"><label for="f-subject-other">Name of the subject</label><input id="f-subject-other" value="${esc(subOther)}" placeholder="e.g. Handwork"></div><p class="help">The color of the class card follows the subject.</p></div><div><label for="f-teacher">Teacher</label>${teacherSel}</div></div>
  <label for="f-time">Time</label><input id="f-time" value="${esc(c.time)}" placeholder="1:00 PM">
  <label>Days</label><div class="btns">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<label class="chk" style="margin:4px 12px 4px 0"><input type="checkbox" class="f-day" value="${d}" ${c.days.includes(d)?'checked':''}> ${d}</label>`).join('')}</div>
  <label>Children in this class (roster)</label>${rosterKids.length?rosterKids.map(s=>`<label class="chk"><input type="checkbox" class="f-stu" value="${s.id}" ${(c.studentIds||[]).includes(s.id)?'checked':''}> ${esc(s.name)} <span class="help" style="margin:0">— ${esc(fam(s.familyId).name)}</span></label>`).join(''):'<p class="help">Add a family with children first (Families tab).</p>'}
@@ -997,7 +1148,7 @@ function saveClass(id){
  const shown=new Set([...document.querySelectorAll('.f-stu')].map(x=>x.value));
  const kept=((existing&&existing.studentIds)||[]).filter(sid=>!shown.has(sid));
  const teacher=isOwner()?(document.getElementById('f-teacher')?v('f-teacher'):DB.user):DB.user;
- const o={id:id||uid('c'),title:v('f-title').trim(),subject:v('f-subject'),teacher:teacher,time:v('f-time').trim(),days:[...document.querySelectorAll('.f-day:checked')].map(x=>x.value),studentIds:[...document.querySelectorAll('.f-stu:checked')].map(x=>x.value).concat(kept),topic:v('f-topic'),materials:v('f-materials'),canva:v('f-canva').trim(),plan:plan,steps:stepsFromPlan(plan)};
+ const o={id:id||uid('c'),title:v('f-title').trim(),subject:readSubjectFromForm(),teacher:teacher,time:v('f-time').trim(),days:[...document.querySelectorAll('.f-day:checked')].map(x=>x.value),studentIds:[...document.querySelectorAll('.f-stu:checked')].map(x=>x.value).concat(kept),topic:v('f-topic'),materials:v('f-materials'),canva:v('f-canva').trim(),plan:plan,steps:stepsFromPlan(plan)};
  if(o.canva&&!/^https:\/\//i.test(o.canva)) o.canva='';
  if(id){DB.classes=DB.classes.map(c=>c.id===id?o:c)} else DB.classes.push(o);
  save(); closeDlg(); render();
@@ -1120,7 +1271,7 @@ function removeFromRoster(cid,sid){
 function addToClassSelect(sid,sel){ const cid=sel.value; sel.value=''; if(cid) addToRoster(cid,sid); }
 function classesForKid(sid){ return visibleClasses().filter(c=>(c.studentIds||[]).includes(sid)); }
 function rosterChipHtml(c,s){
- return `<span class="rosterChip" data-roster-chip data-chip-class="${c.id}" data-chip-stu="${s.id}" tabindex="0">${esc(s.name)} <button type="button" class="chipX" aria-label="Remove ${esc(s.name)} from ${esc(c.title)}">×</button></span>`;
+ return `<span class="rosterChip" data-roster-chip data-chip-class="${c.id}" data-chip-stu="${s.id}" tabindex="0" style="${classVars(c)}"><span class="gradeDot" aria-hidden="true"></span>${esc(s.name)} <button type="button" class="chipX" aria-label="Remove ${esc(s.name)} from ${esc(c.title)}">×</button></span>`;
 }
 function rosterChipsHtml(c){
  const kids=(c.studentIds||[]).map(stu).filter(Boolean);
@@ -1128,8 +1279,8 @@ function rosterChipsHtml(c){
 }
 function kidCardHtml(s){
  const on=classesForKid(s.id), rest=visibleClasses().filter(c=>!(c.studentIds||[]).includes(s.id));
- const add=visibleClasses().length?`<label class="addToClass"><span class="sr-only">Add ${esc(s.name)} to a class</span><select data-add-class-for="${s.id}" aria-label="Add ${esc(s.name)} to a class" onchange="addToClassSelect('${s.id}',this)" ${rest.length?'':'disabled'}><option value="">${rest.length?'Add to class…':'On every class'}</option>${rest.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select></label>`:'';
- const chips=on.length?`<div class="rosterChips" style="margin:6px 0 0;flex-basis:100%">${on.map(c=>`<span class="rosterChip" data-roster-chip data-chip-class="${c.id}" data-chip-stu="${s.id}" tabindex="0">${esc(c.title)} <button type="button" class="chipX" aria-label="Remove ${esc(s.name)} from ${esc(c.title)}">×</button></span>`).join('')}</div>`:'';
+ const add=visibleClasses().length?`<label class="addToClass"><span class="sr-only">Add ${esc(s.name)} to a class</span><select data-add-class-for="${s.id}" aria-label="Add ${esc(s.name)} to a class" onchange="addToClassSelect('${s.id}',this)" ${rest.length?'':'disabled'}><option value="">${rest.length?'Add to class…':'On every class'}</option>${rest.map(classOptionHtml).join('')}</select></label>`:'';
+ const chips=on.length?`<div class="rosterChips" style="margin:6px 0 0;flex-basis:100%">${on.map(c=>`<span class="rosterChip classChip" data-roster-chip data-chip-class="${c.id}" data-chip-stu="${s.id}" tabindex="0" style="${classVars(c)}"><span class="gradeDot" aria-hidden="true"></span>${esc(c.title)} <button type="button" class="chipX" aria-label="Remove ${esc(s.name)} from ${esc(c.title)}">×</button></span>`).join('')}</div>`:'';
  return `<div class="kidCard" data-kid-card="${s.id}" tabindex="0"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><div class="who2"><strong>${esc(s.name)}</strong><span>${esc(fam(s.familyId).name)}${s.age?' · Age '+s.age:''}</span></div>${add}${chips}</div>`;
 }
 function kidsTrayHtml(kids){
@@ -1138,7 +1289,7 @@ function kidsTrayHtml(kids){
 }
 function classDropCardHtml(c){
  const kids=(c.studentIds||[]).map(stu).filter(Boolean);
- return `<article class="card classDrop" data-drop-class="${c.id}" style="--sc:${subjColor(c.subject)}"><div class="cardHead"><div class="subj">${esc(c.subject)}${c.time?' · '+esc(c.time):''}${c.days.length?' · '+esc(c.days.join(', ')):''}</div><h3>${esc(c.title)}</h3><div class="meta">Drop a child here to add them · With ${esc(c.teacher)}</div></div><div class="body">${rosterChipsHtml(c)}</div></article>`;
+ return `<article class="card classCard classDrop" data-drop-class="${c.id}" data-subject="${classSubjectId(c)}" style="${classVars(c)}">${classBannerHtml(c,'Drop a child here to add them · With '+esc(c.teacher))}<div class="body">${rosterChipsHtml(c)}</div></article>`;
 }
 function assignBoardHtml(kids){
  const list=kids||visibleKidsForTray();
@@ -1233,9 +1384,9 @@ function canvaBlock(c){
  return `<div class="canvaRow"><input id="canva-${c.id}" value="" placeholder="Paste a Canva link (https://…)" aria-label="Canva link for ${esc(c.title)}"><button type="button" class="btn small" onclick="saveCanvaLink('${c.id}')">Save Canva link</button></div>`;
 }
 function classCard(c,date,withAtt,withEdit){
- const col=subjColor(c.subject); const plan=classPlan(c);
+ const g=classSubject(c); const plan=classPlan(c);
  const meets=date&&c.days.includes(DAYS[parseYmd(date).getDay()]);
- return `<article class="card" data-class="${c.id}" data-drop-class="${c.id}" style="--sc:${col}"><div class="cardHead"><div class="subj">${esc(c.subject)}${c.time?' · '+esc(c.time):''}${c.days.length?' · '+esc(c.days.join(', ')):''}</div><h3>${esc(c.title)}</h3><div class="meta">With ${esc(c.teacher)}</div></div><div class="body">`+
+ return `<article class="card classCard" data-class="${c.id}" data-drop-class="${c.id}" data-subject="${g.id}" style="${classVars(c)}">${classBannerHtml(c,'With '+esc(c.teacher)+' · '+esc(g.label))}<div class="body">`+
   (c.topic?`<p><strong>Teach today:</strong> ${esc(c.topic)}</p>`:'')+
   `<label for="mat-${c.id}">Materials for the class</label><input id="mat-${c.id}" data-class-materials="${c.id}" value="${esc(c.materials)}" placeholder="Slides, flashcards, notebook…" onchange="savePlanFields('${c.id}')">`+
   canvaBlock(c)+
@@ -1255,7 +1406,7 @@ const START_STEPS=[
 const HELP={
  today:{title:'Today',body:'<p>This is your home page for the day. You see the classes you teach. If you are Samantha, turn on <b>Show all groups</b> in the header to see every teacher’s classes. Each class on Today (and on Classes) has its Canva lesson, the steps of the class, attendance, and the roster.</p><ol><li>Tap <b>Open in Canva</b> to open the lesson, or paste a Canva link and tap <b>Save Canva link</b>.</li><li>Write the steps of the class (warm-up, presentation, practice, wrap-up) and the materials for each one. Tap <b>+ Add a step</b> if you need more.</li><li>Under <b>Roster</b>, tick the children who come to this class.</li><li>Use the buttons under <b>Attendance</b> to mark each child <b>Present</b>, <b>Absent</b> or <b>Excused</b>.</li><li>Yellow notes appear if a payment is late or a weekly report is still to send. They only remind you — nothing is sent by itself.</li><li>A message near the top, sometimes with a yellow button, means your work is saving automatically. You do not need to do anything.</li></ol>'},
  families:{title:'Families',body:'<p>This is your list of families. You see families whose children are on your class rosters, and families not yet added to a class. If you are Samantha, turn on <b>Show all groups</b> to see every family.</p><ol><li>Tap <b>+ New family</b>.</li><li>Fill in the family name, the parents, a phone number that starts with <b>+</b> and the country code (for example +1 for the United States), an email, an optional <b>Messenger</b> username or m.me link, and the children.</li><li>Tick the boxes if the parents are happy to get WhatsApp or email.</li><li>Tap <b>Save family</b>. Each child appears as a card. Drag the card onto a class (or use <b>Add to class</b>) to put them on that roster. Tap × on a name, or drag it back, to remove them.</li></ol>'},
- classes:{title:'Classes',body:'<p>This is where you add a class, and also where you run it — the same tools as on Today, for any day you pick at the top. You see your own classes unless Samantha turns on <b>Show all groups</b>.</p><ol><li>Tap <b>+ New class</b> to set the name, days, time and teacher.</li><li>Drag a child from the cards at the top onto a class (or use <b>Add to class</b>) to put them on the roster. Tap × on a name, or drag it back, to remove them. You can still tick names under <b>Roster</b>.</li><li>On the class card, paste the <b>Canva</b> link, write the <b>steps of the class</b>, and take <b>attendance</b>.</li><li>Tap <b>Edit class</b> if you want to change the name, days or time.</li></ol>'},
+ classes:{title:'Classes',body:'<p>This is where you add a class, and also where you run it — the same tools as on Today, for any day you pick at the top. You see your own classes unless Samantha turns on <b>Show all groups</b>.</p><ol><li>Tap <b>+ New class</b> to set the name, <b>subject</b>, days, time and teacher. The color of the class card follows the subject.</li><li>Drag a child from the cards at the top onto a class (or use <b>Add to class</b>) to put them on the roster. Tap × on a name, or drag it back, to remove them. You can still tick names under <b>Roster</b>.</li><li>On the class card, paste the <b>Canva</b> link, write the <b>steps of the class</b>, and take <b>attendance</b>.</li><li>Tap <b>Edit class</b> if you want to change the name, days or time.</li></ol>'},
  payments:{title:'Payments',body:'<p>Each active family has a monthly fee.</p><ol><li>When the money arrives, tap <b>Mark paid</b>.</li><li>If a payment is late, it is marked Overdue.</li><li>Tap <b>Remind</b> if you want to draft a message — you still send it yourself in WhatsApp or email.</li></ol><p>Use <b>Track payments from</b> so months before you started with this app are not marked late.</p>'},
  messages:{title:'Messages',body:'<p>This is where you write to parents. The list only includes families with children in the classes you can see.</p><ol><li>Under <b>Ready this week</b>, choose a family from the list (the children’s names are there too). A <b>✓</b> means that weekly report is already marked as sent. The count, for example <b>1 of 3 sent</b>, stays visible at the top.</li><li>Tap <b>Prepare report</b> to open their weekly report, or choose the family and the kind of message below (weekly report, class reminder, or payment reminder).</li><li>Edit the words if you like.</li><li>Tap <b>Open WhatsApp</b>, <b>Open email</b>, or <b>Open Messenger</b>.</li><li><b>Open Messenger</b> copies the message so you can paste it, then opens the m.me link. The message is <b>not sent</b> until you press Send in WhatsApp, your mail app, or Messenger.</li><li>Come back and tap <b>Mark as sent</b> so you remember it is done.</li></ol>'},
  tracker:{title:'Student Tracker',body:'<p>This page lists the children on the class rosters you can see, one at a time.</p><ol><li>Choose a student from the list at the top. The default is <b>Choose a student…</b>, so the page starts empty.</li><li>You will see that child’s <b>attendance</b>: totals, recent sessions (Present, Absent or Excused for each class date), and — if they have a class today — buttons to mark today’s attendance, the same record as on Today and Classes.</li><li>Write a short note about what they did, and what they need next. Tap <b>Save notes</b> when you are done — the student you chose stays on the screen.</li></ol><p>These notes are used when you prepare the weekly report, so a few sentences here save time later.</p>'},
@@ -1361,6 +1512,7 @@ function viewClasses(){
  ${vKids.length||vClasses.length?kidsTrayHtml(vKids):''}
  <div class="sectionHead"><h2>Lesson for</h2><div class="btns"><button class="btn small ghost" onclick="setAttDate('${addDays(date,-1)}')" aria-label="Previous day">‹</button><input type="date" id="attDate" value="${date}" onchange="setAttDate(this.value)" style="width:auto" aria-label="Class date"><button class="btn small ghost" onclick="setAttDate('${addDays(date,1)}')" aria-label="Next day">›</button><button class="btn small ghost" onclick="setAttDate('${todayStr()}')">Today</button></div></div>
  <p class="help" style="margin-top:0">${esc(fmtDay(date))}. Attendance you mark below is for this date.</p>`;
+ if(vClasses.length) h+=subjectLegendHtml()+'<p class="help" style="margin-top:8px">Each class card is colored by subject. Choose the subject when you add or edit a class; if it is empty, the color is taken from the class name.</p>';
  if(!vClasses.length) h+=`<div class="empty"><h3>No classes yet</h3><p>${DB.classes.length?(isOwner()&&!showAllGroups()?'You have no classes of your own yet. Add one, or turn on <b>Show all groups</b> to see the other teacher’s classes.':'You have no classes of your own yet. Add a class, pick its days and time, paste a Canva link, write the steps, and choose which children are on the roster.'):'Add a class, pick its days and time, paste a Canva link, write the steps, and choose which children are on the roster.'}</p></div>`;
  else h+=`<div class="lessonGrid">${vClasses.map(c=>classCard(c,date,true,true)).join('')}</div>`;
  if(rosterKids.length){ const to=todayStr(), from=addDays(to,-29);
@@ -1446,7 +1598,7 @@ function viewCurriculum(){ return viewToday(); }
 function viewSchedule(){
  const list=visibleClasses();
  const days=['Mon','Tue','Wed','Thu','Fri']; if(list.some(c=>c.days.includes('Sat'))) days.push('Sat'); if(list.some(c=>c.days.includes('Sun'))) days.push('Sun');
- return `<div class="sectionHead first"><h2>Our week at a glance</h2></div><p class="lede">Times are shown exactly as you typed them. If families live in different time zones, add the zone to the class time.${isOwner()?'':' This schedule shows only your classes.'}</p><div class="sched">${days.map(d=>`<div class="day" style="--dc:${DAY_COLORS[d]}"><h4>${DAY_NAMES[d]}</h4>${list.filter(c=>c.days.includes(d)).map(c=>`<p style="margin:8px 0"><strong>${esc(c.time)}</strong><br>${esc(c.title)}<br><span style="color:var(--muted)">${esc(c.teacher)}</span></p>`).join('')||'<p style="color:var(--muted)">No classes</p>'}</div>`).join('')}</div>`;
+ return `<div class="sectionHead first"><h2>Our week at a glance</h2></div><p class="lede">Times are shown exactly as you typed them. If families live in different time zones, add the zone to the class time.${isOwner()?'':' This schedule shows only your classes.'}</p><div class="sched">${days.map(d=>`<div class="day" style="--dc:${DAY_COLORS[d]}"><h4>${DAY_NAMES[d]}</h4>${list.filter(c=>c.days.includes(d)).map(c=>{const g=classSubject(c); return `<div class="schedItem" data-sched-class="${c.id}" data-subject="${g.id}" style="${classVars(c)}"><strong>${esc(c.time||'Time TBA')}</strong><span class="st">${esc(c.title)}</span><span class="sm">${esc(c.teacher)} · ${esc(g.label)}</span></div>`;}).join('')||'<p style="color:var(--muted)">No classes</p>'}</div>`).join('')}</div>`;
 }
 
 function teacherClasses(){ return DB.classes.filter(c=>c.teacher===DB.user); }
@@ -1459,7 +1611,8 @@ function viewMyGroup(){
  if(!list.length) return h+`<div class="empty" id="groupEmpty"><h3>No classes yet</h3><p>${showAllGroups()?'No classes have been added yet. Add one in Classes and choose the children on the roster.':esc(who)+' has no classes yet. Add one in Classes and choose the children on the roster.'}</p></div>`;
  return h+`<div class="lessonGrid" id="groupGrid">${list.map(c=>{
   const kids=c.studentIds.map(stu).filter(Boolean);
-  return `<article class="card" data-group-class="${c.id}" style="--sc:${subjColor(c.subject)}"><div class="cardHead"><div class="subj">${esc(c.subject)}${c.time?' · '+esc(c.time):''}${c.days.length?' · '+esc(c.days.join(', ')):''}</div><h3>${esc(c.title)}</h3><div class="meta">${kids.length?kids.length+' on the roster':'No children on the roster yet'}</div></div><div class="body">`+
+  const g=classSubject(c);
+  return `<article class="card classCard" data-group-class="${c.id}" data-subject="${g.id}" style="${classVars(c)}">${classBannerHtml(c,(kids.length?kids.length+' on the roster':'No children on the roster yet')+' · '+esc(g.label))}<div class="body">`+
    (kids.length?kids.map(s=>{ const avg=masteryAvg(s.id,units), week=attCounts(s.id,weekBounds()[0],weekBounds()[1]);
      const lessons=units.map(u=>u.lessons.filter(l=>l.mastery&&s.id in l.mastery).map(l=>`<div style="display:flex;justify-content:space-between;font-size:15px;padding:3px 0"><span>${esc(l.title)}</span><span><strong>${l.mastery[s.id]}%</strong></span></div><div class="bar"><i style="width:${l.mastery[s.id]}%"></i></div>`).join('')).join('');
      return `<div class="groupKid" data-group-kid="${s.id}"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><div><h3>${esc(s.name)}</h3><span style="color:var(--muted)">${esc(fam(s.familyId).name)}${s.age?' · Age '+s.age:''}</span></div>${units.length?`<b style="margin-left:auto;font-size:24px;color:var(--forest);font-family:var(--display);font-weight:500">${avg}%</b>`:''}</div>${units.length?`<div class="bar" style="margin:10px 0"><i style="width:${avg}%"></i></div>`:''}${avg>=80?readyBadge(s.id,units):''}<p class="help">This week: ${week.p} present, ${week.a} absent, ${week.e} excused.</p>${lessons||''}${s.needs?`<p style="margin-top:8px"><strong>Needs:</strong> ${esc(s.needs)}</p>`:''}</div>`;
