@@ -7,151 +7,241 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
 <title>Our Homemade House</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --forest:#2F5A47;--forest2:#234434;--green:#3E7A5E;--cream:#FFF8EC;--paper:#FFFDF8;
- --gold:#FFC94D;--gold2:#E8A91C;--coral:#E86A4A;--sky:#4E93C4;--berry:#9B6BAE;--pink:#D96C8A;--teal:#2A9D8F;
- --sage:#DDEBDD;--ink:#22332A;--muted:#5F7267;--card:#fff;--line:#EADFC8;
- --shadow:0 10px 28px rgba(47,90,71,.10);--shadow-sm:0 4px 14px rgba(47,90,71,.08);
+ --forest:#2F5A47;--forest2:#234434;--green:#3E6B57;--cream:#F7F5EF;--paper:#FFFFFF;
+ --butter:#F2C14E;--butter2:#C99A1E;--sage:#DCE6DE;--soft:#EEF3EF;--ink:#1F2A24;--muted:#5B665F;--line:#E3DED2;
+ --ok:#2F6B4A;--okbg:#E3EFE6;--warn:#7A5200;--warnbg:#FBF1D3;--err:#9B2C20;--errbg:#F8E3E0;--info:#2C5A7A;--infobg:#E3EDF4;
+ --shadow:0 1px 2px rgba(31,42,36,.05),0 6px 18px rgba(31,42,36,.05);
+ --display:'Fraunces',Georgia,serif;--body:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
- background-color:var(--cream);
- background-image:radial-gradient(rgba(47,90,71,.055) 1.6px,transparent 1.7px),radial-gradient(rgba(232,169,28,.07) 1.6px,transparent 1.7px);
- background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
-h1,h2,h3{font-family:'Fredoka',sans-serif;margin:0;font-weight:600}
-button,input,select,textarea{font:inherit}
-button,[role=button],select,summary,input:not([type=checkbox]){min-height:40px}
-a{color:var(--forest)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
-
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);margin:0;font-weight:500;letter-spacing:-.005em;line-height:1.2;color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,summary,input:not([type=checkbox]):not([type=radio]){min-height:42px}
+a{color:var(--green)}
+:focus-visible{outline:3px solid rgba(62,107,87,.45);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- sign-in gate ---------- */
 body.locked>header.top,body.locked>main.wrap{display:none}
-#authGate{display:none;position:fixed;inset:0;z-index:200;overflow:auto;padding:24px 16px;background-color:var(--cream);background-image:radial-gradient(rgba(47,90,71,.055) 1.6px,transparent 1.7px),radial-gradient(rgba(232,169,28,.07) 1.6px,transparent 1.7px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
+#authGate{display:none;position:fixed;inset:0;z-index:200;overflow:auto;padding:24px 16px;background:var(--cream)}
 body.locked #authGate{display:grid;place-items:center}
-.authCard{width:min(440px,100%);background:#fff;border-radius:26px;box-shadow:var(--shadow);border:1.5px solid var(--line);overflow:hidden}
-.authTop{background:linear-gradient(125deg,var(--forest2),var(--forest) 55%,#47795F);color:#fff;padding:22px 24px 0;position:relative}
-.authTop .logo{width:52px;height:52px;border-radius:18px;margin-bottom:10px}
-.authTop h1{font-size:26px;line-height:1.1}
-.authTop p{margin:4px 0 16px;font-size:13px;font-weight:700;opacity:.92}
-.authBody{padding:8px 24px 24px}
-.authBody h2{font-size:21px;color:var(--forest);margin:14px 0 2px}
-.authBody p.hint{color:var(--muted);font-size:14px;line-height:1.5;margin:4px 0 6px}
-.authBody .btn{width:100%;margin-top:16px;min-height:44px}
+.authCard{width:min(440px,100%);background:#fff;border-radius:6px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.authTop{background:var(--forest);color:#fff;padding:26px 26px 22px}
+.authTop .brand{color:#fff}.authTop .wm1,.authTop .wm2{color:#fff}.authTop svg .hs{stroke:#fff;fill:rgba(255,255,255,.14)}.authTop svg .hh{fill:#fff}
+.authTop p{margin:12px 0 0;font-size:14px;opacity:.9}
+.authBody{padding:8px 26px 26px}
+.authBody h2{font-size:23px;margin:16px 0 2px}
+.authBody p.hint{color:var(--muted);font-size:15px;margin:4px 0 6px}
+.authBody .btn{width:100%;margin-top:16px;min-height:46px}
 .authBody .btn.ghost{margin-top:10px}
-.authOr{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:800;margin:18px 0 2px}
-.authOr:before,.authOr:after{content:"";flex:1;height:1.5px;background:var(--line)}
+.authOr{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 2px}
+.authOr:before,.authOr:after{content:"";flex:1;height:1px;background:var(--line)}
 .authMsg{margin-top:14px;display:none}
 .authMsg.show{display:block}
-.signedAs{font-size:12px;font-weight:800;opacity:.92}
 
-/* ---------- header ---------- */
-.top{background:linear-gradient(125deg,var(--forest2),var(--forest) 52%,#47795F);color:#fff;padding:18px 16px 0;position:sticky;top:0;z-index:20;box-shadow:0 6px 24px rgba(35,68,52,.35);overflow:hidden}
-.top:before{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,201,77,.16)}
-.top:after{content:"";position:absolute;left:38%;top:-120px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.07)}
-.toprow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:1180px;margin:0 auto;position:relative;z-index:1}
-.logo{width:58px;height:58px;border-radius:20px;background:var(--gold);display:grid;place-items:center;flex-shrink:0;border:3px solid rgba(255,255,255,.55);box-shadow:0 6px 14px rgba(0,0,0,.18);transform:rotate(-3deg)}
-.title h1{font-size:26px;line-height:1.05;letter-spacing:.01em}
-.title p{margin:3px 0 0;opacity:.92;font-size:13px;font-weight:700}
-.who{margin-left:auto;display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);padding:6px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25)}
-.who button{border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;background:transparent;color:#fff;min-height:38px}
-.who button.on{background:var(--gold);color:#22332A;box-shadow:0 3px 8px rgba(0,0,0,.18)}
-.dataBtns{display:flex;gap:8px;flex-wrap:wrap}
-.dataBtns button,.dataBtns label{border:0;background:#fff;color:var(--forest);font-weight:800;border-radius:999px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.14)}
-.rainbow{height:7px;margin:14px -16px 0;background:linear-gradient(90deg,#E86A4A 0 20%,#FFC94D 20% 40%,#2A9D8F 40% 60%,#4E93C4 60% 80%,#9B6BAE 80% 100%);position:relative;z-index:1}
-.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;max-width:1180px;margin:0 auto;scrollbar-width:none;position:relative;z-index:1}
+/* ---------- header & brand ---------- */
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.brand svg{flex-shrink:0}
+.brand svg .hs{stroke:var(--forest);fill:var(--sage)}.brand svg .hh{fill:#fff}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm1{font-family:var(--body);font-size:11px;font-weight:600;letter-spacing:.34em;color:var(--muted);margin-bottom:5px;padding-left:2px}
+.wm2{font-family:var(--display);font-size:20px;font-weight:400;letter-spacing:.2em;color:var(--ink)}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.toprow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:14px 16px 10px}
+.who{margin-left:auto;display:flex;gap:2px;align-items:center;background:var(--soft);padding:3px;border-radius:4px}
+.who span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 8px}
+.who button{border:0;border-radius:3px;padding:6px 14px;font-weight:500;cursor:pointer;background:transparent;color:var(--ink);min-height:36px}
+.who button.on{background:var(--forest);color:#fff}
+.who[hidden]{display:none}
+.signout{border:1px solid var(--line);background:#fff;border-radius:4px;padding:6px 14px;font-weight:500;cursor:pointer;min-height:38px}
+.topActions{display:flex;gap:8px;align-items:center}
+.helpBtn{width:38px;height:38px;min-height:38px;min-width:38px;padding:0;border:1px solid var(--line);background:#fff;border-radius:4px;font-family:var(--display);font-size:22px;font-weight:500;line-height:1;color:var(--forest);cursor:pointer}
+.helpBtn:hover,.helpBtn:focus-visible{background:var(--soft)}
+.navwrap{background:var(--sage);border-top:1px solid var(--line)}
+.nav{display:flex;gap:2px;overflow-x:auto;max-width:1180px;margin:0 auto;padding:0 12px;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
-.nav button{white-space:nowrap;border:0;border-radius:999px;padding:10px 16px;font-weight:800;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;border:1.5px solid rgba(255,255,255,.14)}
-.nav button.on{background:var(--gold);color:#22332A;border-color:var(--gold);box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.nav button{white-space:nowrap;border:0;border-bottom:3px solid transparent;border-radius:0;padding:12px 14px;font-weight:500;background:none;color:var(--muted);cursor:pointer;min-height:46px}
+.nav button:hover{color:var(--ink)}
+.nav button.on{background:var(--cream);border-bottom-color:var(--green);color:var(--ink)}
 
-/* ---------- layout & hero ---------- */
-.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
-.hero{background:var(--paper);border-radius:26px;padding:20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;border:2px solid #fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:auto -30px -46px auto;width:170px;height:170px;border-radius:50%;background:var(--sage);opacity:.55}
-.heroArt{flex-shrink:0;position:relative;z-index:1}
-.heroText{flex:1;min-width:230px;position:relative;z-index:1}
-.hero h2{font-size:29px;color:var(--forest);line-height:1.12}
-.heroText p{margin:6px 0 0;color:var(--muted);font-weight:600;max-width:52ch}
-.stats{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-.stat{border-radius:18px;padding:12px 14px;text-align:center;min-width:94px;border:2px solid #fff;box-shadow:var(--shadow-sm)}
-.stat b{font-size:23px;display:block;font-family:'Fredoka',sans-serif;font-weight:600}
-.stat span{font-size:12px;font-weight:800}
-.stat.s1{background:#FDEBD2;color:#8A4B12}.stat.s2{background:#DDEBDD;color:var(--forest)}.stat.s3{background:#FBE3EC;color:#8C3355}.stat.s4{background:#DEEBF7;color:#24567D}
-.syncbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;background:#fff;border:1.5px dashed var(--gold2);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-sm);font-size:14px}
-.syncdot{width:12px;height:12px;border-radius:50%;flex-shrink:0;background:#B9C6BC}
-.syncdot.ok{background:#2E9E5B}.syncdot.busy{background:var(--gold2)}.syncdot.err{background:#D64541}.syncdot.off{background:#B9C6BC}
+/* ---------- layout ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 16px 56px}
+.hello{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;padding:6px 0 4px}
+.hello h2{font-size:34px;font-weight:400}
+.hello p{margin:4px 0 0;color:var(--muted);max-width:56ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 16px;min-width:104px}
+.stat b{font-family:var(--display);font-size:26px;font-weight:500;display:block;line-height:1.1;color:var(--forest)}
+.stat span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.syncbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-size:14px}
+.syncdot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:#B9C6BC}
+.syncdot.ok{background:#2E9E5B}.syncdot.busy{background:var(--butter2)}.syncdot.err{background:#D64541}.syncdot.off{background:#B9C6BC}
 .syncbar .grow{flex:1;min-width:200px}
 
 /* ---------- cards & content ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:18px}
-.card{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
-.card:hover{box-shadow:var(--shadow)}
-.cover{padding:18px;color:#fff;position:relative;overflow:hidden}
-.cover:after{content:"";position:absolute;right:-24px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.20)}
-.cover:before{content:"";position:absolute;right:56px;bottom:-38px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.13)}
-.cover .subj{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:900;opacity:.95;display:flex;align-items:center;gap:8px}
-.cover .subj .ic{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:16px;letter-spacing:0}
-.cover h3{font-size:23px;margin:8px 0 4px;position:relative;z-index:1}
-.cover .meta{position:relative;z-index:1;font-weight:700;font-size:14px;opacity:.95}
-.body{padding:18px}
-.body p{margin:8px 0;line-height:1.5}
-.kidtag{display:inline-flex;align-items:center;gap:6px;background:#FFF3D6;color:#8A5A00;font-weight:900;font-size:12px;padding:5px 10px;border-radius:999px;margin:2px 4px 2px 0;border:1px solid #F3DFA6}
-.pill{display:inline-block;background:var(--sage);color:var(--forest);font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;margin:2px}
-.starBadge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#FFE9A8,#FFD968);color:#7A5200;font-weight:900;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid #EBC95C}
-.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;background:var(--forest);color:#fff;box-shadow:0 3px 0 #1D3A2C}
-.btn:active{transform:translateY(2px);box-shadow:none}
-.btn.gold{background:var(--gold);color:#22332A;box-shadow:0 3px 0 #C78F14}
-.btn.gold:active{box-shadow:none}
-.btn.coral{background:var(--coral);color:#fff;box-shadow:0 3px 0 #B34A30}
-.btn.ghost{background:#fff;border:2px solid var(--forest);color:var(--forest);box-shadow:none}
-.btn.small{padding:8px 13px;font-size:13px}
-.btn.danger{background:#B42318;box-shadow:0 3px 0 #7E1710}
-.bar{height:12px;background:#EDF1E4;border-radius:99px;overflow:hidden;border:1px solid #E2E8D5}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px;transition:width .4s ease}
-label{font-weight:800;font-size:13px;display:block;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid #CBD5CB;border-radius:12px;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus{border-color:var(--green);outline:3px solid rgba(62,122,94,.18)}
-dialog{border:0;border-radius:22px;padding:22px;width:min(560px,92vw);max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:16px}
+.lessonGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:16px;margin-top:16px}
+.card{background:#fff;border-radius:6px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);border-top:4px solid var(--sc,var(--green))}
+.cardHead{padding:16px 18px 0}
+.subj{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sc,var(--green))}
+.cardHead h3{font-size:22px;margin:6px 0 2px}
+.meta{color:var(--muted);font-size:15px}
+.body{padding:12px 18px 18px}
+.body p{margin:8px 0}
+.kidtag{display:inline-block;background:var(--soft);color:var(--forest);font-weight:500;font-size:13px;padding:3px 10px;border-radius:3px;margin:2px 4px 2px 0}
+.pill{display:inline-block;background:var(--sage);color:var(--forest);font-weight:500;font-size:12px;letter-spacing:.03em;padding:3px 10px;border-radius:3px;margin:2px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.err{background:var(--errbg);color:var(--err)}.pill.info{background:var(--infobg);color:var(--info)}.pill.mute{background:#EFEDE6;color:var(--muted)}
+.starBadge{display:inline-block;background:var(--warnbg);color:var(--warn);font-weight:500;font-size:12px;padding:3px 10px;border-radius:3px}
+.btn{border:1px solid var(--forest);border-radius:3px;padding:10px 20px;font-weight:500;letter-spacing:.02em;cursor:pointer;background:var(--forest);color:#fff;text-decoration:none;display:inline-block;line-height:1.2}
+.btn:hover{background:var(--forest2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.gold{background:var(--butter);border-color:var(--butter);color:var(--ink)}.btn.gold:hover{background:#E8B73F}
+.btn.ghost{background:#fff;color:var(--forest)}.btn.ghost:hover{background:var(--soft)}
+.btn.small{padding:7px 13px;font-size:14px;min-height:38px}
+.btn.danger{background:#fff;border-color:#B42318;color:#B42318}.btn.danger:hover{background:var(--errbg)}
+.btn.dangerSolid{background:#B42318;border-color:#B42318}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{height:8px;background:#ECEAE2;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .4s ease}
+label{font-weight:500;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:block;margin:14px 0 5px}
+label.chk{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink);margin:8px 0;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--forest);flex-shrink:0}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #C9CFC8;border-radius:3px;background:#fff}
+.picker{margin:4px 0 8px;max-width:440px}.picker label{display:block;margin-bottom:6px}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:3px solid rgba(62,107,87,.18)}
+textarea{resize:vertical}
+dialog{border:0;border-radius:6px;padding:22px;width:min(600px,94vw);max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.28);color:var(--ink)}
 dialog::backdrop{background:rgba(28,43,36,.5)}
-.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px}
-.sectionHead h2{color:var(--forest);font-size:24px}
-.lede{color:var(--muted);font-weight:600;line-height:1.55;max-width:75ch}
-.listRow{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;box-shadow:var(--shadow-sm)}
-.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;flex-shrink:0;border:3px solid #fff;box-shadow:0 0 0 2px var(--line),0 4px 8px rgba(0,0,0,.10);font-family:'Fredoka',sans-serif}
-.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
-.day{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow-sm);overflow:hidden;position:relative}
-.day:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--dc,var(--gold))}
-.day h4{margin:4px 0 8px;color:var(--forest);font-family:'Fredoka',sans-serif;font-weight:600}
-.notice{background:#FFF6D6;border:1.5px dashed var(--gold2);border-radius:16px;padding:14px 16px;margin-top:16px;line-height:1.55}
-textarea.report{white-space:pre-wrap;min-height:180px;background:#FFFEF9}
-.stepsBox{background:#F7FAF3;border:1.5px solid #E3EDDC;border-radius:14px;padding:12px 14px;white-space:pre-line;line-height:1.6;font-weight:600}
+dialog h2{font-size:26px;margin-bottom:4px}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.sectionHead h2{font-size:28px;font-weight:400}
+.sectionHead.first{margin-top:10px}
+.lede{color:var(--muted);line-height:1.55;max-width:75ch;margin:6px 0 0}
+.listRow{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-top:12px;box-shadow:var(--shadow)}
+.listRow h3{font-size:20px}
+.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:500;font-size:19px;flex-shrink:0;font-family:var(--display)}
+.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.day{background:#fff;border:1px solid var(--line);border-top:4px solid var(--dc,var(--green));border-radius:6px;padding:14px}
+.day h4{margin:0 0 8px;font-size:18px;color:var(--forest)}
+.notice{background:var(--warnbg);border:1px solid #EBD9A0;border-radius:4px;padding:14px 16px;margin-top:16px;line-height:1.55;color:#4A3600}
+.notice.green{background:var(--soft);border-color:var(--line);color:var(--ink)}
+.notice.info{background:var(--infobg);border-color:#BFD3E3;color:#173F5A}
+.notice.err{background:var(--errbg);border-color:#E7B8B2;color:#6C1D14}
+textarea.report{white-space:pre-wrap;min-height:230px;background:#FFFEFA;line-height:1.5}
+.stepsBox{background:#FAF9F4;border:1px solid var(--line);border-radius:4px;padding:10px 14px;white-space:pre-line;line-height:1.6}
 .chipsRow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.empty{background:#fff;border:1px dashed #BFC8BF;border-radius:6px;padding:22px;margin-top:16px;color:var(--muted)}
+.startCard{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 18px 10px;margin-top:16px;box-shadow:var(--shadow);border-top:4px solid var(--forest)}
+.startCard h3{font-size:22px;font-weight:500}
+.startHead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.startCard>p{color:var(--muted);margin:6px 0 0;max-width:70ch}
+.startList{list-style:none;padding:0;margin:10px 0 4px}
+.startList li{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.startList .tick{width:28px;height:28px;border-radius:50%;border:2px solid var(--forest);display:grid;place-items:center;flex-shrink:0;font-weight:600;font-size:13px;color:var(--forest);margin-top:2px}
+.startList li.done .tick{background:var(--forest);color:#fff;border-color:var(--forest)}
+.startList .grow{flex:1;min-width:160px}
+.startList .grow b{display:block;font-size:16px}
+.startList .grow span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.startList li .btn{margin-left:auto}
+.helpTip{font-size:16px;line-height:1.55}
+.helpTip ol{margin:10px 0 0;padding-left:1.2em}
+.helpTip li{margin:8px 0}
+.empty h3{color:var(--ink);font-size:22px;margin-bottom:6px}
+.steps{margin:10px 0 0;padding-left:20px;color:var(--ink)}.steps li{margin:4px 0}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;font-size:15px;margin-top:8px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;word-break:break-word}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 14px}
+.kidRow{display:grid;grid-template-columns:1.6fr .6fr 1fr auto;gap:8px;margin-top:8px;align-items:center}
+.help{font-size:13px;color:var(--muted);margin:4px 0 0}
+.formErr{margin-top:12px}
 
-/* ---------- settings ---------- */
+/* attendance */
+.plan,.roster,.att,.canvaRow{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.planHead,.rosterHead,.attHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.planHead strong,.rosterHead strong,.attHead strong{font-family:var(--display);font-weight:500;font-size:17px}
+.planList{list-style:none;padding:0;margin:0}
+.planStep{background:#FAF9F4;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 8px}
+.planStep .planNum{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:var(--forest);color:#fff;font-size:12px;font-weight:600;text-align:center;line-height:22px;margin-right:8px}
+.planStep .planTop{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.planStep .plan-title{flex:1;min-width:120px;width:auto;padding:6px 8px;font-weight:500}
+.planStep .plan-text,.planStep .plan-mat{margin-top:4px}
+.planStep .plan-mat{padding:6px 8px}
+.canvaRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
+.canvaRow input{flex:1;min-width:160px;width:auto}
+.roster .chk{display:flex;align-items:center;gap:8px;margin:4px 0}
+.att{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.attHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.attHead strong{font-family:var(--display);font-weight:500;font-size:17px}
+.attRow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #F0EDE4}
+.attRow:last-child{border-bottom:0}
+.attRow .nm{font-weight:500}
+.seg{display:inline-flex;border:1px solid #C9CFC8;border-radius:3px;overflow:hidden}
+.seg button{border:0;border-right:1px solid #C9CFC8;background:#fff;padding:6px 12px;cursor:pointer;min-height:38px;font-size:14px;color:var(--muted)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true].p{background:var(--ok);color:#fff}
+.seg button[aria-pressed=true].a{background:#B42318;color:#fff}
+.seg button[aria-pressed=true].e{background:var(--butter2);color:#fff}
+.sumRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:8px 0;border-bottom:1px solid #F0EDE4}
+
+/* payments / messages */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 16px}
+.tile span{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile b{display:block;font-family:var(--display);font-size:26px;font-weight:500;margin-top:2px}
+.tile.err b{color:var(--err)}.tile.ok b{color:var(--ok)}
+.payRow,.readyRow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #F0EDE4}
+.payRow:last-child,.readyRow:last-child{border-bottom:0}
+.payRow .who2,.readyRow .who2{flex:1;min-width:170px}
+.payRow .who2 strong,.readyRow .who2 strong{font-family:var(--display);font-weight:500;font-size:18px}
+.monthNav{display:flex;gap:8px;align-items:center}
+.monthNav b{font-family:var(--display);font-weight:500;font-size:22px;min-width:170px;text-align:center}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:12px 0;flex-wrap:wrap}
+.tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:10px 16px;cursor:pointer;color:var(--muted);font-weight:500;min-height:44px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--green)}
+.why{font-size:13px;color:var(--err);margin:4px 0 0;max-width:34ch}
+.sendCol{display:flex;flex-direction:column;align-items:flex-start}
+.sentBar{background:var(--infobg);border:1px solid #BFD3E3;border-radius:4px;padding:12px 14px;margin-top:14px;color:#173F5A}
+
+/* settings */
 .modeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
-.modeCard{border:2.5px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;background:#fff;text-align:left;width:100%}
-.modeCard h3{font-size:18px;margin:6px 0 4px}
-.modeCard p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;font-weight:600}
-.modeCard .mic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px}
-.modeCard.on{border-color:var(--forest);background:#F2F8F1;box-shadow:var(--shadow-sm)}
-.modeCard .rec{font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;background:var(--gold);color:#5C4300;border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:middle}
-pre.sql{background:#22332A;color:#D9F2DF;border-radius:14px;padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-.stepNum{width:30px;height:30px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-weight:900;flex-shrink:0;font-family:'Fredoka',sans-serif}
-.keyRow{display:flex;gap:8px;flex-wrap:wrap}
-.keyRow input{flex:1;min-width:220px}
-.statusBox{border-radius:14px;padding:13px 15px;font-weight:700;line-height:1.55;margin-top:12px}
-.statusBox.ok{background:#E5F4E8;border:1.5px solid #9ED3A8;color:#1E5B31}
-.statusBox.warn{background:#FFF3D6;border:1.5px solid #EBC95C;color:#6B4E00}
-.statusBox.err{background:#FDE8E6;border:1.5px solid #F0A49E;color:#7E231B}
-.statusBox.info{background:#E7F0F8;border:1.5px solid #A9C8E4;color:#24567D}
+.modeCard{border:1.5px solid var(--line);border-radius:6px;padding:16px;cursor:pointer;background:#fff;text-align:left;width:100%}
+.modeCard h3{font-size:18px;margin:0 0 4px}
+.modeCard p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.modeCard.on{border-color:var(--forest);background:var(--soft)}
+.modeCard .rec{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--butter);color:#4A3600;border-radius:3px;padding:2px 8px;margin-left:8px;vertical-align:middle;font-family:var(--body)}
+.statusBox{border-radius:4px;padding:12px 14px;line-height:1.5;margin-top:12px}
+.statusBox.ok{background:var(--okbg);border:1px solid #A9D1B6;color:var(--ok)}
+.statusBox.warn{background:var(--warnbg);border:1px solid #EBD9A0;color:var(--warn)}
+.statusBox.err{background:var(--errbg);border:1px solid #E7B8B2;color:var(--err)}
+.statusBox.info{background:var(--infobg);border:1px solid #BFD3E3;color:var(--info)}
+#toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--forest);color:#fff;padding:12px 20px;border-radius:4px;font-weight:500;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}
 
 @media(max-width:640px){
- .title h1{font-size:21px}.who{margin-left:0}.hero h2{font-size:24px}
- .heroArt{display:none}.grid{grid-template-columns:1fr}
+ .wm2{font-size:16px;letter-spacing:.15em}.wm1{font-size:10px}
+ .toprow{padding:12px 14px 8px;gap:10px}
+ .top{position:static}
+ .who{margin-left:0}.who span{display:none}
+ .topActions{margin-left:auto}
+ .hello h2{font-size:28px}
+ .stats{width:100%}.stat{flex:1;min-width:calc(50% - 5px);padding:8px 12px}
+ .grid{grid-template-columns:1fr}
  .sched{grid-template-columns:1fr 1fr}
+ .row2,.row3{grid-template-columns:1fr}
+ .kidRow{grid-template-columns:1fr 1fr}.kidRow .k-name{grid-column:1 / -1}
+ .kv{grid-template-columns:100px 1fr}
+ .monthNav b{min-width:0;flex:1;font-size:20px}
+ .sectionHead h2{font-size:25px}
+ .wrap{padding:16px 12px 48px}
+ .btn{padding:10px 16px}
+ .seg button{padding:6px 11px}
+ .tabs button{padding:10px 11px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -159,56 +249,40 @@ pre.sql{background:#22332A;color:#D9F2DF;border-radius:14px;padding:14px;overflo
 <body>
 <header class="top">
   <div class="toprow">
-    <div class="logo" aria-hidden="true">
-      <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 22 24 7l18 15" stroke="#2F5A47" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21v19h24V21" stroke="#2F5A47" stroke-width="4" stroke-linejoin="round"/><path d="M20 40V29c0-2.2 1.8-4 4-4s4 1.8 4 4v11" fill="#2F5A47"/><circle cx="24" cy="17" r="2.6" fill="#E86A4A"/></svg>
+    <div class="brand" aria-label="Our Homemade House">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path class="hs" d="M6 19 20 6l14 13v17H6z" stroke-width="2" stroke-linejoin="round"/><path class="hh" d="M20 29.5c-4.6-3.4-6.6-5.7-6.6-8a3.6 3.6 0 0 1 6.6-1.9 3.6 3.6 0 0 1 6.6 1.9c0 2.3-2 4.6-6.6 8z"/></svg>
+      <div class="wm"><span class="wm1">OUR</span><span class="wm2">HOMEMADE HOUSE</span></div>
     </div>
-    <div class="title"><h1>Our Homemade House</h1><p>Learning at home — songs, stories, games &amp; Spanish, together</p></div>
-    <div class="who" role="group" aria-label="Who is using the app">
-      <span style="font-size:12px;font-weight:800;padding-left:6px">I am:</span>
+    <div class="who" id="whoBox" role="group" aria-label="Whose classes to show">
+      <span>View as</span>
       <button id="whoSam" onclick="setUser('Samantha')">Samantha</button>
       <button id="whoRic" onclick="setUser('Ricardo')">Ricardo</button>
     </div>
-    <div class="dataBtns">
-      <button onclick="exportData()">Export backup</button>
-      <button onclick="signOutNow()" title="Sign out of this device">Sign out</button>
-      <label>Import backup <input type="file" accept=".json" style="display:none" onchange="importData(event)"></label>
+    <div class="topActions">
+      <button type="button" class="helpBtn" id="helpBtn" onclick="openHelp()" aria-label="Help for this page" title="Help">?</button>
+      <button class="signout" onclick="signOutNow()" title="Sign out of this device">Sign out</button>
     </div>
   </div>
-  <div class="rainbow" aria-hidden="true"></div>
-  <nav class="nav" id="nav" aria-label="Main sections"></nav>
+  <div class="navwrap"><nav class="nav" id="nav" aria-label="Main sections"></nav></div>
 </header>
 
 <main class="wrap">
-  <div class="hero">
-    <div class="heroArt" aria-hidden="true">
-      <svg width="132" height="104" viewBox="0 0 132 104" fill="none">
-        <circle cx="112" cy="18" r="11" fill="#FFC94D"/><g stroke="#FFC94D" stroke-width="2.5" stroke-linecap="round"><path d="M112 1v4M112 31v4M95 18h4M125 18h4M100 6l3 3M121 27l3 3M124 6l-3 3M103 27l-3 3"/></g>
-        <path d="M14 44 46 18l32 26" stroke="#2F5A47" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M22 42v40h48V42" stroke="#2F5A47" stroke-width="4.5" stroke-linejoin="round" fill="#FFF3D6"/>
-        <path d="M38 82V64c0-4 3.6-7 8-7s8 3 8 7v18" fill="#E86A4A"/>
-        <rect x="27" y="50" width="9" height="9" rx="2" fill="#4E93C4"/><rect x="57" y="50" width="9" height="9" rx="2" fill="#4E93C4"/>
-        <path d="M6 84c10-6 18 4 28-1s16 4 26 0 18 3 28-1 20 3 30-2" stroke="#2A9D8F" stroke-width="4" stroke-linecap="round"/>
-        <path d="M96 82V58" stroke="#2F5A47" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="96" cy="48" r="13" fill="#3E7A5E"/><circle cx="86" cy="55" r="8" fill="#5E9C7C"/><circle cx="107" cy="55" r="8" fill="#5E9C7C"/>
-        <circle cx="96" cy="44" r="3" fill="#E86A4A"/><circle cx="89" cy="51" r="2.4" fill="#FFC94D"/><circle cx="103" cy="51" r="2.4" fill="#D96C8A"/>
-      </svg>
-    </div>
-    <div class="heroText"><h2 id="hello">Welcome!</h2><p id="helloSub">Your flexible, mastery-based day — no grades, no due dates, just real progress.</p></div>
+  <div class="hello">
+    <div><h2 id="hello">Welcome</h2><p id="helloSub"></p></div>
     <div class="stats" id="stats"></div>
   </div>
-
   <div class="syncbar" id="syncbar" role="status"></div>
-
   <div id="view"></div>
 </main>
-
 
 <div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="authCard">
     <div class="authTop">
-      <div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" fill="none"><path d="M6 22 24 7l18 15" stroke="#2F5A47" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21v19h24V21" stroke="#2F5A47" stroke-width="4" stroke-linejoin="round"/></svg></div>
-      <h1>Our Homemade House</h1><p>Learning at home — songs, stories, games &amp; Spanish, together</p>
-      <div class="rainbow" aria-hidden="true" style="margin:0 -24px"></div>
+      <div class="brand">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path class="hs" d="M6 19 20 6l14 13v17H6z" stroke-width="2" stroke-linejoin="round"/><path class="hh" d="M20 29.5c-4.6-3.4-6.6-5.7-6.6-8a3.6 3.6 0 0 1 6.6-1.9 3.6 3.6 0 0 1 6.6 1.9c0 2.3-2 4.6-6.6 8z"/></svg>
+        <div class="wm"><span class="wm1">OUR</span><span class="wm2">HOMEMADE HOUSE</span></div>
+      </div>
+      <p>Homeschool families, classes and progress, in one calm place.</p>
     </div>
     <div class="authBody">
       <!-- loading -->
@@ -237,20 +311,32 @@ pre.sql{background:#22332A;color:#D9F2DF;border-radius:14px;padding:14px;overflo
 </div>
 
 <dialog id="dlg"><div id="dlgContent"></div></dialog>
-<div id="toast" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2F5A47;color:#fff;padding:14px 20px;border-radius:999px;font-weight:800;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center"></div>
+<div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script>
 const KEY='ohh_crm_v2';
 const SETTINGS_KEY='ohh_settings_v1';
+const UI_KEY='ohh_ui_v1';   /* per-device view state: who is viewing, which tab, chosen dates. Never sent to Supabase. */
 const SB_URL='https://snqgzwygtlctbpxzmzns.supabase.co';
 const SB_TABLE='crm_state';
 const SB_ROW_ID='main';
 const SB_KEY='sb_publishable_Ct2o8eu-hSrxOeEavFobUQ_NniT-fAe'; /* publishable key: public by design, safe in the page. Access is protected by sign-in + database rules. */
 const PAGE_URL='https://rickhazur.github.io/portafolio/our-homemade-house/';
-const SUBJECT_STYLE={Spanish:{c:'linear-gradient(120deg,#C94F2E,#E8933A)',icon:'🇪🇸'},Math:{c:'linear-gradient(120deg,#B8860B,#F2C14E)',icon:'🔢'},Reading:{c:'linear-gradient(120deg,#7C4D8C,#9B6BAE)',icon:'📚'},Language:{c:'linear-gradient(120deg,#8A5FA3,#B07CC6)',icon:'✏️'},Science:{c:'linear-gradient(120deg,#1F7A6D,#2AA198)',icon:'🔬'},STEM:{c:'linear-gradient(120deg,#1F7A6D,#3E9BC4)',icon:'🧪'},Art:{c:'linear-gradient(120deg,#C4507E,#E8935A)',icon:'🎨'},'Social Studies':{c:'linear-gradient(120deg,#2F6F9E,#4A90C4)',icon:'🌎'},Other:{c:'linear-gradient(120deg,#3E6B57,#5A8A73)',icon:'🌿'}};
-const AV=['#2F5A47','#C96A2B','#7C4D8C','#1F7A6D','#2F6F9E','#B8860B'];
-const DAY_COLORS={Mon:'#E86A4A',Tue:'#E8A91C',Wed:'#2A9D8F',Thu:'#4E93C4',Fri:'#9B6BAE'};
+
+const SUBJECT_COLOR={Spanish:'#A9573A',Math:'#B58A1B',Reading:'#6E4F7D',Language:'#7B5E8F',Science:'#2F7F72',STEM:'#3D6E93',Art:'#A44E6B','Social Studies':'#3D6E93',Other:'#3E6B57'};
+const AV=['#2F5A47','#A9573A','#6E4F7D','#2F7F72','#3D6E93','#B58A1B'];
+const DAY_COLORS={Mon:'#A9573A',Tue:'#B58A1B',Wed:'#2F7F72',Thu:'#3D6E93',Fri:'#6E4F7D',Sat:'#3E6B57',Sun:'#3E6B57'};
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DAY_NAMES={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+const REMINDERS=[
+ {id:'a1',name:'Weekly report reminder',desc:'From Thursday, Today shows how many family reports are still to send. It only reminds you — you send every message yourself.'},
+ {id:'a2',name:'Payment follow-up reminder',desc:'Today shows how many families have an overdue payment.'},
+ {id:'a3',name:'Attendance reminder',desc:'Today flags classes where attendance has not been marked yet.'}];
+const CHECKLIST=[['tracker','Update each child’s notes in the Student Tracker'],['attendance','Check that attendance is marked for every class this week'],['reports','Send the weekly reports (Messages → Ready this week)'],['payments','Review Payments and follow up on anything overdue']];
+/* The demo data the very first version of this app shipped with. Used only to find and (on request) remove it. */
+const LEGACY_DEMO={families:{f1:'Binnie Family',f2:'Garcia Family',f3:'Johnson Family'},students:{s1:'Henna',s2:'Micah',s3:'Sofia Garcia',s4:'Diego Garcia',s5:'Emma Johnson'},classes:{c1:'Morning Reading & Language',c2:'Math Together',c3:'Spanish with Ricardo — Beginners',c4:'Spanish with Ricardo — Intermediate'},units:{u1:'Spanish Unit 1 — Hola! Greetings, Colors & Numbers',u2:'Spanish Unit 2 — My Family & My Day',u3:'Nature Study — Botany & Garden (Seasonal)'},logs:['lg1','lg2']};
+
 function loadSettings(){
  try{const s=JSON.parse(localStorage.getItem(SETTINGS_KEY)); if(s&&typeof s==='object'){
    return {mode:['local','supabase','both'].includes(s.mode)?s.mode:'both'};
@@ -259,8 +345,15 @@ function loadSettings(){
 }
 let SETTINGS=loadSettings();
 let syncState={kind:'off', msg:'Local only on this device.'};
-let pushTimer=null, pushInFlight=false, applyingRemote=false, remoteLoaded=false;
+let pushTimer=null, pushInFlight=false, pushQueued=false, applyingRemote=false, remoteLoaded=false;
 let SESSION=null, SB=null, appEntered=false;
+/* ---------- roles: decided by the signed-in email, never by a switch on the page ----------
+   owner   = spanishwithsamantha@gmail.com -> sees everything, including payments
+   anyone else (the teacher) -> never loads, shows or saves payment data. The database enforces the same rule (table crm_finance + RLS). */
+const FIN_TABLE='crm_finance', FIN_KEY='ohh_fin_v1', OWNER_EMAIL='spanishwithsamantha@gmail.com';
+let finLoaded=false, finIssue=null;
+function sessionEmail(){ return SESSION&&SESSION.user&&SESSION.user.email?String(SESSION.user.email).trim().toLowerCase():''; }
+function isOwner(){ return sessionEmail()===OWNER_EMAIL; }
 
 function persistSettings(){ try{localStorage.setItem(SETTINGS_KEY, JSON.stringify(SETTINGS))}catch(e){} }
 function wantsLocal(){return SETTINGS.mode==='local'||SETTINGS.mode==='both'}
@@ -268,49 +361,104 @@ function wantsCloud(){return SETTINGS.mode==='supabase'||SETTINGS.mode==='both'}
 function cloudReady(){return wantsCloud() && !!SESSION}
 function modeLabel(){return SETTINGS.mode==='both'?'Supabase + this device':SETTINGS.mode==='supabase'?'Supabase only':'This device only'}
 
-function seed(){return {
- user:'Samantha', view:'today',
- families:[{id:'f1',name:'Binnie Family',parent:'Samantha Binnie',email:'',phone:''},{id:'f2',name:'Garcia Family',parent:'Maria Garcia',email:'',phone:''},{id:'f3',name:'Johnson Family',parent:'Emily Johnson',email:'',phone:''}],
- students:[
-  {id:'s1',name:'Henna',age:6,familyId:'f1',color:0,needs:'Keep sessions playful and short. Ready for more sight words.',did:'Finished G&B Math Lesson 12, read “The Little Seed” aloud.'},
-  {id:'s2',name:'Micah',age:9,familyId:'f1',color:1,needs:'Needs more practice with multiplication facts 6–8.',did:'Time4Learning fractions intro, IXL practice 20 min.'},
-  {id:'s3',name:'Sofia Garcia',age:8,familyId:'f2',color:2,needs:'Practice listening — replay audio once before answering.',did:'Spanish Lesson 4: Greetings — can introduce herself confidently.'},
-  {id:'s4',name:'Diego Garcia',age:11,familyId:'f2',color:3,needs:'Ready for past tense. Challenge with short dialogues.',did:'Spanish Lesson 7: My Family — described 5 family members.'},
-  {id:'s5',name:'Emma Johnson',age:7,familyId:'f3',color:4,needs:'Build confidence speaking — lots of praise and games.',did:'Spanish Lesson 2: Colors — named 10 colors.'}],
- classes:[
-  {id:'c1',title:'Morning Reading & Language',subject:'Reading',teacher:'Samantha',days:['Mon','Tue','Wed','Thu','Fri'],time:'9:30 AM',studentIds:['s1','s2'],topic:'The Good and the Beautiful — Reading fluency & narration',materials:'G&B reader, notebook, pencils',canva:'',steps:'1. Silent reading (10 min)\n2. Read aloud together\n3. Narrate back in own words\n4. Copywork — one beautiful sentence'},
-  {id:'c2',title:'Math Together',subject:'Math',teacher:'Samantha',days:['Mon','Wed','Fri'],time:'11:00 AM',studentIds:['s1','s2'],topic:'G&B Math — 3 lessons per week, move on when mastered',materials:'G&B Math, counters, whiteboard',canva:'',steps:'1. Warm-up facts (5 min)\n2. New lesson together\n3. Independent practice\n4. IXL practice if energy allows'},
-  {id:'c3',title:'Spanish with Ricardo — Beginners',subject:'Spanish',teacher:'Ricardo',days:['Mon','Wed'],time:'1:00 PM',studentIds:['s3','s5'],topic:'Unit 1: Greetings, Colors & Numbers',materials:'Canva slides, flashcards, notebook',canva:'',steps:'1. Warm-up song & greeting chain\n2. Canva slides — new phrases\n3. Pair practice dialogues\n4. Game: color hunt / number bingo\n5. Exit phrase — each child says one sentence'},
-  {id:'c4',title:'Spanish with Ricardo — Intermediate',subject:'Spanish',teacher:'Ricardo',days:['Tue','Thu'],time:'2:15 PM',studentIds:['s4'],topic:'Unit 2: My Family & My Day',materials:'Canva slides, family photos, worksheet',canva:'',steps:'1. Review last lesson\n2. Canva slides — family vocabulary\n3. Describe a photo in Spanish\n4. Short dialogue role-play'}],
- units:[
-  {id:'u1',title:'Spanish Unit 1 — Hola! Greetings, Colors & Numbers',canva:'',lessons:[{id:'l1',title:'Lesson 1: Hola — Greetings',canva:'',mastery:{s3:100,s5:100,s4:100}},{id:'l2',title:'Lesson 2: Colors',canva:'',mastery:{s3:100,s5:80,s4:100}},{id:'l3',title:'Lesson 3: Numbers 1–20',canva:'',mastery:{s3:80,s5:40,s4:100}},{id:'l4',title:'Lesson 4: Introducing Myself',canva:'',mastery:{s3:60,s5:0,s4:80}}]},
-  {id:'u2',title:'Spanish Unit 2 — My Family & My Day',canva:'',lessons:[{id:'l5',title:'Lesson 5: Family Members',canva:'',mastery:{s4:80,s3:0,s5:0}},{id:'l6',title:'Lesson 6: My Daily Routine',canva:'',mastery:{s4:40,s3:0,s5:0}},{id:'l7',title:'Lesson 7: Describing My Family',canva:'',mastery:{s4:60,s3:0,s5:0}}]},
-  {id:'u3',title:'Nature Study — Botany & Garden (Seasonal)',canva:'',lessons:[{id:'l8',title:'Seeds & How They Grow',canva:'',mastery:{s1:100,s2:100}},{id:'l9',title:'Parts of a Plant',canva:'',mastery:{s1:80,s2:60}}]}],
- logs:[{id:'lg1',studentId:'s3',date:'This week',text:'Completed Lesson 4 practice, played greeting bingo, helped Emma with colors.'},{id:'lg2',studentId:'s1',date:'This week',text:'Read aloud with confidence, planted bean seeds for botany.'}],
- automations:[{id:'a1',name:'Weekly Family Reports',desc:'A fresh report is ready for every family each week — generated Fridays at 4:00 p.m. from the tracker.',on:true},{id:'a2',name:'Today Guide',desc:'Every morning, Today shows exactly what to teach in each class, with steps, materials and Canva slides.',on:true},{id:'a3',name:'Mastery Nudges',desc:'When a student reaches 80%+ on a lesson, the tracker flags them as ready for the next lesson.',on:true},{id:'a4',name:'Cloud Sync & Backup',desc:'Changes save to Supabase (and to this device, if you chose “Both”) so Samantha and Ricardo always see the same children, classes and progress.',on:true}],
- reports:{}
-}}
+/* ---------- data model ---------- */
+function defaultReminders(){return REMINDERS.map(r=>({id:r.id,name:r.name,desc:r.desc,on:true}))}
+function emptyState(){return {v:2,families:[],students:[],classes:[],units:[],logs:[],attendance:{},payments:{},billing:{currency:'$',dueDay:5,since:monthKey(new Date())},msgLog:[],checks:{},automations:defaultReminders(),reports:{}}}
 
+/* sanitizeDB never drops data it understands: every old field is kept, and old (v1) records are upgraded with safe defaults. */
 function sanitizeDB(d){
  const daysOk=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
- const sidOk=s=>String(s||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||('id'+Math.random().toString(36).slice(2,9));
+ const BAD=['__proto__','constructor','prototype'];
+ const sidOk=s=>{let x=String(s||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40); if(BAD.includes(x)) x='x'+x; return x||('id'+Math.random().toString(36).slice(2,9))};
  const str=s=>String(s==null?'':s).slice(0,2000);
  const url=s=>{s=String(s||'').trim(); return /^https:\/\//i.test(s)?s.slice(0,500):''};
  const num=n=>{n=+n; return isFinite(n)?Math.max(0,Math.min(100,n)):0};
- if(!d||typeof d!=='object') return seed();
- d.user=d.user==='Ricardo'?'Ricardo':'Samantha'; d.view=String(d.view||'today');
- d.families=(Array.isArray(d.families)?d.families:[]).map(f=>({id:sidOk(f.id),name:str(f.name),parent:str(f.parent),email:str(f.email),phone:str(f.phone)}));
- d.students=(Array.isArray(d.students)?d.students:[]).map(s=>({id:sidOk(s.id),name:str(s.name),age:Math.max(0,Math.min(99,+s.age||0)),familyId:sidOk(s.familyId),color:Math.abs(+s.color||0)%6,needs:str(s.needs),did:str(s.did)}));
- d.classes=(Array.isArray(d.classes)?d.classes:[]).map(c=>({id:sidOk(c.id),title:str(c.title),subject:str(c.subject),teacher:c.teacher==='Ricardo'?'Ricardo':'Samantha',days:(Array.isArray(c.days)?c.days:[]).filter(x=>daysOk.includes(x)),time:str(c.time),studentIds:(Array.isArray(c.studentIds)?c.studentIds:[]).map(sidOk),topic:str(c.topic),materials:str(c.materials),canva:url(c.canva),steps:str(c.steps)}));
- d.units=(Array.isArray(d.units)?d.units:[]).map(u=>({id:sidOk(u.id),title:str(u.title),canva:url(u.canva),lessons:(Array.isArray(u.lessons)?u.lessons:[]).map(l=>{const m={}; if(l.mastery&&typeof l.mastery==='object') Object.keys(l.mastery).forEach(k=>m[sidOk(k)]=num(l.mastery[k])); return {id:sidOk(l.id),title:str(l.title),canva:url(l.canva),mastery:m}})}));
- d.logs=(Array.isArray(d.logs)?d.logs:[]).map(l=>({id:sidOk(l.id),studentId:sidOk(l.studentId),date:str(l.date),text:str(l.text)})); d.automations=(Array.isArray(d.automations)&&d.automations.length?d.automations:seed().automations).map(a=>({id:sidOk(a.id),name:str(a.name),desc:str(a.desc),on:!!a.on})); d.reports=d.reports&&typeof d.reports==='object'?d.reports:{};
- return d;
+ const amt=n=>{n=+n; return isFinite(n)?Math.max(0,Math.min(1000000,Math.round(n*100)/100)):0};
+ const ds=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''))?String(s):'';
+ const ms=s=>/^\d{4}-\d{2}$/.test(String(s||''))?String(s):'';
+ if(!d||typeof d!=='object'||Array.isArray(d)) return emptyState();
+ const o=emptyState();
+ o.families=(Array.isArray(d.families)?d.families:[]).map(f=>{f=f||{};return {id:sidOk(f.id),name:str(f.name),parents:str(f.parents!=null?f.parents:f.parent),phone:str(f.phone).slice(0,40),email:str(f.email).slice(0,200),
+   status:['active','paused','waitlist'].includes(f.status)?f.status:'active',startDate:ds(f.startDate),notes:str(f.notes),fee:amt(f.fee),okWhatsApp:f.okWhatsApp===true,okEmail:f.okEmail===true}});
+ o.students=(Array.isArray(d.students)?d.students:[]).map(s=>{s=s||{};return {id:sidOk(s.id),name:str(s.name),age:Math.max(0,Math.min(99,+s.age||0)),grade:str(s.grade).slice(0,40),familyId:sidOk(s.familyId),color:Math.abs(+s.color||0)%6,needs:str(s.needs),did:str(s.did)}});
+ o.classes=(Array.isArray(d.classes)?d.classes:[]).map(c=>{c=c||{};return {id:sidOk(c.id),title:str(c.title),subject:str(c.subject),teacher:c.teacher==='Ricardo'?'Ricardo':'Samantha',days:(Array.isArray(c.days)?c.days:[]).filter(x=>daysOk.includes(x)),time:str(c.time),studentIds:(Array.isArray(c.studentIds)?c.studentIds:[]).map(sidOk),topic:str(c.topic),materials:str(c.materials),canva:url(c.canva),steps:str(c.steps),plan:(function(c){ const titles=['Warm-up','Presentation','Practice','Wrap-up'];
+   const clean=(a,i0)=>(Array.isArray(a)?a:[]).filter(s=>s&&typeof s==='object').map((s,i)=>{const n=i0+i; return {id:sidOk(s.id||('p'+(n+1))),title:str(s.title).slice(0,80)||(titles[n]||('Step '+(n+1))),text:str(s.text),materials:str(s.materials).slice(0,500)};});
+   const fromArr=clean(c.plan,0); if(fromArr.length) return fromArr;
+   const raw=str(c.steps).trim();
+   if(raw){ const lines=raw.split(/\n+/).map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean); return (lines.length?lines:['']).map((tx,i)=>({id:'p'+(i+1),title:titles[i]||('Step '+(i+1)),text:str(tx),materials:''})); }
+   return titles.map((ti,i)=>({id:'p'+(i+1),title:ti,text:'',materials:''})); })(c)}});
+ o.units=(Array.isArray(d.units)?d.units:[]).map(u=>{u=u||{};return {id:sidOk(u.id),title:str(u.title),canva:url(u.canva),lessons:(Array.isArray(u.lessons)?u.lessons:[]).map(l=>{l=l||{};const m={}; if(l.mastery&&typeof l.mastery==='object') Object.keys(l.mastery).forEach(k=>m[sidOk(k)]=num(l.mastery[k])); return {id:sidOk(l.id),title:str(l.title),canva:url(l.canva),mastery:m}})}});
+ o.logs=(Array.isArray(d.logs)?d.logs:[]).map(l=>{l=l||{};return {id:sidOk(l.id),studentId:sidOk(l.studentId),date:str(l.date),text:str(l.text)}});
+ /* attendance: date -> classId -> studentId -> present|absent|excused */
+ if(d.attendance&&typeof d.attendance==='object') Object.keys(d.attendance).forEach(dt=>{
+   if(!ds(dt)) return; const byC=d.attendance[dt]; if(!byC||typeof byC!=='object') return;
+   Object.keys(byC).forEach(cid=>{const byS=byC[cid]; if(!byS||typeof byS!=='object') return;
+     Object.keys(byS).forEach(sid=>{const v=byS[sid]; if(v==='present'||v==='absent'||v==='excused'){ const c=sidOk(cid), s=sidOk(sid); o.attendance[dt]=o.attendance[dt]||{}; o.attendance[dt][c]=o.attendance[dt][c]||{}; o.attendance[dt][c][s]=v; }});});});
+ /* payments: YYYY-MM -> familyId -> {status:paid|waived, amount, paidOn, note}. Pending / overdue are worked out, not stored. */
+ if(d.payments&&typeof d.payments==='object') Object.keys(d.payments).forEach(mk=>{
+   if(!ms(mk)) return; const byF=d.payments[mk]; if(!byF||typeof byF!=='object') return;
+   Object.keys(byF).forEach(fid=>{const r=byF[fid]; if(!r||typeof r!=='object') return; if(r.status!=='paid'&&r.status!=='waived') return;
+     o.payments[mk]=o.payments[mk]||{}; o.payments[mk][sidOk(fid)]={status:r.status,amount:amt(r.amount),paidOn:ds(r.paidOn),note:str(r.note).slice(0,300)};});});
+ if(d.billing&&typeof d.billing==='object'){ o.billing.currency=str(d.billing.currency).trim().slice(0,4)||'$'; const dd=Math.round(+d.billing.dueDay); o.billing.dueDay=(dd>=1&&dd<=28)?dd:5; o.billing.since=ms(d.billing.since)||o.billing.since; }
+ o.msgLog=(Array.isArray(d.msgLog)?d.msgLog:[]).filter(m=>m&&typeof m==='object'&&['report','reminder','payment'].includes(m.type)&&['whatsapp','email'].includes(m.channel)).map(m=>({id:sidOk(m.id),familyId:sidOk(m.familyId),type:m.type,channel:m.channel,at:str(m.at).slice(0,40),week:ds(m.week),month:ms(m.month)})).slice(-3000);
+ if(d.checks&&typeof d.checks==='object') Object.keys(d.checks).filter(ds).sort().slice(-12).forEach(w=>{const c=d.checks[w]; if(!c||typeof c!=='object')return; o.checks[w]={}; CHECKLIST.forEach(k=>{ if(c[k[0]]===true) o.checks[w][k[0]]=true; });});
+ /* the old "automations" switches did nothing; they become honest reminders and keep their on/off choice */
+ const oldA=Array.isArray(d.automations)?d.automations:[];
+ o.automations=REMINDERS.map(r=>{const old=oldA.find(a=>a&&a.id===r.id); return {id:r.id,name:r.name,desc:r.desc,on:old?!!old.on:true}});
+ o.reports=d.reports&&typeof d.reports==='object'&&!Array.isArray(d.reports)?d.reports:{};
+ return o;
 }
-let DB; try{DB=sanitizeDB(JSON.parse(localStorage.getItem(KEY))||seed())}catch(e){DB=seed()}
+
+/* ---------- per-device view state (who is looking, which tab) — never shared ---------- */
+const VIEW_IDS=['today','families','classes','payments','messages','tracker','curriculum','schedule','mygroup','reminders','settings'];
+const VIEW_ALIAS={reports:'messages',auto:'reminders'};
+let UI=(function(){try{const u=JSON.parse(localStorage.getItem(UI_KEY)); return u&&typeof u==='object'?u:{}}catch(e){return {}}})();
+function saveUI(){ try{localStorage.setItem(UI_KEY,JSON.stringify({user:DB.user,userFor:UI.userFor||'',view:DB.view,attDate:UI.attDate||'',payMonth:UI.payMonth||'',famFilter:UI.famFilter||'all',trkStu:UI.trkStu||'',readyFam:UI.readyFam||'',allTeachers:!!UI.allTeachers,onboardDismissed:!!UI.onboardDismissed,onboardDone:Object.assign({family:false,attendance:false,payment:false,report:false},UI.onboardDone||{})}))}catch(e){} }
+function full(){ const o=JSON.parse(JSON.stringify(DB)); delete o.user; delete o.view; return o; }   /* everything, owner's own backup only */
+function shared(){ const o=full(); delete o.payments; delete o.billing; (o.families||[]).forEach(f=>{ delete f.fee; }); o.msgLog=(o.msgLog||[]).filter(m=>m.type!=='payment'); return o; }   /* what goes to the shared Supabase row and the shared local copy: never any payment data */
+
+let DB; try{const raw=JSON.parse(localStorage.getItem(KEY)); DB=raw?sanitizeDB(raw):emptyState()}catch(e){DB=emptyState()}
+DB.user=(UI.user==='Ricardo'||UI.user==='Samantha')?UI.user:'Samantha';
+DB.view=VIEW_IDS.includes(UI.view)?UI.view:(VIEW_ALIAS[UI.view]||'today');
+
+/* ---------- payment data lives apart from the shared house ----------
+   Shape: {v:1, fees:{familyId:amount}, payments:{YYYY-MM:{familyId:{status,amount,paidOn,note}}}, billing:{currency,dueDay,since}, msgs:[payment reminders sent]} */
+function finDefaultBilling(){ return emptyState().billing; }
+function finOf(d){ const fees={}; (d.families||[]).forEach(f=>{ if(f.fee>0) fees[f.id]=f.fee; });
+ return {v:1,fees:fees,payments:JSON.parse(JSON.stringify(d.payments||{})),billing:Object.assign({},d.billing||finDefaultBilling()),msgs:(d.msgLog||[]).filter(m=>m.type==='payment').map(m=>Object.assign({},m))}; }
+function finHasData(f){ return !!f&&(Object.keys(f.fees||{}).length>0||Object.keys(f.payments||{}).length>0||(f.msgs||[]).length>0||(!!f.billing&&(f.billing.currency!=='$'||f.billing.dueDay!==5||f.billing.since!==monthKey(new Date())))); }
+function stripFin(d){ (d.families||[]).forEach(f=>{f.fee=0}); d.payments={}; d.billing=finDefaultBilling(); d.msgLog=(d.msgLog||[]).filter(m=>m.type!=='payment'); return d; }
+function applyFin(d,f){ f=f||{}; const fees=f.fees||{}; (d.families||[]).forEach(x=>{ x.fee=(+fees[x.id]>0)?+fees[x.id]:0; }); d.payments=f.payments||{}; d.billing=f.billing||finDefaultBilling();
+ d.msgLog=(d.msgLog||[]).filter(m=>m.type!=='payment').concat(f.msgs||[]).sort((a,b)=>String(a.at).localeCompare(String(b.at))).slice(-3000); return d; }
+function sanitizeFin(r){ r=r&&typeof r==='object'&&!Array.isArray(r)?r:{};
+ const t=sanitizeDB({payments:r.payments,billing:r.billing,msgLog:Array.isArray(r.msgs)?r.msgs:[]}); const fees={};
+ if(r.fees&&typeof r.fees==='object') Object.keys(r.fees).forEach(k=>{ const id=String(k).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40); const n=+r.fees[k]; if(id&&!['__proto__','constructor','prototype'].includes(id)&&isFinite(n)&&n>0) fees[id]=Math.min(1000000,Math.round(n*100)/100); });
+ return {v:1,fees:fees,payments:t.payments,billing:t.billing,msgs:t.msgLog.filter(m=>m.type==='payment')}; }
+function mergeFin(a,b){ a=a||{}; b=b||{};   /* b wins; used once, to carry older local payment data into the private store */
+ const o={v:1,fees:Object.assign({},a.fees,b.fees),payments:{},billing:Object.assign(finDefaultBilling(),a.billing||{},b.billing||{}),msgs:[]};
+ [a,b].forEach(x=>Object.keys(x.payments||{}).forEach(mk=>{ o.payments[mk]=Object.assign(o.payments[mk]||{},x.payments[mk]); }));
+ const seen=new Set(); [a,b].forEach(x=>(x.msgs||[]).forEach(m=>{ if(!seen.has(m.id)){ seen.add(m.id); o.msgs.push(m); } })); return o; }
+function readFinLocal(){ try{ const r=JSON.parse(localStorage.getItem(FIN_KEY)); return r?sanitizeFin(r):null; }catch(e){ return null; } }
+function writeFinLocal(){ if(!isOwner()) return; try{ localStorage.setItem(FIN_KEY,JSON.stringify(finOf(DB))); }catch(e){} }
+function enforceRole(){ if(SESSION&&!isOwner()){ stripFin(DB); DB.user='Ricardo'; } }
+/* older versions kept payment data inside the shared local copy: move it into its own private key and strip it from the shared one, before anyone signs in */
+(function(){ try{ const f=finOf(DB); if(finHasData(f)){ const old=readFinLocal(); localStorage.setItem(FIN_KEY,JSON.stringify(old?mergeFin(f,old):f)); } stripFin(DB); }catch(e){ stripFin(DB); } })();
+
 
 /* ---------- saving: local, Supabase, or both ---------- */
-function saveLocalOnly(){ try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){} }
+function saveLocalOnly(){ try{localStorage.setItem(KEY,JSON.stringify(shared()))}catch(e){} writeFinLocal(); }
+let flushLock=false;
+function flushOpenEditors(){
+ if(flushLock) return;
+ document.querySelectorAll('[data-plan]').forEach(root=>{
+   const c=DB.classes.find(x=>x.id===root.getAttribute('data-plan')); if(!c) return;
+   c.plan=planFromEl(root); c.steps=stepsFromPlan(c.plan);
+ });
+ document.querySelectorAll('input[data-class-materials]').forEach(el=>{ const c=DB.classes.find(x=>x.id===el.getAttribute('data-class-materials')); if(c) c.materials=el.value; });
+}
 function save(){
+ flushOpenEditors();
+ enforceRole();
  if(wantsLocal()) saveLocalOnly();
  if(applyingRemote) return;
  if(wantsCloud()){
@@ -330,14 +478,24 @@ function sbErrorText(err){
  if(st===404||code==='42P01'||code==='PGRST205') return 'the crm_state table was not found. '+msg;
  return (st?'HTTP '+st+'. ':'')+msg;
 }
+/* the owner's payment data goes to its own private table; the teacher's browser never talks to it */
+async function pushFinance(){
+ if(!isOwner()||!finLoaded) return {ok:true,skipped:true};
+ try{ const {error}=await SB.from(FIN_TABLE).upsert({id:SB_ROW_ID,data:finOf(DB),updated_at:new Date().toISOString()},{onConflict:'id'}); if(error) throw error; return {ok:true}; }
+ catch(err){ return {ok:false,err:err}; }
+}
+function finWarn(err,verb){ return 'The shared house is fine, but the private payments could not be '+verb+': '+(err&&err.message?err.message:'unknown error')+'. They stay safe on this device'+' and are tried again on the next save.'; }
 async function pushToSupabase(manual){
  if(!cloudReady()){ if(manual) toast('Sign in first.'); return false; }
  if(!remoteLoaded){ if(manual) toast('Load from Supabase first, so nothing gets overwritten.'); return false; }
- if(pushInFlight){ return false; }
+ if(pushInFlight){ pushQueued=true; return false; }   /* a save that lands while another is uploading is queued, not dropped */
  pushInFlight=true; setSync('busy','Saving to Supabase…');
  try{
-   const {error}=await SB.from(SB_TABLE).upsert({id:SB_ROW_ID, data:DB, updated_at:new Date().toISOString()},{onConflict:'id'});
+   const fr=await pushFinance();
+   const {error}=await SB.from(SB_TABLE).upsert({id:SB_ROW_ID, data:shared(), updated_at:new Date().toISOString()},{onConflict:'id'});
    if(error) throw error;
+   if(!fr.ok){ setSync('err',finWarn(fr.err,'saved')); if(manual) toast('Saved, but not the payments — see the bar at the top.'); return false; }
+   if(isOwner()&&!finLoaded){ setSync('warn',finWarn(finIssue,'loaded, so they were not sent')); if(manual) toast('Saved, but not the payments — see the bar at the top.'); return false; }
    setSync('ok','✓ Saved to Supabase at '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+(wantsLocal()?' — and kept on this device too.':''));
    if(manual) toast('Saved to Supabase ✓');
    return true;
@@ -345,7 +503,7 @@ async function pushToSupabase(manual){
    setSync('err','Could not save to Supabase: '+sbErrorText(err)+(wantsLocal()?' Your changes are safe on this device and will be there when you come back.':''));
    if(manual) toast('Supabase save failed — see the bar at the top.');
    return false;
- } finally { pushInFlight=false; }
+ } finally { pushInFlight=false; if(pushQueued){ pushQueued=false; clearTimeout(pushTimer); pushTimer=setTimeout(()=>pushToSupabase(false),300); } }
 }
 async function pullFromSupabase(manual){
  if(!cloudReady()){ if(manual) toast('Sign in first.'); return false; }
@@ -353,18 +511,31 @@ async function pullFromSupabase(manual){
  try{
    const {data:rows,error}=await SB.from(SB_TABLE).select('data,updated_at').eq('id',SB_ROW_ID).limit(1);
    if(error) throw error;
+   let finRemote=null, finFetched=false, finErr=null; finIssue=null;
+   if(isOwner()){
+     try{ const fr=await SB.from(FIN_TABLE).select('data,updated_at').eq('id',SB_ROW_ID).limit(1); if(fr.error) throw fr.error; finFetched=true;
+       const row=fr.data&&fr.data[0]; finRemote=(row&&row.data&&Object.keys(row.data).length)?sanitizeFin(row.data):null; }
+     catch(e){ finErr=e; finIssue=e; }
+   }
    if(!rows||!rows.length || !rows[0].data || !Object.keys(rows[0].data).length){
      remoteLoaded=true;
+     if(finFetched){ finLoaded=true; if(finRemote){ applyingRemote=true; applyFin(DB,finRemote); applyingRemote=false; } }
      setSync('warn','Supabase is connected, but the shared house is still empty. Saving your current data up there now…');
-     return await pushToSupabase(manual);
+     const okPush=await pushToSupabase(manual);
+     if(finErr) setSync('warn',finWarn(finErr,'loaded'));
+     return okPush;
    }
    const keepView=DB.view, keepUser=DB.user;
+   const prevFin=isOwner()?finOf(DB):null, legacyFin=isOwner()?finOf(sanitizeDB(rows[0].data)):null;
    applyingRemote=true;
-   DB=sanitizeDB(rows[0].data); DB.view=keepView; DB.user=keepUser;
+   DB=sanitizeDB(rows[0].data); DB.view=keepView; DB.user=keepUser; stripFin(DB);
+   if(isOwner()){ if(finFetched){ finLoaded=true; applyFin(DB,finRemote||mergeFin(legacyFin,prevFin)); } else applyFin(DB,prevFin); }
    if(wantsLocal()) saveLocalOnly();
    applyingRemote=false;
    remoteLoaded=true;
+   if(isOwner()&&finFetched&&!finRemote&&finHasData(finOf(DB))){ const fr2=await pushFinance(); if(!fr2.ok){ finErr=fr2.err; finIssue=fr2.err; } }
    setSync('ok','✓ Loaded from Supabase — you and Samantha are looking at the same house.'+(rows[0].updated_at?' Last shared save: '+new Date(rows[0].updated_at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':''));
+   if(finErr) setSync('warn',finWarn(finErr,'loaded'));
    render();
    if(manual) toast('Loaded from Supabase ✓');
    return true;
@@ -397,111 +568,639 @@ function setMode(m){
  if(cloudReady()) pullFromSupabase(false);
 }
 
-function fam(id){return DB.families.find(f=>f.id===id)||{name:''}} function stu(id){return DB.students.find(s=>s.id===id)}
-function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function setUser(u){DB.user=u;save();render()}
-const VIEWS=[['today','☀️ Today'],['classes','📚 Classes'],['mygroup','🇪🇸 My Group — Ricardo'],['tracker','🌱 Student Tracker'],['curriculum','🗂️ Curriculum & Canva'],['schedule','🗓️ Schedule'],['reports','💌 Family Reports'],['auto','⚡ Automations'],['settings','☁️ Settings & Supabase']];
-function go(v){DB.view=v;save();render();window.scrollTo({top:0})}
-function masteryAvg(sid){let t=0,n=0;DB.units.forEach(u=>u.lessons.forEach(l=>{if(l.mastery&&sid in l.mastery){t+=l.mastery[sid];n++}}));return n?Math.round(t/n):0}
-function readyBadge(sid){return masteryAvg(sid)>=80?'<span class="starBadge">⭐ Ready for the next adventure</span>':''}
-function reportText(f){
- const kids=DB.students.filter(s=>s.familyId===f.id); if(!kids.length) return 'No students linked to this family yet.';
- let lines=[`🌿 Weekly Update — ${f.name}`,'Week of '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),''];
- kids.forEach(k=>{lines.push(`✨ ${k.name} (age ${k.age}) — Overall mastery: ${masteryAvg(k.id)}%`);lines.push(`What we did: ${k.did||'—'}`);lines.push(`What's next / what they need: ${k.needs||'—'}`);lines.push('Lesson progress:');DB.units.forEach(u=>u.lessons.forEach(l=>{if(l.mastery&&k.id in l.mastery&&l.mastery[k.id]>0)lines.push(`  • ${l.title} — ${l.mastery[k.id]}%`)}));lines.push('')});
- lines.push('Thank you for learning with Our Homemade House! 🏠'); return lines.join('\n')}
 
-function render(){
- document.getElementById('whoSam').className=DB.user==='Samantha'?'on':''; document.getElementById('whoRic').className=DB.user==='Ricardo'?'on':'';
- document.getElementById('hello').textContent = DB.user==='Samantha' ? 'Welcome back, Samantha!' : '¡Bienvenido, Ricardo!';
- document.getElementById('helloSub').textContent = DB.user==='Samantha' ? 'A gentle, mastery-based day at home: read, build, sing, play — then log what you actually did, your way.' : 'Your Spanish group at a glance — songs, games and real talking. Progress by lesson and by mastery, no grades, no due dates.';
- const hrs=(DB.classes.length*0.5+DB.students.length*0.4).toFixed(1);
- document.getElementById('stats').innerHTML=`<div class="stat s1"><b>${DB.classes.length}</b><span>Classes</span></div><div class="stat s2"><b>${DB.students.length}</b><span>Children</span></div><div class="stat s3"><b>${DB.families.length}</b><span>Families</span></div><div class="stat s4"><b>~${hrs}h</b><span>Est. saved / wk*</span></div>`;
- document.getElementById('nav').innerHTML=VIEWS.map(v=>`<button class="${DB.view===v[0]?'on':''}" onclick="go('${v[0]}')">${v[1]}</button>`).join('');
- renderSyncBar();
- const el=document.getElementById('view'); const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()];
- if(DB.view==='today'){
-   let list=DB.classes.filter(c=>c.days.includes(day)&&c.teacher===DB.user); if(!list.length) list=DB.classes.filter(c=>c.teacher===DB.user);
-   el.innerHTML=`<div class="sectionHead"><h2>☀️ Today — ${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h2><span class="pill">Showing ${DB.user}'s classes</span></div>
-   <p class="lede">Your teaching guide for today. (*Time saved is a rough estimate, not measured.) Open the Canva slides, sing, play, follow the steps — then log what you actually did in the Tracker.</p>
-   <div class="grid">${list.map(c=>{const st=SUBJECT_STYLE[c.subject]||SUBJECT_STYLE.Other;return `<article class="card"><div class="cover" style="background:${st.c}"><div class="subj"><span class="ic">${st.icon}</span> ${esc(c.subject)} • ${esc(c.time)} • ${esc(c.days.join(', '))}</div><h3>${esc(c.title)}</h3><div class="meta">With ${esc(c.teacher)}</div></div><div class="body"><p><strong>📌 Teach today:</strong> ${esc(c.topic)}</p><p><strong>🎒 Materials:</strong> ${esc(c.materials)}</p><div class="chipsRow">${c.studentIds.map(id=>`<span class="kidtag">🧒 ${esc((stu(id)||{}).name||'')}</span>`).join('')}</div><p style="margin-bottom:6px"><strong>Our path today:</strong></p><div class="stepsBox">${esc(c.steps)}</div><div style="margin-top:14px">${c.canva?`<a href="${esc(c.canva)}" target="_blank" rel="noopener"><button class="btn gold">🎨 Open in Canva</button></a>`:`<button class="btn ghost" onclick="editClass('${c.id}')">+ Add Canva link</button>`}</div></div></article>`}).join('')}</div>`;
- }
- if(DB.view==='classes'){
-   el.innerHTML=`<div class="sectionHead"><h2>📚 Class Organizer</h2><div><button class="btn gold" onclick="editClass()">+ New Class</button> <button class="btn" onclick="editStudent()">+ New Student</button></div></div>
-   <div class="grid">${DB.classes.map(c=>{const st=SUBJECT_STYLE[c.subject]||SUBJECT_STYLE.Other;return `<article class="card"><div class="cover" style="background:${st.c}"><div class="subj"><span class="ic">${st.icon}</span> ${esc(c.subject)}</div><h3>${esc(c.title)}</h3><div class="meta">${esc(c.teacher)} • ${esc(c.time)} • ${esc(c.days.join(', '))}</div></div><div class="body"><p>${esc(c.topic)}</p><p>${c.studentIds.map(id=>`<span class="pill">${esc((stu(id)||{}).name||'')}</span>`).join('')}</p><button class="btn small ghost" onclick="editClass('${c.id}')">Edit</button> <button class="btn small danger" onclick="delClass('${c.id}')">Delete</button></div></article>`}).join('')}</div>
-   <div class="sectionHead"><h2>🧒 Our Children</h2></div>${DB.students.map(s=>`<div class="listRow" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${esc(s.name[0])}</div><div style="flex:1;min-width:180px"><strong>${esc(s.name)}</strong>, ${s.age} — ${esc(fam(s.familyId).name)}<br><span style="color:var(--muted)">${esc(s.needs)}</span></div>${readyBadge(s.id)}<button class="btn small ghost" onclick="editStudent('${s.id}')">Edit</button><button class="btn small danger" onclick="delStudent('${s.id}')">Delete</button></div>`).join('')}`;
- }
- if(DB.view==='mygroup'){
-   const ric=DB.students.filter(s=>DB.classes.some(c=>c.teacher==='Ricardo'&&c.studentIds.includes(s.id)));
-   el.innerHTML=`<div class="sectionHead"><h2>🇪🇸 My Group — Ricardo's Spanish Students</h2></div><p class="lede">Progress by lesson and by mastery. No grades, no due dates — children move on when they're ready, with songs, games and lots of talking.</p>
-   <div class="grid">${ric.map(s=>`<article class="card"><div class="body"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${esc(s.name[0])}</div><div><h3>${esc(s.name)}</h3><span style="color:var(--muted)">${esc(fam(s.familyId).name)} • Age ${s.age}</span></div><b style="margin-left:auto;font-size:22px;color:var(--forest);font-family:'Fredoka',sans-serif">${masteryAvg(s.id)}%</b></div><div class="bar" style="margin:12px 0"><i style="width:${masteryAvg(s.id)}%"></i></div>${masteryAvg(s.id)>=80?'<p>'+readyBadge(s.id)+'</p>':''}${DB.units.filter(u=>u.title.includes('Spanish')).map(u=>`<p style="margin:10px 0 2px"><strong>${esc(u.title)}</strong></p>`+u.lessons.map(l=>`<div style="display:flex;justify-content:space-between;font-size:14px;padding:3px 0"><span>${esc(l.title)}</span><span><strong>${(l.mastery&&l.mastery[s.id])||0}%</strong></span></div><div class="bar"><i style="width:${(l.mastery&&l.mastery[s.id])||0}%"></i></div>`).join('')).join('')}<p style="margin-top:12px"><strong>Needs:</strong> ${esc(s.needs)}</p></div></article>`).join('')}</div>`;
- }
- if(DB.view==='tracker'){
-   el.innerHTML=`<div class="sectionHead"><h2>🌱 Student Tracker — watch them grow</h2></div><p class="lede">Per child: what they did, how they're growing lesson by lesson, and what they need next. This feeds the weekly family reports automatically.</p>`+
-   DB.students.map(s=>`<div class="listRow"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${esc(s.name[0])}</div><h3>${esc(s.name)}</h3><span class="pill">${esc(fam(s.familyId).name)}</span>${readyBadge(s.id)}<b style="margin-left:auto;color:var(--forest)">${masteryAvg(s.id)}% mastery</b></div><div class="bar" style="margin:10px 0"><i style="width:${masteryAvg(s.id)}%"></i></div><label>What they did</label><textarea id="did-${s.id}" rows="2">${esc(s.did)}</textarea><label>What they need next</label><textarea id="needs-${s.id}" rows="2">${esc(s.needs)}</textarea><label>Update lesson mastery</label>${DB.units.map(u=>u.lessons.filter(l=>l.mastery&&s.id in l.mastery).map(l=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap"><span style="flex:1;min-width:140px;font-size:14px">${esc(l.title)}</span><input type="range" min="0" max="100" step="20" value="${l.mastery[s.id]}" style="width:130px" onchange="setMastery('${u.id}','${l.id}','${s.id}',this.value)" aria-label="Mastery for ${esc(l.title)}"><b>${l.mastery[s.id]}%</b></div>`).join('')).join('')}<button class="btn" style="margin-top:10px" onclick="saveTracker('${s.id}')">Save tracker for ${esc(s.name.split(' ')[0])}</button></div>`).join('');
- }
- if(DB.view==='curriculum'){
-   el.innerHTML=`<div class="sectionHead"><h2>🗂️ Curriculum &amp; Canva Links</h2><button class="btn gold" onclick="addUnit()">+ New Unit</button></div><p class="lede">Works with all your curricula at once — Time4Learning, The Good and the Beautiful, IXL, KiwiCo and your own Canva slides. Paste a Canva share link on any unit or lesson.</p>`+
-   DB.units.map(u=>`<div class="listRow"><h3>${esc(u.title)}</h3><label>Unit Canva link</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="uc-${u.id}" value="${esc(u.canva)}" placeholder="https://www.canva.com/design/…" style="flex:1;min-width:200px"><button class="btn small" onclick="saveUnitCanva('${u.id}')">Save</button>${u.canva?`<a href="${esc(u.canva)}" target="_blank" rel="noopener"><button class="btn small gold">🎨 Open in Canva</button></a>`:''}</div>${u.lessons.map(l=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><span style="flex:1;min-width:160px"><strong>${esc(l.title)}</strong></span><input id="lc-${l.id}" value="${esc(l.canva)}" placeholder="Canva link" style="flex:1;min-width:180px"><button class="btn small ghost" onclick="saveLessonCanva('${u.id}','${l.id}')">Save link</button>${l.canva?`<a href="${esc(l.canva)}" target="_blank" rel="noopener"><button class="btn small gold">🎨 Open in Canva</button></a>`:''}</div>`).join('')}<button class="btn small" style="margin-top:12px" onclick="addLesson('${u.id}')">+ Add lesson</button></div>`).join('');
- }
- if(DB.view==='schedule'){
-   const days=['Mon','Tue','Wed','Thu','Fri'];
-   const names={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday'};
-   el.innerHTML=`<div class="sectionHead"><h2>🗓️ Our Week at a Glance</h2></div><div class="sched">${days.map(d=>`<div class="day" style="--dc:${DAY_COLORS[d]}"><h4>${names[d]}</h4>${DB.classes.filter(c=>c.days.includes(d)).map(c=>{const st=SUBJECT_STYLE[c.subject]||SUBJECT_STYLE.Other;return `<p style="margin:8px 0">${st.icon} <strong>${esc(c.time)}</strong><br>${esc(c.title)}<br><span style="color:var(--muted)">${esc(c.teacher)}</span></p>`}).join('')||'<p style="color:var(--muted)">No classes — free / field day 🌿</p>'}</div>`).join('')}</div><div class="notice">Spanish blocks: <b>Mon &amp; Wed 1:00 p.m.</b> (Beginners) and <b>Tue &amp; Thu 2:15 p.m.</b> (Intermediate) — Bentonville time. That's 1 hour behind Bogotá for Ricardo.</div>`;
- }
- if(DB.view==='reports'){
-   el.innerHTML=`<div class="sectionHead"><h2>💌 Weekly Family Reports</h2><span class="pill">Auto-generated Fridays 4:00 p.m.</span></div><p class="lede">Reports build themselves from the Student Tracker. The report is <b>generated automatically</b> — sending is one tap: copy it for WhatsApp, or open it in email. WhatsApp sending is always copy &amp; paste.</p>`+
-   DB.families.map(f=>{const txt=reportText(f);const enc=encodeURIComponent(txt);return `<div class="listRow"><h3>${esc(f.name)}</h3><p style="color:var(--muted)">${DB.students.filter(s=>s.familyId===f.id).map(s=>esc(s.name)).join(', ')||'No students yet'}</p><textarea class="report" readonly id="rep-${f.id}">${esc(txt)}</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn gold" onclick="copyReport('${f.id}')">📋 Copy report</button><a href="https://wa.me/?text=${enc}" target="_blank" rel="noopener"><button class="btn">💬 Open in WhatsApp</button></a><a href="mailto:${esc(f.email)}?subject=${encodeURIComponent('Weekly Update — '+f.name)}&body=${enc}"><button class="btn ghost">✉️ Send by email</button></a></div><span id="copied-${f.id}" style="font-weight:800;color:var(--forest)"></span></div>`}).join('');
- }
- if(DB.view==='auto'){
-   el.innerHTML=`<div class="sectionHead"><h2>⚡ Automations Center</h2></div><div class="card"><div class="cover" style="background:linear-gradient(120deg,var(--forest),var(--gold2))"><h3>Set it once — it runs every week</h3><p>Estimated time saved: ~4.3 hours / week</p></div><div class="body">${DB.automations.map(a=>`<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><strong>${esc(a.name)}</strong><br><span style="color:var(--muted)">${esc(a.desc)}</span></div><label style="margin:0"><input type="checkbox" ${a.on?'checked':''} onchange="toggleAuto('${a.id}',this.checked)" style="width:24px;height:24px" aria-label="${esc(a.name)}"></label></div>`).join('')}</div></div><div class="notice"><strong>🔗 Canva, honestly:</strong> Canva creates the lessons; this CRM organizes them. Paste each lesson's Canva share link in Curriculum — the CRM then shows it in Today, tracks who did it, and reports it. Canva itself doesn't send reports or track students.</div>`;
- }
- if(DB.view==='settings'){
-   const modes=[
-     ['both','☁️🏠','Supabase + this device','Every change saves to the shared Supabase house AND keeps a copy on this device. If the internet drops, you keep working — and Samantha sees everything when you reconnect.',true],
-     ['supabase','☁️','Supabase only','Everything lives in the shared cloud house. Nothing is kept on this device (except your settings). Best when you always have internet.'],
-     ['local','🏠','This device only','The old way: data stays in this browser. Samantha will not see your changes until you Export a backup and she Imports it.']
-   ];
-   el.innerHTML=`<div class="sectionHead"><h2>☁️ Settings &amp; Supabase</h2><span class="pill">Project: Our Homemade House</span></div>
-   <p class="lede">One shared house in the cloud: Samantha adds a child, Ricardo sees her. Ricardo updates Spanish progress, Samantha sees it. No more Export / Import to stay in sync — that stays below as a backup.</p>
+/* ---------- small helpers ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function famById(id){return DB.families.find(f=>f.id===id)}
+function fam(id){return famById(id)||{name:'(no family)'}}
+function stu(id){return DB.students.find(s=>s.id===id)}
+function kidsOf(fid){return DB.students.filter(s=>s.familyId===fid)}
+function pad(n){return String(n).padStart(2,'0')}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function todayStr(){return ymd(new Date())}
+function parseYmd(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function monthKey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+function weekStartStr(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return ymd(x)}
+function addDays(s,n){const d=parseYmd(s); d.setDate(d.getDate()+n); return ymd(d)}
+function monthLabel(k){const p=k.split('-'); return new Date(+p[0],+p[1]-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'})}
+function monthName(k){const p=k.split('-'); return new Date(+p[0],+p[1]-1,1).toLocaleDateString('en-US',{month:'long'})}
+function shiftMonth(k,n){const p=k.split('-'); return monthKey(new Date(+p[0],+p[1]-1+n,1))}
+function fmtDate(s){const d=parseYmd(s); return d?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''}
+function fmtDay(s){const d=parseYmd(s); return d?d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}):''}
+function money(n){const c=DB.billing.currency; n=Math.round((+n||0)*100)/100; return c+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+function initial(s){return esc(String(s||'?').trim().charAt(0).toUpperCase()||'?')}
+function subjColor(s){return SUBJECT_COLOR[s]||SUBJECT_COLOR.Other}
+function sender(){return DB.user==='Ricardo'?'Ricardo':'Samantha'}
+function toast(m){const el=document.getElementById('toast'); el.textContent=m; el.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.display='none',3400)}
+function openDlg(html){document.getElementById('dlgContent').innerHTML=html; const d=document.getElementById('dlg'); if(!d.open) d.showModal()}
+function closeDlg(){const d=document.getElementById('dlg'); if(d.open) d.close()}
+function setUser(u){ if(!isOwner()) return; DB.user=u; UI.userFor=SESSION&&SESSION.user?SESSION.user.email:''; saveUI(); render()}   /* local only: never saved to the shared row */
+function go(v){ if(v==='payments'&&!isOwner()) v='today'; DB.view=v; saveUI(); render(); window.scrollTo({top:0})}
+function pickUser(session){ if(String(session&&session.user&&session.user.email||'').trim().toLowerCase()!==OWNER_EMAIL) return 'Ricardo'; const em=session&&session.user?session.user.email:''; if(UI.userFor===em&&(UI.user==='Samantha'||UI.user==='Ricardo')) return UI.user; return nameFromSession(session); }
+function masteryAvg(sid){let t=0,n=0; DB.units.forEach(u=>u.lessons.forEach(l=>{if(l.mastery&&sid in l.mastery){t+=l.mastery[sid];n++}})); return n?Math.round(t/n):0}
+function readyBadge(sid){return masteryAvg(sid)>=80?'<span class="starBadge">Ready for the next lesson</span>':''}
+function isExampleItem(kind,item){ const m=LEGACY_DEMO[kind]; if(!m) return false; return Array.isArray(m)?m.includes(item.id):(item.id in m && m[item.id]===(item.name!==undefined?item.name:item.title)); }
+function hasExampleData(){return DB.families.some(f=>isExampleItem('families',f))||DB.students.some(s=>isExampleItem('students',s))||DB.classes.some(c=>isExampleItem('classes',c))||DB.units.some(u=>isExampleItem('units',u))}
 
-   <div class="listRow"><h3>1 · Connection — you are signed in</h3>
-   <p style="color:var(--muted);line-height:1.55">No key to paste anymore. Signing in connects this device to the shared house automatically. Only Samantha and Ricardo can get in.</p>
-   <label>Project URL</label><input value="${SB_URL}" readonly>
-   <label>Signed in as</label><input value="${esc(SESSION?SESSION.user.email:'')}" readonly>
-   <div id="sbStatusBox" class="statusBox ${syncState.kind==='ok'?'ok':syncState.kind==='err'?'err':syncState.kind==='busy'?'info':'warn'}">${esc(syncState.msg)}</div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="testConnection()">Test connection</button><button class="btn ghost" onclick="pushToSupabase(true)">Save to Supabase now</button><button class="btn ghost" onclick="pullFromSupabase(true)">Load from Supabase</button><button class="btn ghost" onclick="signOutNow()">Sign out</button></div>
-   </div>
-
-   <div class="listRow"><h3>2 · Where should data be saved?</h3>
-   <div class="modeGrid">${modes.map(m=>`<button class="modeCard ${SETTINGS.mode===m[0]?'on':''}" onclick="setMode('${m[0]}')" aria-pressed="${SETTINGS.mode===m[0]}"><span class="mic" style="background:${SETTINGS.mode===m[0]?'#DDEBDD':'#F1EDE0'}">${m[1]}</span><h3>${m[2]}${m[4]?'<span class="rec">Recommended</span>':''}</h3><p>${m[3]}</p></button>`).join('')}</div>
-   <p style="color:var(--muted);margin-top:10px">Right now: <strong>${esc(modeLabel())}</strong>. The last save wins if you both edit at the exact same moment — tap “Load from Supabase” above to refresh before a class.</p>
-   </div>
-
-   <div class="notice"><strong>💾 Backup still works:</strong> Export / Import (top of the page) is still there for a file backup whenever you want one. With Supabase on, it is a backup — not the way you sync day to day.</div>`;
- }
+/* ---------- contact checks, links ---------- */
+function phoneInfo(p){
+ p=String(p||'').trim(); if(!p) return {ok:false,empty:true,digits:'',msg:'No phone number saved.'};
+ if(!/^\+?[\d\s().-]+$/.test(p)) return {ok:false,digits:'',msg:'The phone number has letters or odd symbols. Edit the family.'};
+ const plus=p.charAt(0)==='+'; let digits=p.replace(/\D/g,''); let intl=plus;
+ if(!plus&&digits.slice(0,2)==='00'){digits=digits.slice(2); intl=true}
+ if(!intl) return {ok:false,digits:digits,msg:'Add the country code to the phone number (start with +, e.g. +57 300 123 4567).'};
+ if(digits.length<8||digits.length>15||digits.charAt(0)==='0') return {ok:false,digits:digits,msg:'The phone number does not look complete. Check the country code and number.'};
+ return {ok:true,digits:digits,msg:''};
 }
-function openDlg(html){document.getElementById('dlgContent').innerHTML=html;document.getElementById('dlg').showModal()}
-function closeDlg(){document.getElementById('dlg').close()}
-function editClass(id){const c=DB.classes.find(x=>x.id===id)||{title:'',subject:'Spanish',teacher:DB.user,days:[],time:'',studentIds:[],topic:'',materials:'',canva:'',steps:''};
- openDlg(`<h2>${id?'Edit':'New'} Class</h2><label>Title</label><input id="f-title" value="${esc(c.title)}"><label>Subject</label><select id="f-subject">${Object.keys(SUBJECT_STYLE).map(s=>`<option ${c.subject===s?'selected':''}>${s}</option>`).join('')}</select><label>Teacher</label><select id="f-teacher"><option ${c.teacher==='Samantha'?'selected':''}>Samantha</option><option ${c.teacher==='Ricardo'?'selected':''}>Ricardo</option></select><label>Time</label><input id="f-time" value="${esc(c.time)}" placeholder="1:00 PM"><label>Days (comma list: Mon, Wed)</label><input id="f-days" value="${esc(c.days.join(', '))}"><label>Students</label>${DB.students.map(s=>`<label style="font-weight:600"><input type="checkbox" class="f-stu" value="${s.id}" ${c.studentIds.includes(s.id)?'checked':''} style="width:20px;height:20px"> ${esc(s.name)}</label>`).join('')}<label>Topic — what to teach</label><input id="f-topic" value="${esc(c.topic)}"><label>Materials</label><input id="f-materials" value="${esc(c.materials)}"><label>Canva link</label><input id="f-canva" value="${esc(c.canva)}" placeholder="https://www.canva.com/design/…"><label>Steps (one per line)</label><textarea id="f-steps" rows="5">${esc(c.steps)}</textarea><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn gold" onclick="saveClass('${id||''}')">Save class</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`)}
-function saveClass(id){const v=x=>document.getElementById(x).value;const o={id:id||'c'+Date.now(),title:v('f-title'),subject:v('f-subject'),teacher:v('f-teacher'),time:v('f-time'),days:v('f-days').split(',').map(s=>s.trim()).filter(Boolean),studentIds:[...document.querySelectorAll('.f-stu:checked')].map(x=>x.value),topic:v('f-topic'),materials:v('f-materials'),canva:v('f-canva'),steps:v('f-steps')};if(id){DB.classes=DB.classes.map(c=>c.id===id?o:c)}else DB.classes.push(o);save();closeDlg();render()}
-function delClass(id){openDlg('<h2>Delete this class?</h2><p>This cannot be undone.</p><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn danger" onclick="DB.classes=DB.classes.filter(c=>c.id!==\''+id+'\');save();closeDlg();render()">Yes, delete</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>')}
-function editStudent(id){const s=DB.students.find(x=>x.id===id)||{name:'',age:'',familyId:DB.families[0]?.id||'',needs:'',did:''};
- openDlg(`<h2>${id?'Edit':'New'} Student</h2><label>Name</label><input id="s-name" value="${esc(s.name)}"><label>Age</label><input id="s-age" type="number" value="${s.age}"><label>Family</label><select id="s-fam">${DB.families.map(f=>`<option value="${f.id}" ${s.familyId===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select><label>What they need</label><textarea id="s-needs" rows="3">${esc(s.needs)}</textarea><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn gold" onclick="saveStudent('${id||''}')">Save student</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`)}
-function saveStudent(id){const v=x=>document.getElementById(x).value;if(id){const s=stu(id);s.name=v('s-name');s.age=+v('s-age');s.familyId=v('s-fam');s.needs=v('s-needs')}else DB.students.push({id:'s'+Date.now(),name:v('s-name'),age:+v('s-age'),familyId:v('s-fam'),needs:v('s-needs'),did:'',color:DB.students.length%AV.length});save();closeDlg();render()}
-function delStudent(id){openDlg('<h2>Delete this student?</h2><p>This cannot be undone.</p><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn danger" onclick="DB.students=DB.students.filter(s=>s.id!==\''+id+'\');save();closeDlg();render()">Yes, delete</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>')}
-function saveTracker(id){const s=stu(id);s.did=document.getElementById('did-'+id).value;s.needs=document.getElementById('needs-'+id).value;save();toast('Saved! The weekly family report now includes this.')}
-function setMastery(uid,lid,sid,val){const u=DB.units.find(x=>x.id===uid);const l=u.lessons.find(x=>x.id===lid);l.mastery[sid]=+val;save();render()}
-function saveUnitCanva(uid){DB.units.find(u=>u.id===uid).canva=document.getElementById('uc-'+uid).value;save();render()}
-function saveLessonCanva(uid,lid){DB.units.find(u=>u.id===uid).lessons.find(l=>l.id===lid).canva=document.getElementById('lc-'+lid).value;save();render()}
-function addUnit(){openDlg('<h2>New Unit</h2><label>Unit title</label><input id="nu-t"><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn gold" onclick="DB.units.push({id:\'u\'+Date.now(),title:document.getElementById(\'nu-t\').value,canva:\'\',lessons:[]});save();closeDlg();render()">Add unit</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>')}
-function addLesson(uid){openDlg('<h2>New Lesson</h2><label>Lesson title</label><input id="nl-t"><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn gold" onclick="addLessonSave(\''+uid+'\')">Add lesson</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>')}
-function addLessonSave(uid){const t=document.getElementById('nl-t').value;if(!t)return;const u=DB.units.find(x=>x.id===uid);const m={};DB.students.forEach(s=>m[s.id]=0);u.lessons.push({id:'l'+Date.now(),title:t,canva:'',mastery:m});save();closeDlg();render()}
-function toast(m){const el=document.getElementById('toast');el.textContent=m;el.style.display='block';setTimeout(()=>el.style.display='none',3400)}
-function toggleAuto(id,on){DB.automations.find(a=>a.id===id).on=on;save()}
-function copyReport(fid){const t=document.getElementById('rep-'+fid);t.select();navigator.clipboard.writeText(t.value).then(()=>{document.getElementById('copied-'+fid).textContent=' ✓ Copied — paste it in WhatsApp!'}).catch(()=>{document.execCommand('copy');document.getElementById('copied-'+fid).textContent=' ✓ Copied!'})}
-function exportData(){const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='our-homemade-house-backup.json';a.click()}
-function importData(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=sanitizeDB(JSON.parse(r.result));save();render();toast('Backup imported! Saving it to your chosen storage now.')}catch(e){toast('That file could not be read.')}};r.readAsText(f)}
+function emailOk(e){return /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(String(e||'').trim())}
+function canMsg(f,channel){
+ if(!f) return {ok:false,reason:'Pick a family first.'};
+ if(channel==='whatsapp'){
+   if(!f.okWhatsApp) return {ok:false,reason:'No consent for WhatsApp. Tick “OK to message by WhatsApp” in the family profile once the parent agrees.'};
+   const pi=phoneInfo(f.phone); if(!pi.ok) return {ok:false,reason:pi.msg};
+   return {ok:true,reason:''};
+ }
+ if(!f.okEmail) return {ok:false,reason:'No consent for email. Tick “OK to message by email” in the family profile once the parent agrees.'};
+ if(!f.email.trim()) return {ok:false,reason:'No email address saved.'};
+ if(!emailOk(f.email)) return {ok:false,reason:'The email address does not look right. Edit the family.'};
+ return {ok:true,reason:''};
+}
+function waUrl(phone,text){const pi=phoneInfo(phone); return 'https://wa.me/'+pi.digits+'?text='+encodeURIComponent(text)}
+function mailtoUrl(email,subject,body){return 'mailto:'+email.trim()+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
+function launch(url){ const a=document.createElement('a'); a.href=url; if(/^https:/.test(url)){a.target='_blank'; a.rel='noopener noreferrer'} document.body.appendChild(a); a.click(); a.remove(); }
+
+/* ---------- attendance ---------- */
+function attGet(date,cid,sid){const d=DB.attendance[date]; return d&&d[cid]&&d[cid][sid]||''}
+function setAtt(date,cid,sid,val){
+ const cur=attGet(date,cid,sid);
+ if(cur===val){ delete DB.attendance[date][cid][sid]; if(!Object.keys(DB.attendance[date][cid]).length) delete DB.attendance[date][cid]; if(!Object.keys(DB.attendance[date]).length) delete DB.attendance[date]; }
+ else { DB.attendance[date]=DB.attendance[date]||{}; DB.attendance[date][cid]=DB.attendance[date][cid]||{}; DB.attendance[date][cid][sid]=val; }
+ save(); render();
+}
+function markAllPresent(date,cid){
+ const c=DB.classes.find(x=>x.id===cid); if(!c) return;
+ c.studentIds.filter(stu).forEach(sid=>{ if(!attGet(date,cid,sid)){ DB.attendance[date]=DB.attendance[date]||{}; DB.attendance[date][cid]=DB.attendance[date][cid]||{}; DB.attendance[date][cid][sid]='present'; } });
+ save(); render();
+}
+function attendanceBlock(c,date){
+ const kids=c.studentIds.map(stu).filter(Boolean);
+ if(!kids.length) return `<div class="att" data-att-class="${c.id}"><div class="attHead"><strong>Attendance</strong></div><p class="help">No children are on this class roster yet. Tick names under Roster above.</p></div>`;
+ return `<div class="att" data-att-class="${c.id}"><div class="attHead"><strong>Attendance</strong><button class="btn small ghost" onclick="markAllPresent('${date}','${c.id}')">Mark all present</button></div>`+
+  kids.map(k=>{const v=attGet(date,c.id,k.id); const b=(val,cls,label)=>`<button class="${cls}" data-att="${k.id}:${val}" aria-pressed="${v===val}" onclick="setAtt('${date}','${c.id}','${k.id}','${val}')">${label}</button>`;
+   return `<div class="attRow"><span class="nm">${esc(k.name)}</span><span class="seg" role="group" aria-label="Attendance for ${esc(k.name)}">${b('present','p','Present')}${b('absent','a','Absent')}${b('excused','e','Excused')}</span></div>`}).join('')+`</div>`;
+}
+function attCounts(sid,fromDate,toDate){ let p=0,a=0,e=0; Object.keys(DB.attendance).forEach(dt=>{ if(dt<fromDate||dt>toDate) return; const byC=DB.attendance[dt]; Object.keys(byC).forEach(cid=>{ const v=byC[cid][sid]; if(v==='present')p++; else if(v==='absent')a++; else if(v==='excused')e++; }); }); return {p:p,a:a,e:e}; }
+function weekBounds(){const s=weekStartStr(new Date()); return [s,addDays(s,6)]}
+
+/* ---------- payments ---------- */
+function payRec(mk,fid){return DB.payments[mk]&&DB.payments[mk][fid]||null}
+function isBilled(f,mk){return mk>=DB.billing.since&&f.status==='active'&&f.fee>0&&(!f.startDate||f.startDate<=mk+'-31')}
+function dueDateOf(mk){return mk+'-'+pad(DB.billing.dueDay)}
+function payStatus(f,mk){
+ const r=payRec(mk,f.id); if(r) return r.status;
+ if(!isBilled(f,mk)) return 'notbilled';
+ return todayStr()>dueDateOf(mk)?'overdue':'pending';
+}
+function payRows(mk){ return DB.families.filter(f=>payRec(mk,f.id)||isBilled(f,mk)); }
+function payTotals(mk){
+ let expected=0,collected=0,overdueAmt=0,overdueN=0,pendingN=0,paidN=0;
+ payRows(mk).forEach(f=>{const st=payStatus(f,mk),r=payRec(mk,f.id);
+   if(st==='paid'){expected+=r.amount;collected+=r.amount;paidN++}
+   else if(st==='pending'){expected+=f.fee;pendingN++}
+   else if(st==='overdue'){expected+=f.fee;overdueAmt+=f.fee;overdueN++}
+ });
+ return {expected:expected,collected:collected,outstanding:Math.max(0,expected-collected),overdueAmt:overdueAmt,overdueN:overdueN,pendingN:pendingN,paidN:paidN};
+}
+function overdueEarlier(){ /* unpaid, past-due months in the last 6 months */
+ const cur=monthKey(new Date()); let n=0,amt=0; const fams=new Set();
+ for(let i=0;i<=6;i++){const mk=shiftMonth(cur,-i); DB.families.forEach(f=>{ if(payStatus(f,mk)==='overdue'){n++;amt+=f.fee;fams.add(f.id)} }); }
+ return {n:n,amt:amt,families:fams.size};
+}
+function payBadge(st,r){
+ if(st==='paid') return `<span class="pill ok">Paid${r&&r.paidOn?' · '+esc(fmtDate(r.paidOn)):''}</span>`;
+ if(st==='waived') return `<span class="pill mute">Waived</span>`;
+ if(st==='overdue') return `<span class="pill err">Overdue</span>`;
+ if(st==='pending') return `<span class="pill warn">Pending</span>`;
+ return `<span class="pill mute">Not billed</span>`;
+}
+function curPayMonth(){return UI.payMonth&&/^\d{4}-\d{2}$/.test(UI.payMonth)?UI.payMonth:monthKey(new Date())}
+function setPayMonth(mk){UI.payMonth=mk; saveUI(); render()}
+function markPaid(mk,fid){ const f=famById(fid); if(!f) return; DB.payments[mk]=DB.payments[mk]||{}; DB.payments[mk][fid]={status:'paid',amount:f.fee,paidOn:todayStr(),note:''}; save(); render(); toast('Marked paid ✓'); }
+function undoPay(mk,fid){ if(DB.payments[mk]){ delete DB.payments[mk][fid]; if(!Object.keys(DB.payments[mk]).length) delete DB.payments[mk]; } save(); render(); }
+function payDialog(mk,fid){
+ const f=famById(fid); if(!f) return; const r=payRec(mk,fid)||{status:'paid',amount:f.fee,paidOn:todayStr(),note:''};
+ openDlg(`<h2>Payment — ${esc(f.name)}</h2><p class="help">${esc(monthLabel(mk))}</p>
+  <label for="pd-status">Status</label><select id="pd-status"><option value="paid" ${r.status==='paid'?'selected':''}>Paid</option><option value="waived" ${r.status==='waived'?'selected':''}>Waived (no charge this month)</option></select>
+  <div class="row2"><div><label for="pd-amt">Amount received</label><input id="pd-amt" type="number" min="0" step="0.01" value="${r.amount}"></div><div><label for="pd-date">Date</label><input id="pd-date" type="date" value="${esc(r.paidOn)}"></div></div>
+  <label for="pd-note">Note (optional)</label><input id="pd-note" value="${esc(r.note)}" placeholder="e.g. cash, bank transfer">
+  <div class="btns" style="margin-top:16px"><button class="btn" onclick="savePayDialog('${mk}','${fid}')">Save</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`);
+}
+function savePayDialog(mk,fid){
+ const v=x=>document.getElementById(x).value; const amt=Math.max(0,+v('pd-amt')||0);
+ DB.payments[mk]=DB.payments[mk]||{}; DB.payments[mk][fid]={status:v('pd-status')==='waived'?'waived':'paid',amount:amt,paidOn:/^\d{4}-\d{2}-\d{2}$/.test(v('pd-date'))?v('pd-date'):todayStr(),note:v('pd-note').slice(0,300)};
+ save(); closeDlg(); render();
+}
+function saveBilling(){ const c=document.getElementById('bill-cur').value.trim().slice(0,4)||'$'; let d=Math.round(+document.getElementById('bill-due').value); if(!(d>=1&&d<=28)) d=5; const sv=document.getElementById('bill-since').value.trim(); DB.billing.currency=c; DB.billing.dueDay=d; if(/^\d{4}-\d{2}$/.test(sv)) DB.billing.since=sv; save(); render(); toast('Billing settings saved'); }
+
+/* ---------- messages: templates ---------- */
+const MSG={open:'',type:'report',month:'',text:{},subj:{},opened:null};
+function msgKey(fid,type){return fid+':'+type+(type==='payment'?':'+(MSG.month||curPayMonth()):'')}
+function weekLabel(){const d=parseYmd(weekStartStr(new Date())); return d.toLocaleDateString('en-US',{month:'long',day:'numeric'})}
+function lessonLines(k){ const out=[]; DB.units.forEach(u=>u.lessons.forEach(l=>{ if(l.mastery&&k.id in l.mastery&&l.mastery[k.id]>0) out.push('   - '+l.title+': '+l.mastery[k.id]+'%'); })); return out; }
+function buildReport(f){
+ const kids=kidsOf(f.id), wb=weekBounds();
+ const L=['Hi '+(f.parents||f.name)+',','','Here is the weekly update for the week of '+new Date(wb[0]+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})+'.',''];
+ if(!kids.length) L.push('(No children are linked to this family yet.)','');
+ kids.forEach(k=>{
+   L.push(k.name+(k.age||k.grade?' ('+[k.age?'age '+k.age:'',k.grade].filter(Boolean).join(', ')+')':''));
+   const c=attCounts(k.id,wb[0],wb[1]); if(c.p+c.a+c.e) L.push(' - Attendance this week: '+c.p+' present'+(c.a?', '+c.a+' absent':'')+(c.e?', '+c.e+' excused':''));
+   L.push(' - What we worked on: '+(k.did||'—'));
+   L.push(' - Next steps: '+(k.needs||'—'));
+   const ll=lessonLines(k); if(ll.length){L.push(' - Lesson progress:'); ll.forEach(x=>L.push(x));}
+   L.push('');
+ });
+ L.push('Thank you for learning with us!','',sender(),'Our Homemade House');
+ return L.join('\n');
+}
+function buildReminder(f){
+ const kids=kidsOf(f.id), L=['Hi '+(f.parents||f.name)+',','','A friendly reminder about our upcoming classes:',''];
+ let any=false;
+ kids.forEach(k=>DB.classes.filter(c=>c.studentIds.includes(k.id)).forEach(c=>{any=true; L.push(' - '+k.name+': '+c.title+(c.days.length?', '+c.days.map(d=>DAY_NAMES[d]||d).join(' & '):'')+(c.time?' at '+c.time:''));}));
+ if(!any) L.push(' - (No classes are scheduled for this family yet.)');
+ L.push('','Please let me know if you cannot make it.','See you soon!','',sender(),'Our Homemade House');
+ return L.join('\n');
+}
+function buildPayment(f,mk){
+ const r=payRec(mk,f.id), L=['Hi '+(f.parents||f.name)+',','']; const mn=monthName(mk);
+ if(r&&r.status==='paid') L.push('Thank you — we have received your '+mn+' payment ('+money(r.amount)+').');
+ else L.push('A friendly reminder that the '+mn+' tuition'+(f.fee>0?' ('+money(f.fee)+')':'')+' is still pending.','If you have already paid, thank you, and please ignore this message.');
+ L.push('','Thank you!','',sender(),'Our Homemade House');
+ return L.join('\n');
+}
+function buildText(f,type){ return type==='report'?buildReport(f):type==='reminder'?buildReminder(f):buildPayment(f,MSG.month||curPayMonth()); }
+function buildSubject(f,type){ const mk=MSG.month||curPayMonth(); return type==='report'?'Weekly update — '+f.name+' — week of '+weekLabel():type==='reminder'?'Class reminder — '+f.name:'Payment reminder — '+monthLabel(mk)+' — '+f.name; }
+const TYPE_LABEL={report:'Weekly report',reminder:'Class reminder',payment:'Payment reminder'};
+function sentThisWeek(fid,type){const w=weekStartStr(new Date()); return DB.msgLog.filter(m=>m.familyId===fid&&m.type===type&&m.week===w).slice(-1)[0]||null}
+function reportTargets(){ return DB.families.filter(f=>f.status==='active'&&kidsOf(f.id).length>0); }
+function reportsDue(){ return reportTargets().filter(f=>!sentThisWeek(f.id,'report')).length; }
+function readFromDom(){ if(!MSG.open) return; const t=document.getElementById('msg-text'), s=document.getElementById('msg-subj'); const k=msgKey(MSG.open,MSG.type); if(t) MSG.text[k]=t.value; if(s) MSG.subj[k]=s.value; }
+function prepare(fid,type){ readFromDom(); MSG.open=fid; MSG.type=(type==='payment'&&!isOwner())?'report':(type||'report'); MSG.opened=null; if(DB.view!=='messages'){DB.view='messages';saveUI();} render(); const el=document.getElementById('composer'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+function pickMsgFamily(fid){ readFromDom(); MSG.open=fid; MSG.opened=null; render(); }
+function pickMsgType(type){ readFromDom(); if(type==='payment'&&!isOwner()) type='report'; MSG.type=type; MSG.opened=null; render(); }
+function pickMsgMonth(mk){ readFromDom(); MSG.month=mk; render(); }
+function resetMsg(){ const k=msgKey(MSG.open,MSG.type); delete MSG.text[k]; delete MSG.subj[k]; render(); }
+function openMsg(fid,channel){
+ const f=famById(fid); const chk=canMsg(f,channel); if(!chk.ok){ toast(chk.reason); return; }
+ readFromDom(); const k=msgKey(fid,MSG.type);
+ const text=MSG.text[k]!=null?MSG.text[k]:buildText(f,MSG.type), subj=MSG.subj[k]!=null?MSG.subj[k]:buildSubject(f,MSG.type);
+ const url=channel==='whatsapp'?waUrl(f.phone,text):mailtoUrl(f.email,subj,text);
+ MSG.opened={fid:fid,type:MSG.type,channel:channel,month:MSG.type==='payment'?(MSG.month||curPayMonth()):''};
+ launch(url); render();
+}
+function copyMsg(){ readFromDom(); const t=document.getElementById('msg-text'); if(!t) return; const done=()=>toast('Text copied'); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(done).catch(()=>{t.select();document.execCommand('copy');done()}); else {t.select();document.execCommand('copy');done()} }
+function markSent(){
+ const o=MSG.opened; if(!o) return;
+ DB.msgLog.push({id:uid('m'),familyId:o.fid,type:o.type,channel:o.channel,at:new Date().toISOString(),week:weekStartStr(new Date()),month:o.month||''});
+ if(DB.msgLog.length>3000) DB.msgLog=DB.msgLog.slice(-3000);
+ MSG.opened=null; save(); render(); toast('Marked as sent ✓');
+}
+function dismissOpened(){MSG.opened=null; render()}
+function undoSent(id){ DB.msgLog=DB.msgLog.filter(m=>m.id!==id); save(); render(); }
+function logLine(m){ const f=famById(m.familyId); const d=new Date(m.at); return `${esc(f?f.name:'(deleted family)')} — ${TYPE_LABEL[m.type]}${m.month?' ('+esc(monthName(m.month))+')':''} via ${m.channel==='whatsapp'?'WhatsApp':'email'}, ${isNaN(d)?'':d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`; }
+
+/* ---------- families ---------- */
+function kidRowHtml(k){k=k||{id:'',name:'',age:'',grade:''}; return `<div class="kidRow" data-id="${esc(k.id)}"><input class="k-name" placeholder="Child’s name" value="${esc(k.name)}" aria-label="Child’s name"><input class="k-age" type="number" min="0" max="99" placeholder="Age" value="${k.age||''}" aria-label="Age"><input class="k-grade" placeholder="Grade" value="${esc(k.grade)}" aria-label="Grade"><button type="button" class="btn small danger" onclick="this.closest('.kidRow').remove()" aria-label="Remove this child">Remove</button></div>`}
+function addKidRow(){ document.getElementById('kidRows').insertAdjacentHTML('beforeend',kidRowHtml()); const r=document.querySelectorAll('#kidRows .k-name'); r[r.length-1].focus(); }
+function editFamily(id){
+ const f=famById(id)||{name:'',parents:'',phone:'',email:'',status:'active',startDate:todayStr(),notes:'',fee:'',okWhatsApp:false,okEmail:false};
+ const kids=id?kidsOf(id):[];
+ openDlg(`<h2>${id?'Edit family':'New family'}</h2>
+ <label for="fam-name">Family name</label><input id="fam-name" value="${esc(f.name)}" placeholder="e.g. Garcia Family" autocomplete="off">
+ <label for="fam-parents">Parents’ names</label><input id="fam-parents" value="${esc(f.parents)}" placeholder="e.g. Maria &amp; Juan" autocomplete="off">
+ <div class="row2"><div><label for="fam-phone">Parent phone (WhatsApp)</label><input id="fam-phone" type="tel" inputmode="tel" value="${esc(f.phone)}" placeholder="+57 300 123 4567" autocomplete="off"><p class="help">Start with + and the country code.</p></div>
+ <div><label for="fam-email">Parent email</label><input id="fam-email" type="email" inputmode="email" value="${esc(f.email)}" placeholder="name@example.com" autocomplete="off"></div></div>
+ <div class="${isOwner()?'row3':'row2'}"><div><label for="fam-status">Enrollment</label><select id="fam-status"><option value="active" ${f.status==='active'?'selected':''}>Active</option><option value="paused" ${f.status==='paused'?'selected':''}>Paused</option><option value="waitlist" ${f.status==='waitlist'?'selected':''}>Waitlist</option></select></div>
+ <div><label for="fam-start">Start date</label><input id="fam-start" type="date" value="${esc(f.startDate)}"></div>
+ ${isOwner()?`<div><label for="fam-fee">Monthly fee (${esc(DB.billing.currency)})</label><input id="fam-fee" type="number" min="0" step="0.01" inputmode="decimal" value="${f.fee===''?'':f.fee}" placeholder="0"></div>`:''}</div>
+ <label>Consent to be messaged</label>
+ <label class="chk"><input type="checkbox" id="fam-okwa" ${f.okWhatsApp?'checked':''}> OK to message by WhatsApp</label>
+ <label class="chk"><input type="checkbox" id="fam-okem" ${f.okEmail?'checked':''}> OK to message by email</label>
+ <p class="help">Only tick these after the parent has said yes. Messages stay switched off for any family without consent.</p>
+ <label>Children</label><div id="kidRows">${kids.map(kidRowHtml).join('')||kidRowHtml()}</div>
+ <div style="margin-top:8px"><button type="button" class="btn small ghost" onclick="addKidRow()">+ Add another child</button></div>
+ ${id?'<p class="help">Removing a child here also deletes their attendance and lesson progress when you save.</p>':''}
+ <label for="fam-notes">Notes</label><textarea id="fam-notes" rows="3" placeholder="Allergies, preferred contact time, siblings joining later…">${esc(f.notes)}</textarea>
+ <div id="famErr" class="statusBox err formErr" style="display:none" role="alert"></div>
+ <div class="btns" style="margin-top:16px"><button class="btn" onclick="saveFamily('${id||''}')">Save family</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`);
+ setTimeout(()=>{const e=document.getElementById('fam-name'); if(e&&!id) e.focus()},40);
+}
+function saveFamily(id){
+ const v=x=>document.getElementById(x).value.trim(); const err=m=>{const b=document.getElementById('famErr'); b.textContent=m; b.style.display='block'; b.scrollIntoView({block:'nearest'}); return false};
+ const name=v('fam-name'); if(!name) return err('Please give the family a name.');
+ const phone=v('fam-phone'); if(phone){const pi=phoneInfo(phone); if(!pi.ok) return err(pi.msg);}
+ const email=v('fam-email'); if(email&&!emailOk(email)) return err('That email address does not look right.');
+ const fee=isOwner()?Math.max(0,Math.round((+v('fam-fee')||0)*100)/100):0;
+ const rows=[...document.querySelectorAll('#kidRows .kidRow')].map(r=>({id:r.dataset.id,name:r.querySelector('.k-name').value.trim(),age:Math.max(0,Math.min(99,+r.querySelector('.k-age').value||0)),grade:r.querySelector('.k-grade').value.trim()})).filter(r=>r.name);
+ const rec={name:name,parents:v('fam-parents'),phone:phone,email:email,status:v('fam-status'),startDate:/^\d{4}-\d{2}-\d{2}$/.test(v('fam-start'))?v('fam-start'):'',notes:document.getElementById('fam-notes').value.trim(),fee:fee,okWhatsApp:document.getElementById('fam-okwa').checked,okEmail:document.getElementById('fam-okem').checked};
+ let fid=id;
+ if(id){ Object.assign(famById(id),rec); } else { fid=uid('f'); DB.families.push(Object.assign({id:fid},rec)); }
+ const keep=new Set();
+ rows.forEach(r=>{ const ex=r.id&&stu(r.id); if(ex){ ex.name=r.name; ex.age=r.age; ex.grade=r.grade; ex.familyId=fid; keep.add(ex.id);} else { const nid=uid('s'); DB.students.push({id:nid,name:r.name,age:r.age,grade:r.grade,familyId:fid,color:DB.students.length%AV.length,needs:'',did:''}); keep.add(nid);} });
+ kidsOf(fid).filter(k=>!keep.has(k.id)).forEach(k=>removeStudent(k.id));
+ save(); closeDlg(); render(); toast('Family saved ✓');
+}
+function removeStudent(sid){
+ DB.students=DB.students.filter(s=>s.id!==sid);
+ DB.classes.forEach(c=>{c.studentIds=c.studentIds.filter(x=>x!==sid)});
+ DB.units.forEach(u=>u.lessons.forEach(l=>{ if(l.mastery) delete l.mastery[sid]; }));
+ DB.logs=DB.logs.filter(l=>l.studentId!==sid);
+ Object.keys(DB.attendance).forEach(dt=>{ Object.keys(DB.attendance[dt]).forEach(cid=>{ delete DB.attendance[dt][cid][sid]; if(!Object.keys(DB.attendance[dt][cid]).length) delete DB.attendance[dt][cid]; }); if(!Object.keys(DB.attendance[dt]).length) delete DB.attendance[dt]; });
+}
+function delFamily(id){ const f=famById(id); if(!f) return; const n=kidsOf(id).length;
+ openDlg(`<h2>Delete ${esc(f.name)}?</h2><p>This removes the family${n?', its '+n+' child'+(n>1?'ren':'')+',':''} and their attendance, ${isOwner()?'payments and ':''}message history. It cannot be undone.</p><p class="help">If they are only taking a break, set Enrollment to Paused instead.</p><div class="btns" style="margin-top:14px"><button class="btn dangerSolid" onclick="doDelFamily('${id}')">Yes, delete</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`); }
+function doDelFamily(id){ kidsOf(id).forEach(k=>removeStudent(k.id)); DB.families=DB.families.filter(f=>f.id!==id); Object.keys(DB.payments).forEach(mk=>{delete DB.payments[mk][id]; if(!Object.keys(DB.payments[mk]).length) delete DB.payments[mk]}); DB.msgLog=DB.msgLog.filter(m=>m.familyId!==id); if(MSG.open===id) MSG.open=''; save(); closeDlg(); render(); }
+function setFamFilter(v){UI.famFilter=v; saveUI(); render()}
+function setTrkStu(id){UI.trkStu=id||''; saveUI(); render()}
+function setReadyFam(id){UI.readyFam=id||''; saveUI(); render()}
+
+/* ---------- classes & students ---------- */
+function editClass(id){
+ const c=DB.classes.find(x=>x.id===id)||{title:'',subject:'Spanish',teacher:DB.user,days:[],time:'',studentIds:[],topic:'',materials:'',canva:'',steps:'',plan:emptyPlan()};
+ const subs=Object.keys(SUBJECT_COLOR); const plan=classPlan(c);
+ openDlg(`<h2>${id?'Edit':'New'} class</h2><label for="f-title">Title</label><input id="f-title" value="${esc(c.title)}" placeholder="e.g. Spanish — Beginners">
+ <div class="row2"><div><label for="f-subject">Subject</label><select id="f-subject">${subs.map(s=>`<option ${c.subject===s?'selected':''}>${s}</option>`).join('')}</select></div><div><label for="f-teacher">Teacher</label><select id="f-teacher"><option ${c.teacher==='Samantha'?'selected':''}>Samantha</option><option ${c.teacher==='Ricardo'?'selected':''}>Ricardo</option></select></div></div>
+ <label for="f-time">Time</label><input id="f-time" value="${esc(c.time)}" placeholder="1:00 PM">
+ <label>Days</label><div class="btns">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<label class="chk" style="margin:4px 12px 4px 0"><input type="checkbox" class="f-day" value="${d}" ${c.days.includes(d)?'checked':''}> ${d}</label>`).join('')}</div>
+ <label>Children in this class (roster)</label>${DB.students.length?DB.students.map(s=>`<label class="chk"><input type="checkbox" class="f-stu" value="${s.id}" ${c.studentIds.includes(s.id)?'checked':''}> ${esc(s.name)} <span class="help" style="margin:0">— ${esc(fam(s.familyId).name)}</span></label>`).join(''):'<p class="help">Add a family with children first (Families tab).</p>'}
+ <label for="f-topic">Topic — what to teach</label><input id="f-topic" value="${esc(c.topic)}"><label for="f-materials">Materials for the class</label><input id="f-materials" value="${esc(c.materials)}"><label for="f-canva">Canva link</label><input id="f-canva" value="${esc(c.canva)}" placeholder="https://www.canva.com/design/…">
+ <div class="plan" style="border-top:0;padding-top:0;margin-top:8px"><div class="planHead"><strong>Steps of the class</strong></div><p class="help">Warm-up, presentation, practice and wrap-up. You can also edit these on Today and Classes, next to the Canva lesson.</p><div id="dlgPlan">${planListHtml(plan,id||'new',true)}</div><div class="btns" style="margin-top:4px"><button type="button" class="btn small ghost" onclick="addDlgPlanStep()">+ Add a step</button></div></div>
+ <div id="clsErr" class="statusBox err formErr" style="display:none" role="alert"></div>
+ <div class="btns" style="margin-top:16px"><button class="btn" onclick="saveClass('${id||''}')">Save class</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`);
+}
+function saveClass(id){
+ const v=x=>document.getElementById(x).value; if(!v('f-title').trim()){const b=document.getElementById('clsErr'); b.textContent='Please give the class a title.'; b.style.display='block'; return}
+ const root=document.querySelector('#dlgPlan [data-plan]'); const plan=root?planFromEl(root):emptyPlan();
+ const o={id:id||uid('c'),title:v('f-title').trim(),subject:v('f-subject'),teacher:v('f-teacher'),time:v('f-time').trim(),days:[...document.querySelectorAll('.f-day:checked')].map(x=>x.value),studentIds:[...document.querySelectorAll('.f-stu:checked')].map(x=>x.value),topic:v('f-topic'),materials:v('f-materials'),canva:v('f-canva').trim(),plan:plan,steps:stepsFromPlan(plan)};
+ if(o.canva&&!/^https:\/\//i.test(o.canva)) o.canva='';
+ if(id){DB.classes=DB.classes.map(c=>c.id===id?o:c)} else DB.classes.push(o);
+ save(); closeDlg(); render();
+}
+function delClass(id){openDlg(`<h2>Delete this class?</h2><p>Its attendance records stay in your history but the class itself is removed. This cannot be undone.</p><div class="btns" style="margin-top:14px"><button class="btn dangerSolid" onclick="DB.classes=DB.classes.filter(c=>c.id!=='${id}');save();closeDlg();render()">Yes, delete</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`)}
+function editStudent(id){
+ if(!DB.families.length){ toast('Add a family first — children belong to a family.'); go('families'); return; }
+ const s=DB.students.find(x=>x.id===id)||{name:'',age:'',grade:'',familyId:DB.families[0].id,needs:'',did:''};
+ openDlg(`<h2>${id?'Edit':'New'} child</h2><label for="s-name">Name</label><input id="s-name" value="${esc(s.name)}">
+ <div class="row2"><div><label for="s-age">Age</label><input id="s-age" type="number" min="0" max="99" value="${s.age||''}"></div><div><label for="s-grade">Grade</label><input id="s-grade" value="${esc(s.grade)}"></div></div>
+ <label for="s-fam">Family</label><select id="s-fam">${DB.families.map(f=>`<option value="${f.id}" ${s.familyId===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select>
+ <label for="s-needs">What they need</label><textarea id="s-needs" rows="3">${esc(s.needs)}</textarea>
+ <div class="btns" style="margin-top:16px"><button class="btn" onclick="saveStudent('${id||''}')">Save</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`);
+}
+function saveStudent(id){const v=x=>document.getElementById(x).value; if(!v('s-name').trim()) return;
+ if(id){const s=stu(id); s.name=v('s-name').trim(); s.age=Math.max(0,Math.min(99,+v('s-age')||0)); s.grade=v('s-grade').trim(); s.familyId=v('s-fam'); s.needs=v('s-needs');}
+ else DB.students.push({id:uid('s'),name:v('s-name').trim(),age:Math.max(0,Math.min(99,+v('s-age')||0)),grade:v('s-grade').trim(),familyId:v('s-fam'),needs:v('s-needs'),did:'',color:DB.students.length%AV.length});
+ save(); closeDlg(); render();}
+function delStudent(id){openDlg(`<h2>Delete this child?</h2><p>Their attendance and lesson progress are removed too. This cannot be undone.</p><div class="btns" style="margin-top:14px"><button class="btn dangerSolid" onclick="removeStudent('${id}');save();closeDlg();render()">Yes, delete</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`)}
+function saveTracker(id){const s=stu(id); s.did=document.getElementById('did-'+id).value; s.needs=document.getElementById('needs-'+id).value; save(); toast('Saved — the weekly report will use this.')}
+function setMastery(uid_,lid,sid,val){const u=DB.units.find(x=>x.id===uid_); const l=u.lessons.find(x=>x.id===lid); l.mastery[sid]=+val; save(); render()}
+function saveUnitCanva(u_){const v=document.getElementById('uc-'+u_).value.trim(); DB.units.find(u=>u.id===u_).canva=/^https:\/\//i.test(v)?v:''; save(); render()}
+function saveLessonCanva(u_,lid){const v=document.getElementById('lc-'+lid).value.trim(); DB.units.find(u=>u.id===u_).lessons.find(l=>l.id===lid).canva=/^https:\/\//i.test(v)?v:''; save(); render()}
+function addUnit(){openDlg(`<h2>New unit</h2><label for="nu-t">Unit title</label><input id="nu-t"><div class="btns" style="margin-top:14px"><button class="btn" onclick="addUnitSave()">Add unit</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`)}
+function addUnitSave(){const t=document.getElementById('nu-t').value.trim(); if(!t) return; DB.units.push({id:uid('u'),title:t,canva:'',lessons:[]}); save(); closeDlg(); render()}
+function addLesson(u_){openDlg(`<h2>New lesson</h2><label for="nl-t">Lesson title</label><input id="nl-t"><div class="btns" style="margin-top:14px"><button class="btn" onclick="addLessonSave('${u_}')">Add lesson</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`)}
+function addLessonSave(u_){const t=document.getElementById('nl-t').value.trim(); if(!t) return; const u=DB.units.find(x=>x.id===u_); const m={}; DB.students.forEach(s=>m[s.id]=0); u.lessons.push({id:uid('l'),title:t,canva:'',mastery:m}); save(); closeDlg(); render()}
+function toggleReminder(id,on){const a=DB.automations.find(a=>a.id===id); if(a) a.on=on; save()}
+function toggleCheck(key,on){const w=weekStartStr(new Date()); DB.checks[w]=DB.checks[w]||{}; if(on) DB.checks[w][key]=true; else delete DB.checks[w][key]; save()}
+function setAttDate(v){ if(/^\d{4}-\d{2}-\d{2}$/.test(v)){UI.attDate=v; saveUI(); render()} }
+function setAllTeachers(on){UI.allTeachers=on; saveUI(); render()}
+
+/* ---------- backup, example data ---------- */
+function exportData(){const blob=new Blob([JSON.stringify(isOwner()?full():shared(),null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='our-homemade-house-backup.json'; a.click()}
+function importData(ev){const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{try{const u=DB.user,vw=DB.view; const parsed=JSON.parse(r.result); const prev=isOwner()?finOf(DB):null; DB=sanitizeDB(parsed); DB.user=u; DB.view=vw; if(!isOwner()) stripFin(DB); else if(!(parsed&&(parsed.payments||parsed.billing||(Array.isArray(parsed.families)&&parsed.families.some(x=>x&&x.fee>0))))) applyFin(DB,prev); save(); render(); toast('Backup imported. Saving it to your chosen storage now.')}catch(e){toast('That file could not be read.')}}; r.readAsText(f)}
+function dbIsEmpty(){return !DB.families.length&&!DB.students.length&&!DB.classes.length&&!DB.units.length}
+function loadExample(){
+ if(!dbIsEmpty()){ toast('Example data can only be loaded into an empty house.'); return; }
+ DB.families=[{id:'f2',name:'Garcia Family',parents:'Maria & Carlos Garcia',phone:'+1 555 010 0102',email:'garcia@example.com',status:'active',startDate:todayStr(),notes:'Example family — safe to delete.',fee:120,okWhatsApp:true,okEmail:true},
+              {id:'f3',name:'Johnson Family',parents:'Emily Johnson',phone:'',email:'',status:'waitlist',startDate:'',notes:'Example family — no contact details, so messages stay off.',fee:80,okWhatsApp:false,okEmail:false}];
+ DB.students=[{id:'s3',name:'Sofia Garcia',age:8,grade:'3rd',familyId:'f2',color:2,needs:'Practice listening — replay audio once before answering.',did:'Spanish Lesson 4: Greetings — can introduce herself confidently.'},
+              {id:'s4',name:'Diego Garcia',age:11,grade:'6th',familyId:'f2',color:3,needs:'Ready for past tense. Challenge with short dialogues.',did:'Spanish Lesson 7: My Family — described 5 family members.'},
+              {id:'s5',name:'Emma Johnson',age:7,grade:'2nd',familyId:'f3',color:4,needs:'Build confidence speaking.',did:''}];
+ DB.classes=[{id:'c3',title:'Spanish with Ricardo — Beginners',subject:'Spanish',teacher:'Ricardo',days:['Mon','Wed'],time:'1:00 PM',studentIds:['s3','s5'],topic:'Unit 1: Greetings, Colors & Numbers',materials:'Slides, flashcards, notebook',canva:'',steps:'1. Warm-up song & greeting chain\n2. New phrases\n3. Pair practice\n4. Game: color hunt'},
+             {id:'c4',title:'Spanish with Ricardo — Intermediate',subject:'Spanish',teacher:'Ricardo',days:['Tue','Thu'],time:'2:15 PM',studentIds:['s4'],topic:'Unit 2: My Family & My Day',materials:'Family photos, worksheet',canva:'',steps:'1. Review last lesson\n2. Family vocabulary\n3. Describe a photo\n4. Short role-play'}];
+ DB.units=[{id:'u1',title:'Spanish Unit 1 — Hola! Greetings, Colors & Numbers',canva:'',lessons:[{id:'l1',title:'Lesson 1: Hola — Greetings',canva:'',mastery:{s3:100,s5:100,s4:100}},{id:'l2',title:'Lesson 2: Colors',canva:'',mastery:{s3:100,s5:80,s4:100}},{id:'l3',title:'Lesson 3: Numbers 1–20',canva:'',mastery:{s3:80,s5:40,s4:100}}]}];
+ save(); render(); toast('Example data loaded. You can remove it any time in Settings.');
+}
+function removeExample(){
+ openDlg(`<h2>Remove example data?</h2><p>This removes only the sample families, children, classes and units that came with the app (matched by their original names). Anything you added yourself stays.</p><div class="btns" style="margin-top:14px"><button class="btn dangerSolid" onclick="doRemoveExample()">Yes, remove example data</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`);
+}
+function doRemoveExample(){
+ DB.students.filter(s=>isExampleItem('students',s)).forEach(s=>removeStudent(s.id));
+ DB.families.filter(f=>isExampleItem('families',f)).forEach(f=>{ kidsOf(f.id).forEach(k=>removeStudent(k.id)); Object.keys(DB.payments).forEach(mk=>{delete DB.payments[mk][f.id]; if(!Object.keys(DB.payments[mk]).length) delete DB.payments[mk]}); DB.msgLog=DB.msgLog.filter(m=>m.familyId!==f.id); });
+ DB.families=DB.families.filter(f=>!isExampleItem('families',f));
+ DB.classes=DB.classes.filter(c=>!isExampleItem('classes',c));
+ DB.units=DB.units.filter(u=>!isExampleItem('units',u));
+ DB.logs=DB.logs.filter(l=>!LEGACY_DEMO.logs.includes(l.id));
+ MSG.open=''; save(); closeDlg(); render(); toast('Example data removed.');
+}
+
+/* ---------- views ---------- */
+const VIEWS=[['today','Today'],['families','Families'],['classes','Classes'],['payments','Payments'],['messages','Messages'],['tracker','Student Tracker'],['curriculum','Curriculum & Canva'],['schedule','Schedule'],['mygroup','My Group — Ricardo'],['reminders','Reminders'],['settings','Settings']];
+function remOn(id){const a=DB.automations.find(x=>x.id===id); return !a||a.on}
+const PLAN_TITLES=['Warm-up','Presentation','Practice','Wrap-up'];
+function emptyPlan(){ return PLAN_TITLES.map((title,i)=>({id:'p'+(i+1),title:title,text:'',materials:''})); }
+function classPlan(c){
+ if(c&&Array.isArray(c.plan)&&c.plan.length) return c.plan;
+ const raw=String(c&&c.steps||'').trim();
+ if(raw){ const lines=raw.split(/\n+/).map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean);
+   return (lines.length?lines:['']).map((tx,i)=>({id:'p'+(i+1),title:PLAN_TITLES[i]||('Step '+(i+1)),text:tx,materials:''})); }
+ return emptyPlan();
+}
+function stepsFromPlan(plan){ return (plan||[]).filter(s=>(s.text||'').trim()||(s.title||'').trim()).map((s,i)=>(i+1)+'. '+(s.title?s.title+(s.text?': ':"")+'' :'')+(s.text||'').trim()).join('\n'); }
+function planFromEl(root){ return [...root.querySelectorAll('.planStep')].map((li,i)=>({id:li.dataset.step||('p'+(i+1)),title:(li.querySelector('.plan-title')||{}).value||'',text:(li.querySelector('.plan-text')||{}).value||'',materials:(li.querySelector('.plan-mat')||{}).value||''})); }
+function planStepHtml(s,i,cid,inDlg){
+ const rm=inDlg?`removeDlgPlanStep(this)`:`removePlanStep('${esc(cid)}','${esc(s.id)}')`;
+ return `<li class="planStep" data-step="${esc(s.id)}"><div class="planTop"><span class="planNum" aria-hidden="true">${i+1}</span><input class="plan-title" value="${esc(s.title)}" aria-label="Step ${i+1} name" placeholder="Step name, e.g. Warm-up"><button type="button" class="btn small danger" onclick="${rm}" aria-label="Remove this step">Remove</button></div><textarea class="plan-text" rows="2" placeholder="What you will do in this step" aria-label="What you will do in ${esc(s.title||('step '+(i+1)))}">${esc(s.text)}</textarea><input class="plan-mat" value="${esc(s.materials)}" placeholder="Materials for this step" aria-label="Materials for ${esc(s.title||('step '+(i+1)))}"></li>`;
+}
+function planListHtml(plan,cid,inDlg){
+ const rows=(plan&&plan.length?plan:emptyPlan());
+ return `<ol class="planList" data-plan="${esc(cid)}" id="plan-${esc(cid)}">${rows.map((s,i)=>planStepHtml(s,i,cid,inDlg)).join('')}</ol>`;
+}
+function renumberPlan(root){ [...root.querySelectorAll('.planStep')].forEach((li,i)=>{ const n=li.querySelector('.planNum'); if(n) n.textContent=i+1; }); }
+function addDlgPlanStep(){ const root=document.querySelector('#dlgPlan [data-plan]'); if(!root) return; root.insertAdjacentHTML('beforeend', planStepHtml({id:uid('p'),title:'',text:'',materials:''}, root.querySelectorAll('.planStep').length, root.getAttribute('data-plan'), true)); const last=root.querySelector('.planStep:last-child .plan-title'); if(last) last.focus(); }
+function removeDlgPlanStep(btn){ const root=document.querySelector('#dlgPlan [data-plan]'); const li=btn.closest('.planStep'); if(!root||!li) return; li.remove(); if(!root.querySelector('.planStep')) root.insertAdjacentHTML('beforeend', planStepHtml({id:uid('p'),title:'Warm-up',text:'',materials:''},0,root.getAttribute('data-plan'),true)); renumberPlan(root); }
+
+function savePlanFields(cid){ const root=document.querySelector('[data-plan="'+cid+'"]'); const c=DB.classes.find(x=>x.id===cid); if(!root||!c) return; c.plan=planFromEl(root); c.steps=stepsFromPlan(c.plan); const mat=document.querySelector('input[data-class-materials="'+cid+'"]'); if(mat) c.materials=mat.value; save(); }
+function addPlanStep(cid){ const root=document.querySelector('[data-plan="'+cid+'"]'); const c=DB.classes.find(x=>x.id===cid); if(!c) return;
+ if(root) c.plan=planFromEl(root); const mat=document.querySelector('input[data-class-materials="'+cid+'"]'); if(mat) c.materials=mat.value;
+ c.plan=classPlan(c).concat([{id:uid('p'),title:'',text:'',materials:''}]); c.steps=stepsFromPlan(c.plan);
+ flushLock=true; save(); render(); flushLock=false; const last=document.querySelector('#plan-'+cid+' .planStep:last-child .plan-title'); if(last) last.focus(); }
+function removePlanStep(cid,sid){ const root=document.querySelector('[data-plan="'+cid+'"]'); const c=DB.classes.find(x=>x.id===cid); if(!c) return;
+ if(root) c.plan=planFromEl(root); const mat=document.querySelector('input[data-class-materials="'+cid+'"]'); if(mat) c.materials=mat.value;
+ const next=classPlan(c).filter(s=>s.id!==sid); c.plan=next.length?next:emptyPlan(); c.steps=stepsFromPlan(c.plan);
+ flushLock=true; save(); render(); flushLock=false; }
+function toggleRoster(cid,sid,on){ savePlanFields(cid); const c=DB.classes.find(x=>x.id===cid); if(!c) return; const set=new Set(c.studentIds); if(on) set.add(sid); else set.delete(sid); c.studentIds=[...set]; save(); render(); }
+function saveCanvaLink(cid){ savePlanFields(cid); const el=document.getElementById('canva-'+cid); const c=DB.classes.find(x=>x.id===cid); if(!el||!c) return; const v=el.value.trim(); if(v&&!/^https:\/\//i.test(v)){ toast('The Canva link should start with https://'); return; } c.canva=v; save(); render(); toast(v?'Canva link saved ✓':'Canva link removed.'); }
+function rosterBlock(c){
+ const kids=DB.students.slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
+ let h=`<div class="roster" data-roster="${c.id}"><div class="rosterHead"><strong>Roster</strong></div><p class="help">Tick the children who come to this class. Changes save automatically.</p>`;
+ if(!kids.length) return h+`<p class="help">Add a family with children first (Families tab).</p></div>`;
+ return h+kids.map(s=>`<label class="chk"><input type="checkbox" class="roster-stu" data-roster-stu="${s.id}" ${c.studentIds.includes(s.id)?'checked':''} onchange="toggleRoster('${c.id}','${s.id}',this.checked)"> ${esc(s.name)} <span class="help" style="margin:0">— ${esc(fam(s.familyId).name)}</span></label>`).join('')+`</div>`;
+}
+function canvaBlock(c){
+ if(c.canva) return `<div class="canvaRow"><a class="btn gold" href="${esc(c.canva)}" target="_blank" rel="noopener" data-canva="${c.id}">Open in Canva</a><input id="canva-${c.id}" value="${esc(c.canva)}" placeholder="https://www.canva.com/design/…" aria-label="Canva link for ${esc(c.title)}"><button type="button" class="btn small ghost" onclick="saveCanvaLink('${c.id}')">Save link</button></div>`;
+ return `<div class="canvaRow"><input id="canva-${c.id}" value="" placeholder="Paste a Canva link (https://…)" aria-label="Canva link for ${esc(c.title)}"><button type="button" class="btn small" onclick="saveCanvaLink('${c.id}')">Save Canva link</button></div>`;
+}
+function classCard(c,date,withAtt,withEdit){
+ const col=subjColor(c.subject); const plan=classPlan(c);
+ const meets=date&&c.days.includes(DAYS[parseYmd(date).getDay()]);
+ return `<article class="card" data-class="${c.id}" style="--sc:${col}"><div class="cardHead"><div class="subj">${esc(c.subject)}${c.time?' · '+esc(c.time):''}${c.days.length?' · '+esc(c.days.join(', ')):''}</div><h3>${esc(c.title)}</h3><div class="meta">With ${esc(c.teacher)}</div></div><div class="body">`+
+  (c.topic?`<p><strong>Teach today:</strong> ${esc(c.topic)}</p>`:'')+
+  `<label for="mat-${c.id}">Materials for the class</label><input id="mat-${c.id}" data-class-materials="${c.id}" value="${esc(c.materials)}" placeholder="Slides, flashcards, notebook…" onchange="savePlanFields('${c.id}')">`+
+  canvaBlock(c)+
+  `<div class="plan"><div class="planHead"><strong>Steps of the class</strong></div><p class="help">Warm-up, presentation, practice and wrap-up — edit freely, add more steps, and note the materials for each one. Everything saves automatically.</p>${planListHtml(plan,c.id)}<div class="btns" style="margin-top:4px"><button type="button" class="btn small ghost" onclick="addPlanStep('${c.id}')">+ Add a step</button></div></div>`+
+  rosterBlock(c)+
+  (withAtt?(meets?'':`<p class="help">This class is not on the schedule for ${esc(fmtDay(date))}. You can still take attendance if you held it.</p>`)+attendanceBlock(c,date):'')+
+  (withEdit?`<div class="btns" style="margin-top:14px"><button class="btn small ghost" onclick="editClass('${c.id}')">Edit class</button><button class="btn small danger" onclick="delClass('${c.id}')">Delete</button></div>`:'')+
+  `</div></article>`;
+}
+
+const START_STEPS=[
+ {id:'family',title:'Add your first family',hint:'Parents’ names, a phone number that starts with + and the country code, email, and the children.',go:'family'},
+ {id:'attendance',title:'Take attendance',hint:'On Today, mark each child Present, Absent or Excused.',go:'attendance'},
+ {id:'payment',title:'Mark a payment',hint:'When the money arrives, open Payments and tap Mark paid.',go:'payment'},
+ {id:'report',title:'Send your first weekly report',hint:'Open Messages, edit the text, then send it yourself in WhatsApp or email.',go:'report'}
+];
+const HELP={
+ today:{title:'Today',body:'<p>This is your home page for the day. Each class on Today (and on Classes) has its Canva lesson, the steps of the class, attendance, and the roster.</p><ol><li>Tap <b>Open in Canva</b> to open the lesson, or paste a Canva link and tap <b>Save Canva link</b>.</li><li>Write the steps of the class (warm-up, presentation, practice, wrap-up) and the materials for each one. Tap <b>+ Add a step</b> if you need more.</li><li>Under <b>Roster</b>, tick the children who come to this class.</li><li>Use the buttons under <b>Attendance</b> to mark each child <b>Present</b>, <b>Absent</b> or <b>Excused</b>.</li><li>Yellow notes appear if a payment is late or a weekly report is still to send. They only remind you — nothing is sent by itself.</li><li>A message near the top, sometimes with a yellow button, means your work is saving automatically. You do not need to do anything.</li></ol>'},
+ families:{title:'Families',body:'<p>This is your list of families.</p><ol><li>Tap <b>+ New family</b>.</li><li>Fill in the family name, the parents, a phone number that starts with <b>+</b> and the country code (for example +1 for the United States), an email, and the children.</li><li>Tick the boxes if the parents are happy to get WhatsApp or email.</li><li>Tap <b>Save family</b>. Everything saves automatically.</li></ol>'},
+ classes:{title:'Classes',body:'<p>This is where you add a class, and also where you run it — the same tools as on Today, for any day you pick at the top.</p><ol><li>Tap <b>+ New class</b> to set the name, days, time and teacher.</li><li>On the class card, paste the <b>Canva</b> link, write the <b>steps of the class</b> (warm-up, presentation, practice, wrap-up) with materials, tick the <b>roster</b>, and take <b>attendance</b>.</li><li>Tap <b>Edit class</b> if you want to change the name, days or time.</li></ol>'},
+ payments:{title:'Payments',body:'<p>Each active family has a monthly fee.</p><ol><li>When the money arrives, tap <b>Mark paid</b>.</li><li>If a payment is late, it is marked Overdue.</li><li>Tap <b>Remind</b> if you want to draft a message — you still send it yourself in WhatsApp or email.</li></ol><p>Use <b>Track payments from</b> so months before you started with this app are not marked late.</p>'},
+ messages:{title:'Messages',body:'<p>This is where you write to parents.</p><ol><li>Under <b>Ready this week</b>, choose a family from the list (the children’s names are there too). A <b>✓</b> means that weekly report is already marked as sent. The count, for example <b>1 of 3 sent</b>, stays visible at the top.</li><li>Tap <b>Prepare report</b> to open their weekly report, or choose the family and the kind of message below (weekly report, class reminder, or payment reminder).</li><li>Edit the words if you like.</li><li>Tap <b>Open WhatsApp</b> or <b>Open email</b>.</li><li>The message is <b>not sent</b> until you tap Send in WhatsApp or your mail app.</li><li>Come back and tap <b>Mark as sent</b> so you remember it is done.</li></ol>'},
+ tracker:{title:'Student Tracker',body:'<p>This page does not show every child at once.</p><ol><li>Choose a student from the list at the top. The default is <b>Choose a student…</b>, so the page starts empty.</li><li>Only that child’s card appears. Write a short note about what they did, and what they need next.</li><li>Tap <b>Save notes</b> when you are done — the student you chose stays on the screen.</li></ol><p>These notes are used when you prepare the weekly report, so a few sentences here save time later.</p>'},
+ curriculum:{title:'Curriculum &amp; Canva',body:'<p>Your units and lessons live here, with a Canva link next to a lesson if you use one. This page is only for you — parents do not see it.</p><p>To open the Canva lesson, follow the steps of the class, take attendance and choose the roster, go to <b>Today</b> or <b>Classes</b> and use the class card there.</p>'},
+ schedule:{title:'Schedule',body:'<p>The week at a glance: which class happens on which day. Tap a class if you want to edit it.</p>'},
+ mygroup:{title:'My Group',body:'<p>This page is for Ricardo’s Spanish group: the children and how they are doing in each lesson. If you are Samantha, you can still look, then switch View as back to Samantha.</p>'},
+ reminders:{title:'Reminders',body:'<p>These are little reminders for you, shown on Today. Nothing here sends a message by itself. You can turn each reminder on or off.</p>'},
+ settings:{title:'Settings',body:'<p>This page is for backup and connection settings. The safest thing here is <b>Export backup</b>, which downloads a copy of your families and classes to this device.</p><p>If you are not sure about the other options, leave them as they are and ask Ricardo.</p>'}
+};
+function onboardDoneMap(){ return Object.assign({family:false,attendance:false,payment:false,report:false},UI.onboardDone||{}); }
+function refreshOnboardTicks(){
+ const d=onboardDoneMap();
+ if((DB.families||[]).length) d.family=true;
+ const att=DB.attendance||{};
+ outer: for(const day of Object.keys(att)){
+  const classes=att[day]||{};
+  for(const cid of Object.keys(classes)){
+   const rec=classes[cid];
+   if(rec&&typeof rec==='object'&&Object.keys(rec).length){ d.attendance=true; break outer; }
+  }
+ }
+ const pays=DB.payments||{};
+ for(const mk of Object.keys(pays)){
+  const recs=pays[mk]||{};
+  for(const id of Object.keys(recs)){
+   const r=recs[id];
+   if(r&&(r.status==='paid'||r.status==='waived')) d.payment=true;
+  }
+ }
+ if((DB.msgLog||[]).some(x=>x&&x.type==='report')) d.report=true;
+ UI.onboardDone=d;
+}
+function startSteps(){ return START_STEPS.filter(s=>s.id!=='payment'||isOwner()); }
+function helpFor(id){ const own=isOwner(); if(!own&&id==='payments') id='today'; const tip=HELP[id]||HELP.today; if(own) return tip;
+ return {title:tip.title,body:tip.body.replace('if a payment is late or a weekly report','if a weekly report').replace(' (weekly report, class reminder, or payment reminder)',' (weekly report or class reminder)').replace('ask Ricardo','ask Samantha')}; }
+function startCardHtml(){
+ if(UI.onboardDismissed) return '';
+ const d=onboardDoneMap();
+ const steps=startSteps();
+ const items=steps.map((s,i)=>{
+  const done=!!d[s.id];
+  return `<li class="${done?'done':''}" data-start="${s.id}"><span class="tick" aria-hidden="true">${done?'✓':(i+1)}</span><div class="grow"><b>${esc(s.title)}</b><span>${esc(s.hint)}</span></div><button type="button" class="btn small ghost" data-showme="${s.id}" onclick="showMe('${s.id}')">Show me</button></li>`;
+ }).join('');
+ return `<div class="startCard" id="startCard" role="region" aria-label="Getting started"><div class="startHead"><h3>Getting started</h3><button type="button" class="btn small ghost" id="dismissStart" onclick="dismissOnboard()">Hide this list</button></div><p>${['Zero','One','Two','Three','Four'][steps.length]} simple job${steps.length===1?'':'s'} to begin. A green tick appears when you have done each one. Tap <b>Show me</b> and I will take you there. Everything you type saves automatically.</p><ol class="startList">${items}</ol></div>`;
+}
+function showMe(step){
+ closeDlg();
+ if(step==='family'){ go('families'); editFamily(); }
+ else if(step==='attendance'){ go('today'); setTimeout(()=>{ const el=document.querySelector('.att')||document.getElementById('startCard'); if(el) el.scrollIntoView({block:'center',behavior:'smooth'}); },60); }
+ else if(step==='payment'){ if(isOwner()) go('payments'); }
+ else if(step==='report'){ go('messages'); }
+}
+function dismissOnboard(){ UI.onboardDismissed=true; saveUI(); render(); toast('Getting started is hidden. Tap ? any time if you want it back.'); }
+function showOnboard(){ UI.onboardDismissed=false; saveUI(); closeDlg(); go('today'); }
+function openHelp(){
+ const tip=helpFor(DB.view);
+ const again=UI.onboardDismissed?`<p style="margin-top:16px"><button type="button" class="btn ghost" id="restoreStart" onclick="showOnboard()">Show the Getting started list again</button></p>`:'';
+ openDlg(`<h2 id="helpTitle">${tip.title}</h2><div class="helpTip" id="helpBody">${tip.body}${again}</div><div class="btns" style="margin-top:16px"><button type="button" class="btn" id="helpGotIt" onclick="closeDlg()">Got it</button></div>`);
+}
+
+function viewToday(){
+ const today=todayStr(), day=DAYS[new Date().getDay()];
+ const empty=!DB.families.length&&!DB.students.length&&!DB.classes.length;
+ let h=`<div class="sectionHead first"><h2>Today — ${esc(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</h2><label class="chk" style="margin:0"><input type="checkbox" ${UI.allTeachers?'checked':''} onchange="setAllTeachers(this.checked)"> Show all teachers’ classes</label></div><p class="lede">On Today and on Classes, each class shows its Canva lesson, the steps of the class, attendance, and the roster.</p>`;
+ if(empty){
+  return h+startCardHtml()+`<div class="empty"><h3>Welcome — your house is ready to fill</h3><p>Everything starts empty so only your real families appear here. Everything you type saves automatically.</p><div class="btns" style="margin-top:16px"><button class="btn" onclick="editFamily()">Add the first family</button><button class="btn ghost" onclick="loadExample()">Load example data (optional)</button></div></div>`;
+ }
+ const notes=[];
+ if(hasExampleData()) notes.push(`<div class="notice">This house still contains example data from the first version of the app. <button class="btn small ghost" onclick="removeExample()" style="margin-left:6px">Remove example data</button></div>`);
+ if(remOn('a1')&&new Date().getDay()!==0&&(new Date().getDay()>=4||new Date().getDay()===0)){ const n=reportsDue(); if(n>0) notes.push(`<div class="notice green"><b>${n}</b> weekly report${n>1?'s are':' is'} still to send this week. <button class="btn small" style="margin-left:6px" onclick="go('messages')">Open Messages</button></div>`); }
+ if(isOwner()&&remOn('a2')){ const o=overdueEarlier(); if(o.n>0) notes.push(`<div class="notice"><b>${o.families}</b> famil${o.families>1?'ies have':'y has'} an overdue payment (${esc(money(o.amt))}). <button class="btn small ghost" style="margin-left:6px" onclick="go('payments')">Open Payments</button></div>`); }
+ let list=DB.classes.filter(c=>c.days.includes(day)&&(UI.allTeachers||c.teacher===DB.user));
+ if(remOn('a3')){ const un=list.filter(c=>c.studentIds.some(sid=>stu(sid)&&!attGet(today,c.id,sid))).length; if(un>0) notes.push(`<div class="notice green">Attendance is not marked yet for <b>${un}</b> class${un>1?'es':''} today.</div>`); }
+ h+=startCardHtml();
+ h+=notes.join('');
+ h+= list.length?`<div class="lessonGrid">${list.map(c=>classCard(c,today,true)).join('')}</div>`
+   :`<div class="empty"><h3>No classes today</h3><p>${DB.classes.length?`${esc(DB.user)} has no class scheduled for ${esc(DAY_NAMES[day]||day)}. See the whole week in <a href="#" onclick="go('schedule');return false">Schedule</a>${UI.allTeachers?'':' or tick “Show all teachers’ classes”'}.`:'You have not added any classes yet.'}</p>${DB.classes.length?'':'<div class="btns" style="margin-top:12px"><button class="btn" onclick="editClass()">+ New class</button></div>'}</div>`;
+ return h;
+}
+function viewFamilies(){
+ const flt=UI.famFilter||'all';
+ let list=DB.families.filter(f=>flt==='all'||f.status===flt);
+ const stLabel={active:'Active',paused:'Paused',waitlist:'Waitlist'}, stCls={active:'ok',paused:'mute',waitlist:'info'};
+ let h=`<div class="sectionHead first"><h2>Families</h2><div class="btns"><select aria-label="Filter by enrollment" onchange="setFamFilter(this.value)" style="width:auto"><option value="all" ${flt==='all'?'selected':''}>All</option><option value="active" ${flt==='active'?'selected':''}>Active</option><option value="paused" ${flt==='paused'?'selected':''}>Paused</option><option value="waitlist" ${flt==='waitlist'?'selected':''}>Waitlist</option></select><button class="btn" onclick="editFamily()">+ New family</button></div></div><p class="lede">One profile per family: contact details, children, enrollment${isOwner()?', monthly fee':''} and whether the parents are happy to be messaged.</p>`;
+ if(!DB.families.length) return h+`<div class="empty"><h3>No families yet</h3><p>Add your first family to start tracking attendance${isOwner()?', payments':''} and messages.</p><div class="btns" style="margin-top:12px"><button class="btn" onclick="editFamily()">Add the first family</button><button class="btn ghost" onclick="loadExample()">Load example data (optional)</button></div></div>`;
+ if(!list.length) h+=`<div class="empty">No ${esc(flt)} families.</div>`;
+ h+=`<div class="grid">${list.map(f=>{const kids=kidsOf(f.id); const wa=canMsg(f,'whatsapp'), em=canMsg(f,'email');
+  return `<article class="card" data-family="${f.id}"><div class="cardHead"><div class="subj"><span class="pill ${stCls[f.status]}" style="margin:0">${stLabel[f.status]}</span></div><h3>${esc(f.name)}</h3>${f.parents?`<div class="meta">${esc(f.parents)}</div>`:''}</div><div class="body">
+  <dl class="kv"><dt>Phone</dt><dd>${f.phone?esc(f.phone):'<span style="color:var(--muted)">—</span>'}</dd><dt>Email</dt><dd>${f.email?esc(f.email):'<span style="color:var(--muted)">—</span>'}</dd><dt>Children</dt><dd>${kids.length?kids.map(k=>esc(k.name)+(k.age||k.grade?` <span style="color:var(--muted)">(${[k.age?k.age+' yrs':'',esc(k.grade)].filter(Boolean).join(', ')})</span>`:'')).join('<br>'):'<span style="color:var(--muted)">None yet</span>'}</dd>${isOwner()?`<dt>Monthly fee</dt><dd>${f.fee>0?esc(money(f.fee)):'<span style="color:var(--muted)">not set</span>'}</dd>`:''}<dt>Started</dt><dd>${f.startDate?esc(fmtDate(f.startDate)):'<span style="color:var(--muted)">—</span>'}</dd></dl>
+  <div class="chipsRow"><span class="pill ${wa.ok?'ok':'mute'}" title="${esc(wa.reason)}">WhatsApp ${f.okWhatsApp?'OK':'not allowed'}</span><span class="pill ${em.ok?'ok':'mute'}" title="${esc(em.reason)}">Email ${f.okEmail?'OK':'not allowed'}</span></div>
+  ${f.notes?`<p style="color:var(--muted);font-size:15px">${esc(f.notes)}</p>`:''}
+  <div class="btns" style="margin-top:12px"><button class="btn small" onclick="editFamily('${f.id}')">Edit</button><button class="btn small ghost" onclick="prepare('${f.id}','report')">Message</button><button class="btn small danger" onclick="delFamily('${f.id}')">Delete</button></div></div></article>`}).join('')}</div>`;
+ return h;
+}
+function viewClasses(){
+ const date=UI.attDate&&/^\d{4}-\d{2}-\d{2}$/.test(UI.attDate)?UI.attDate:todayStr();
+ let h=`<div class="sectionHead first"><h2>Classes</h2><div class="btns"><button class="btn" onclick="editClass()">+ New class</button><button class="btn ghost" onclick="editStudent()">+ New child</button></div></div>
+ <p class="lede">This is where you add a class, and also where you open the Canva lesson, write the steps, take attendance and choose the roster — the same tools as on Today, for any day you pick.</p>
+ <div class="sectionHead"><h2>Lesson for</h2><div class="btns"><button class="btn small ghost" onclick="setAttDate('${addDays(date,-1)}')" aria-label="Previous day">‹</button><input type="date" id="attDate" value="${date}" onchange="setAttDate(this.value)" style="width:auto" aria-label="Class date"><button class="btn small ghost" onclick="setAttDate('${addDays(date,1)}')" aria-label="Next day">›</button><button class="btn small ghost" onclick="setAttDate('${todayStr()}')">Today</button></div></div>
+ <p class="help" style="margin-top:0">${esc(fmtDay(date))}. Attendance you mark below is for this date.</p>`;
+ if(!DB.classes.length) h+=`<div class="empty"><h3>No classes yet</h3><p>Add a class, pick its days and time, paste a Canva link, write the steps, and choose which children are on the roster.</p></div>`;
+ else h+=`<div class="lessonGrid">${DB.classes.map(c=>classCard(c,date,true,true)).join('')}</div>`;
+ if(DB.students.length){ const to=todayStr(), from=addDays(to,-29);
+  h+=`<div class="sectionHead"><h2>Last 30 days</h2></div><div class="listRow" style="padding-top:6px;padding-bottom:6px">${DB.students.map(s=>{const c=attCounts(s.id,from,to); return `<div class="sumRow"><span><strong>${esc(s.name)}</strong> <span style="color:var(--muted)">· ${esc(fam(s.familyId).name)}</span></span><span><span class="pill ok">${c.p} present</span><span class="pill err">${c.a} absent</span><span class="pill mute">${c.e} excused</span></span></div>`}).join('')}</div>`; }
+ if(DB.students.length){ h+=`<div class="sectionHead"><h2>Children</h2></div>${DB.students.map(s=>`<div class="listRow" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><div style="flex:1;min-width:180px"><strong>${esc(s.name)}</strong>${s.age?', '+s.age:''}${s.grade?' · '+esc(s.grade):''} — ${esc(fam(s.familyId).name)}<br><span style="color:var(--muted)">${esc(s.needs)}</span></div>${readyBadge(s.id)}<button class="btn small ghost" onclick="editStudent('${s.id}')">Edit</button><button class="btn small danger" onclick="delStudent('${s.id}')">Delete</button></div>`).join('')}`; }
+ return h;
+}
+function viewPayments(){
+ const mk=curPayMonth(), rows=payRows(mk), t=payTotals(mk), early=overdueEarlier();
+ let h=`<div class="sectionHead first"><h2>Payments</h2><div class="monthNav"><button class="btn small ghost" onclick="setPayMonth('${shiftMonth(mk,-1)}')" aria-label="Previous month">‹</button><b>${esc(monthLabel(mk))}</b><button class="btn small ghost" onclick="setPayMonth('${shiftMonth(mk,1)}')" aria-label="Next month">›</button></div></div>
+ <p class="lede">A monthly fee for each active family. Tap “Mark paid” when the money arrives. A month turns overdue after day ${DB.billing.dueDay}. Tracking starts in ${esc(monthLabel(DB.billing.since))}, so earlier months are never flagged.</p>`;
+ if(!DB.families.length) return h+`<div class="empty"><h3>No families yet</h3><p>Add families and their monthly fee in the Families tab, and they will show up here.</p><div class="btns" style="margin-top:12px"><button class="btn" onclick="editFamily()">+ New family</button></div></div>`;
+ h+=`<div class="tiles"><div class="tile"><span>Expected</span><b>${esc(money(t.expected))}</b></div><div class="tile ok"><span>Collected</span><b>${esc(money(t.collected))}</b></div><div class="tile"><span>Still to collect</span><b>${esc(money(t.outstanding))}</b></div><div class="tile ${t.overdueN?'err':''}"><span>Overdue</span><b>${t.overdueN}</b></div></div>`;
+ if(early.n>0&&mk===monthKey(new Date())) h+=`<div class="notice" style="margin-top:12px">Across the last 6 months, ${early.n} payment${early.n>1?'s are':' is'} overdue (${esc(money(early.amt))}). Use the arrows to find them.</div>`;
+ h+=`<div class="listRow">`+(rows.length?rows.map(f=>{const st=payStatus(f,mk), r=payRec(mk,f.id); const last=DB.msgLog.filter(m=>m.familyId===f.id&&m.type==='payment'&&m.month===mk).slice(-1)[0];
+   return `<div class="payRow" data-pay="${f.id}"><div class="who2"><strong>${esc(f.name)}</strong><br><span style="color:var(--muted)">${esc(money(r?r.amount:f.fee))}${r&&r.note?' · '+esc(r.note):''}${last?' · reminded '+esc(new Date(last.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})):''}</span></div>${payBadge(st,r)}<div class="btns">${st==='paid'||st==='waived'?`<button class="btn small ghost" onclick="undoPay('${mk}','${f.id}')">Undo</button><button class="btn small ghost" onclick="payDialog('${mk}','${f.id}')">Details</button>`:`<button class="btn small" data-markpaid="${f.id}" onclick="markPaid('${mk}','${f.id}')">Mark paid</button><button class="btn small ghost" onclick="payDialog('${mk}','${f.id}')">Details</button><button class="btn small ghost" onclick="MSG.month='${mk}';prepare('${f.id}','payment')">Remind</button>`}</div></div>`}).join(''):`<p class="help" style="padding:10px 0">No one is billed for ${esc(monthLabel(mk))}. Set a monthly fee on an active family (Families → Edit).</p>`)+`</div>`;
+ h+=`<div class="listRow"><h3>Billing settings</h3><div class="row3"><div><label for="bill-cur">Currency symbol</label><input id="bill-cur" value="${esc(DB.billing.currency)}" maxlength="4"></div><div><label for="bill-due">Due on day of month</label><input id="bill-due" type="number" min="1" max="28" value="${DB.billing.dueDay}"></div><div><label for="bill-since">Track payments from</label><input id="bill-since" type="month" value="${esc(DB.billing.since)}" placeholder="YYYY-MM"></div></div><div class="btns" style="margin-top:12px"><button class="btn ghost" onclick="saveBilling()">Save billing settings</button></div><p class="help">Set “Track payments from” to the first month you want this app to follow. Earlier months are ignored, so families you already collected from never show as overdue.</p></div>`;
+ return h;
+}
+function viewMessages(){
+ const wk=weekLabel(); const targets=reportTargets(); const sent=targets.filter(f=>sentThisWeek(f.id,'report')).length;
+ let h=`<div class="sectionHead first"><h2>Messages</h2></div><p class="lede">Each button opens WhatsApp or your email app with the message already written and the parent’s number or address filled in. You read it, change it if you like, and press Send yourself. <b>Nothing is sent automatically.</b></p>`;
+ /* ready this week */
+ h+=`<div class="listRow" id="ready"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3>Ready this week</h3><span class="help" style="margin:0">Week of ${esc(wk)} · <b>${sent} of ${targets.length}</b> weekly reports sent</span></div>`;
+ if(!targets.length) h+=`<p class="help" style="padding:10px 0">No active family with children yet. Add one in Families.</p>`;
+ else {
+  const list=targets.slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
+  const pick=list.some(f=>f.id===UI.readyFam)?UI.readyFam:'';
+  h+=`<div class="picker"><label for="ready-fam">Family</label><select id="ready-fam" onchange="setReadyFam(this.value)" aria-label="Choose a family for this week’s report"><option value="">Choose a family…</option>${list.map(f=>{const kids=kidsOf(f.id).map(k=>k.name).filter(Boolean).join(', '); const mark=sentThisWeek(f.id,'report')?'✓ ':''; return `<option value="${esc(f.id)}" ${f.id===pick?'selected':''}>${esc(mark+f.name+(kids?' — '+kids:''))}</option>`;}).join('')}</select></div>`;
+  if(!pick) h+=`<div class="empty" id="readyHint"><p>Pick a family from the list above to see their weekly report and prepare it. A ✓ next to a name means that report is already marked as sent.</p></div>`;
+  else { const f=famById(pick); const s=sentThisWeek(f.id,'report'); const wa=canMsg(f,'whatsapp'), em=canMsg(f,'email'); const kids=kidsOf(f.id); const blank=!kids.some(k=>(k.did||'').trim()||(k.needs||'').trim());
+   let chip, act='';
+   if(s){ chip=`<span class="pill ok">Report sent ${esc(new Date(s.at).toLocaleDateString('en-US',{weekday:'short'}))} via ${s.channel==='whatsapp'?'WhatsApp':'email'}</span>`; act=`<button class="btn small ghost" onclick="undoSent('${s.id}')">Undo</button>`; }
+   else if(!wa.ok&&!em.ok){ chip=`<span class="pill err">Cannot message yet</span>`; act=`<button class="btn small ghost" onclick="editFamily('${f.id}')">Fix contact / consent</button>`; }
+   else { chip=`<span class="pill warn">Needs report</span>${blank?'<span class="pill mute">Tracker notes empty</span>':''}`; act=`<button class="btn small" data-prepare="${f.id}" onclick="prepare('${f.id}','report')">Prepare report</button>`; }
+   h+=`<div class="readyRow" data-ready="${f.id}"><div class="who2"><strong>${esc(f.name)}</strong><br><span style="color:var(--muted)">${kids.map(k=>esc(k.name)).join(', ')}${!s&&!wa.ok&&!em.ok?' · '+esc(wa.reason.indexOf('consent')>=0&&em.reason.indexOf('consent')>=0?'No consent given yet':(wa.reason)):''}</span></div>${chip}${act}</div>`; }
+ }
+ h+=`</div>`;
+ /* composer */
+ const fid=MSG.open&&famById(MSG.open)?MSG.open:''; if(!fid) MSG.open='';
+ h+=`<div class="listRow" id="composer"><h3>Write a message</h3><label for="msg-fam">Family</label><select id="msg-fam" onchange="pickMsgFamily(this.value)"><option value="">Choose a family…</option>${DB.families.map(f=>`<option value="${f.id}" ${f.id===fid?'selected':''}>${esc(f.name)}${f.status!=='active'?' ('+f.status+')':''}</option>`).join('')}</select>`;
+ if(fid){
+  const f=famById(fid), type=(MSG.type==='payment'&&!isOwner())?'report':MSG.type, k=msgKey(fid,type);
+  const text=MSG.text[k]!=null?MSG.text[k]:buildText(f,type), subj=MSG.subj[k]!=null?MSG.subj[k]:buildSubject(f,type);
+  const wa=canMsg(f,'whatsapp'), em=canMsg(f,'email');
+  h+=`<div class="tabs" role="tablist">${['report','reminder'].concat(isOwner()?['payment']:[]).map(t=>`<button role="tab" aria-selected="${type===t}" class="${type===t?'on':''}" data-type="${t}" onclick="pickMsgType('${t}')">${TYPE_LABEL[t]}</button>`).join('')}</div>`;
+  if(type==='payment'){ const mk=MSG.month||curPayMonth(); const st=payStatus(f,mk); h+=`<div class="row2"><div><label for="msg-month">Month</label><select id="msg-month" onchange="pickMsgMonth(this.value)">${[0,-1,-2,1].map(i=>shiftMonth(monthKey(new Date()),i)).sort().map(m=>`<option value="${m}" ${m===mk?'selected':''}>${esc(monthLabel(m))}</option>`).join('')}</select></div><div style="display:flex;align-items:flex-end;padding-bottom:8px">${payBadge(st,payRec(mk,f.id))}</div></div>${f.fee>0?'':'<p class="help">No monthly fee is set for this family, so the message does not mention an amount.</p>'}`; }
+  h+=`<label for="msg-subj">Email subject</label><input id="msg-subj" value="${esc(subj)}" oninput="readFromDom()">
+  <label for="msg-text">Message (edit freely before opening)</label><textarea id="msg-text" class="report" rows="12" oninput="readFromDom()">${esc(text)}</textarea>
+  <div class="btns" style="margin-top:6px"><button class="btn small ghost" onclick="resetMsg()">Reset text</button><button class="btn small ghost" onclick="copyMsg()">Copy text</button></div>
+  <div class="btns" style="margin-top:16px;align-items:flex-start">
+   <div class="sendCol"><button class="btn" id="btn-wa" ${wa.ok?'':'disabled'} onclick="openMsg('${fid}','whatsapp')">Open WhatsApp</button>${wa.ok?`<p class="help">To ${esc(f.phone)}</p>`:`<p class="why" data-why="whatsapp">${esc(wa.reason)}</p>`}</div>
+   <div class="sendCol"><button class="btn ghost" id="btn-em" ${em.ok?'':'disabled'} onclick="openMsg('${fid}','email')">Open email</button>${em.ok?`<p class="help">To ${esc(f.email)}</p>`:`<p class="why" data-why="email">${esc(em.reason)}</p>`}</div></div>`;
+  if(MSG.opened&&MSG.opened.fid===fid) h+=`<div class="sentBar" id="sentBar"><b>${MSG.opened.channel==='whatsapp'?'WhatsApp':'Your email app'} was opened with this ${esc(TYPE_LABEL[MSG.opened.type].toLowerCase())}.</b> After you press Send there, tap the button so the app remembers.<div class="btns" style="margin-top:10px"><button class="btn small" id="btn-sent" onclick="markSent()">Mark as sent</button><button class="btn small ghost" onclick="dismissOpened()">I did not send it</button></div></div>`;
+ }
+ h+=`</div>`;
+ const recent=DB.msgLog.slice(-8).reverse();
+ if(recent.length) h+=`<div class="listRow"><h3>Recently marked as sent</h3>${recent.map(m=>`<div class="sumRow"><span>${logLine(m)}</span><button class="btn small ghost" onclick="undoSent('${m.id}')">Undo</button></div>`).join('')}</div>`;
+ return h;
+}
+function trackerCard(s){ const c=attCounts(s.id,weekBounds()[0],weekBounds()[1]);
+ return `<div class="listRow" id="trkCard" data-student="${s.id}"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><h3>${esc(s.name)}</h3><span class="pill">${esc(fam(s.familyId).name)}</span>${readyBadge(s.id)}<b style="margin-left:auto;color:var(--forest)">${masteryAvg(s.id)}% mastery</b></div><div class="bar" style="margin:10px 0"><i style="width:${masteryAvg(s.id)}%"></i></div><p class="help">This week: ${c.p} present, ${c.a} absent, ${c.e} excused.</p><label for="did-${s.id}">What we worked on</label><textarea id="did-${s.id}" rows="2">${esc(s.did)}</textarea><label for="needs-${s.id}">What they need next</label><textarea id="needs-${s.id}" rows="2">${esc(s.needs)}</textarea>${DB.units.some(u=>u.lessons.some(l=>l.mastery&&s.id in l.mastery))?'<label>Lesson mastery</label>':''}${DB.units.map(u=>u.lessons.filter(l=>l.mastery&&s.id in l.mastery).map(l=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap"><span style="flex:1;min-width:140px;font-size:15px">${esc(l.title)}</span><input type="range" min="0" max="100" step="20" value="${l.mastery[s.id]}" style="width:130px;min-height:30px;padding:0" onchange="setMastery('${u.id}','${l.id}','${s.id}',this.value)" aria-label="Mastery for ${esc(l.title)}"><b>${l.mastery[s.id]}%</b></div>`).join('')).join('')}<button class="btn" style="margin-top:12px" onclick="saveTracker('${s.id}')">Save notes for ${esc(s.name.split(' ')[0])}</button></div>`; }
+function viewTracker(){
+ let h=`<div class="sectionHead first"><h2>Student Tracker</h2></div><p class="lede">Choose a student, then write what you worked on, what they need next, and lesson mastery. The weekly report in Messages is built from this page.</p>`;
+ if(!DB.students.length) return h+`<div class="empty">No children yet. Add a family with children first.</div>`;
+ const list=DB.students.slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
+ const pick=list.some(s=>s.id===UI.trkStu)?UI.trkStu:'';
+ h+=`<div class="picker" id="trkPick"><label for="trk-stu">Student</label><select id="trk-stu" onchange="setTrkStu(this.value)" aria-label="Choose a student"><option value="">Choose a student…</option>${list.map(s=>`<option value="${esc(s.id)}" ${s.id===pick?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>`;
+ if(!pick) return h+`<div class="empty" id="trkHint"><p>Pick a student from the list above. Only that child’s card will appear, so you can write their notes without scrolling past everyone else.</p></div>`;
+ return h+trackerCard(stu(pick));
+}
+function viewCurriculum(){
+ return `<div class="sectionHead first"><h2>Curriculum &amp; Canva links</h2><button class="btn gold" onclick="addUnit()">+ New unit</button></div><p class="lede">Works with any curriculum — Time4Learning, The Good and the Beautiful, IXL, KiwiCo, your own printables. Paste a Canva share link on any unit or lesson.</p>`+
+ (DB.units.length?'':`<div class="empty">No units yet. Add a unit, then lessons inside it.</div>`)+
+ DB.units.map(u=>`<div class="listRow"><h3>${esc(u.title)}</h3><label for="uc-${u.id}">Unit Canva link</label><div class="btns"><input id="uc-${u.id}" value="${esc(u.canva)}" placeholder="https://www.canva.com/design/…" style="flex:1;min-width:200px;width:auto"><button class="btn small" onclick="saveUnitCanva('${u.id}')">Save</button>${u.canva?`<a class="btn small gold" href="${esc(u.canva)}" target="_blank" rel="noopener">Open in Canva</a>`:''}</div>${u.lessons.map(l=>`<div class="btns" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><span style="flex:1;min-width:160px"><strong>${esc(l.title)}</strong></span><input id="lc-${l.id}" value="${esc(l.canva)}" placeholder="Canva link" style="flex:1;min-width:180px;width:auto"><button class="btn small ghost" onclick="saveLessonCanva('${u.id}','${l.id}')">Save link</button>${l.canva?`<a class="btn small gold" href="${esc(l.canva)}" target="_blank" rel="noopener">Open in Canva</a>`:''}</div>`).join('')}<button class="btn small" style="margin-top:12px" onclick="addLesson('${u.id}')">+ Add lesson</button></div>`).join('');
+}
+function viewSchedule(){
+ const days=['Mon','Tue','Wed','Thu','Fri']; if(DB.classes.some(c=>c.days.includes('Sat'))) days.push('Sat'); if(DB.classes.some(c=>c.days.includes('Sun'))) days.push('Sun');
+ return `<div class="sectionHead first"><h2>Our week at a glance</h2></div><p class="lede">Times are shown exactly as you typed them. If families live in different time zones, add the zone to the class time.</p><div class="sched">${days.map(d=>`<div class="day" style="--dc:${DAY_COLORS[d]}"><h4>${DAY_NAMES[d]}</h4>${DB.classes.filter(c=>c.days.includes(d)).map(c=>`<p style="margin:8px 0"><strong>${esc(c.time)}</strong><br>${esc(c.title)}<br><span style="color:var(--muted)">${esc(c.teacher)}</span></p>`).join('')||'<p style="color:var(--muted)">No classes</p>'}</div>`).join('')}</div>`;
+}
+function viewMyGroup(){
+ const ric=DB.students.filter(s=>DB.classes.some(c=>c.teacher==='Ricardo'&&c.studentIds.includes(s.id)));
+ let h=`<div class="sectionHead first"><h2>My Group — Ricardo’s Spanish students</h2></div><p class="lede">Progress by lesson and by mastery. Children move on when they are ready.</p>`;
+ if(!ric.length) return h+`<div class="empty">No children are assigned to a class taught by Ricardo yet.</div>`;
+ return h+`<div class="grid">${ric.map(s=>`<article class="card"><div class="body"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><div><h3>${esc(s.name)}</h3><span style="color:var(--muted)">${esc(fam(s.familyId).name)}${s.age?' · Age '+s.age:''}</span></div><b style="margin-left:auto;font-size:24px;color:var(--forest);font-family:var(--display);font-weight:500">${masteryAvg(s.id)}%</b></div><div class="bar" style="margin:12px 0"><i style="width:${masteryAvg(s.id)}%"></i></div>${masteryAvg(s.id)>=80?'<p>'+readyBadge(s.id)+'</p>':''}${DB.units.filter(u=>u.title.includes('Spanish')).map(u=>`<p style="margin:10px 0 2px"><strong>${esc(u.title)}</strong></p>`+u.lessons.map(l=>`<div style="display:flex;justify-content:space-between;font-size:15px;padding:3px 0"><span>${esc(l.title)}</span><span><strong>${(l.mastery&&l.mastery[s.id])||0}%</strong></span></div><div class="bar"><i style="width:${(l.mastery&&l.mastery[s.id])||0}%"></i></div>`).join('')).join('')}${s.needs?`<p style="margin-top:12px"><strong>Needs:</strong> ${esc(s.needs)}</p>`:''}</div></article>`).join('')}</div>`;
+}
+function viewReminders(){
+ const w=weekStartStr(new Date()), ck=DB.checks[w]||{};
+ return `<div class="sectionHead first"><h2>Reminders &amp; checklists</h2></div>
+ <div class="notice info"><b>Nothing here sends anything automatically.</b> These switches only show reminders inside the app. Every email and WhatsApp message is opened by you and sent by you.</div>
+ <div class="listRow"><h3>Reminders on Today</h3>${DB.automations.filter(a=>a.id!=='a2'||isOwner()).map(a=>`<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #F0EDE4"><div style="flex:1"><strong>${esc(a.name)}</strong><br><span style="color:var(--muted)">${esc(a.desc)}</span></div><label style="margin:0" class="sr-wrap"><input type="checkbox" ${a.on?'checked':''} onchange="toggleReminder('${a.id}',this.checked)" aria-label="${esc(a.name)}"></label></div>`).join('')}</div>
+ <div class="listRow"><h3>This week’s checklist</h3><p class="help">Week of ${esc(fmtDate(w))}. Ticks reset every Monday.</p>${CHECKLIST.filter(c=>c[0]!=='payments'||isOwner()).map(c=>`<label class="chk"><input type="checkbox" ${ck[c[0]]?'checked':''} onchange="toggleCheck('${c[0]}',this.checked)"> ${esc(c[1])}</label>`).join('')}</div>
+ <div class="notice green"><b>About Canva:</b> Canva creates the lessons; this app organizes them. Paste each share link in Curriculum &amp; Canva and it shows on Today. Canva does not send reports or track students.</div>
+ <div class="notice green"><b>Coming later (not built yet):</b> automatic email sending for parents who have agreed to it. Until then, everything is one tap away in Messages.</div>`;
+}
+function viewSettings(){
+ const modes=[['both','Supabase + this device','Every change saves to the shared house AND keeps a copy on this device. If the internet drops, you keep working.',true],['supabase','Supabase only','Everything lives in the shared cloud. Nothing is kept on this device (except your settings).'],['local','This device only','Data stays in this browser. The other person will not see your changes until you export a backup and they import it.']];
+ return `<div class="sectionHead first"><h2>Settings</h2><span class="pill">Project: Our Homemade House</span></div>
+ <p class="lede">One shared house in the cloud: Samantha adds a child, Ricardo sees it. Who is “viewing” (Samantha or Ricardo) is remembered on each device only, so you never overwrite each other’s view.</p>
+ <div class="listRow"><h3>1 · Connection — you are signed in</h3>
+ <p style="color:var(--muted)">Signing in connects this device to the shared house automatically. Only Samantha and Ricardo can get in.</p>
+ <label>Project URL</label><input value="${SB_URL}" readonly><label>Signed in as</label><input value="${esc(SESSION?SESSION.user.email:'')}" readonly>
+ <div id="sbStatusBox" class="statusBox ${syncState.kind==='ok'?'ok':syncState.kind==='err'?'err':syncState.kind==='busy'?'info':'warn'}">${esc(syncState.msg)}</div>
+ <div class="btns" style="margin-top:12px"><button class="btn" onclick="testConnection()">Test connection</button><button class="btn ghost" onclick="pushToSupabase(true)">Save to Supabase now</button><button class="btn ghost" onclick="pullFromSupabase(true)">Load from Supabase</button><button class="btn ghost" onclick="signOutNow()">Sign out</button></div></div>
+ <div class="listRow"><h3>2 · Where should data be saved?</h3><div class="modeGrid">${modes.map(m=>`<button class="modeCard ${SETTINGS.mode===m[0]?'on':''}" onclick="setMode('${m[0]}')" aria-pressed="${SETTINGS.mode===m[0]}"><h3>${m[1]}${m[3]?'<span class="rec">Recommended</span>':''}</h3><p>${m[2]}</p></button>`).join('')}</div>
+ <p style="color:var(--muted);margin-top:10px">Right now: <strong>${esc(modeLabel())}</strong>. The last save wins if you both edit at the exact same moment — tap “Load from Supabase” before a class to refresh.</p></div>
+ <div class="listRow"><h3>3 · Backup</h3><p style="color:var(--muted)">Download a file copy of everything whenever you like, or restore one.</p><div class="btns"><button class="btn ghost" onclick="exportData()">Export backup</button><label class="btn ghost" style="margin:0;text-transform:none;letter-spacing:.02em;font-size:16px;color:var(--forest);cursor:pointer">Import backup<input type="file" accept=".json" style="display:none" onchange="importData(event)"></label></div></div>
+ <div class="listRow"><h3>4 · Example data</h3><p style="color:var(--muted)">The house starts empty. You can load a few sample families to look around, and remove them again.</p><div class="btns"><button class="btn ghost" onclick="loadExample()" ${dbIsEmpty()?'':'disabled'}>Load example data</button><button class="btn ghost" onclick="removeExample()" ${hasExampleData()?'':'disabled'}>Remove example data</button></div>${dbIsEmpty()?'':'<p class="help">Loading is only available while the house is empty.</p>'}</div>`;
+}
+function render(){
+ flushOpenEditors();
+ enforceRole();
+ if(DB.view==='payments'&&!isOwner()) DB.view='today';
+ refreshOnboardTicks();
+ saveUI();
+ document.getElementById('whoBox').hidden=!isOwner();
+ document.getElementById('whoSam').className=DB.user==='Samantha'?'on':''; document.getElementById('whoRic').className=DB.user==='Ricardo'?'on':'';
+ document.getElementById('hello').textContent = DB.user==='Samantha' ? 'Welcome back, Samantha' : 'Welcome, Ricardo';
+ document.getElementById('helloSub').textContent = DB.user==='Samantha' ? 'Your families, classes and weekly updates, calmly in one place.' : 'Your Spanish group at a glance — progress by lesson and by mastery.';
+ const act=DB.families.filter(f=>f.status==='active').length;
+ document.getElementById('stats').innerHTML=`<div class="stat"><b>${act}</b><span>Active families</span></div><div class="stat"><b>${DB.students.length}</b><span>Children</span></div><div class="stat"><b>${DB.classes.length}</b><span>Classes</span></div><div class="stat"><b>${reportsDue()}</b><span>Reports to send</span></div>`;
+ const nav=document.getElementById('nav'); nav.innerHTML=VIEWS.filter(v=>v[0]!=='payments'||isOwner()).map(v=>`<button class="${DB.view===v[0]?'on':''}" data-view="${v[0]}" onclick="go('${v[0]}')" ${DB.view===v[0]?'aria-current="page"':''}>${esc(v[1])}</button>`).join('');
+ const on=nav.querySelector('.on'); if(on) nav.scrollLeft=Math.max(0,on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2);
+ renderSyncBar();
+ const el=document.getElementById('view'); const fn={today:viewToday,families:viewFamilies,classes:viewClasses,payments:(isOwner()?viewPayments:viewToday),messages:viewMessages,tracker:viewTracker,curriculum:viewCurriculum,schedule:viewSchedule,mygroup:viewMyGroup,reminders:viewReminders,settings:viewSettings}[DB.view]||viewToday;
+ el.innerHTML=fn();
+}
 
 /* ---------- sign-in (Supabase Auth) ---------- */
 const LINK_ERR=(function(){ const h=location.hash||''; const m=/error_description=([^&]+)/.exec(h); return /error=|error_code=/.test(h)?(m?decodeURIComponent(m[1].replace(/\+/g,' ')):'The link did not work.'):''; })();
@@ -522,7 +1221,7 @@ function needsPassword(s){ return ARRIVED_VIA_LINK || !(s.user.user_metadata && 
 function handleSession(event,session){
  SESSION=session||null;
  if(!session){
-   appEntered=false; remoteLoaded=false; clearTimeout(pushTimer);
+   appEntered=false; remoteLoaded=false; finLoaded=false; clearTimeout(pushTimer);
    authShow('authLogin');
    if(LINK_ERR && !el$('authLoginMsg').classList.contains('show')) authMsg('authLoginMsg','warn','That email link did not work or has expired. Please request a new one below.');
    return;
@@ -535,7 +1234,8 @@ function enterApp(session){
  document.body.classList.remove('locked');
  if(appEntered) return;
  appEntered=true;
- DB.user=nameFromSession(session);
+ DB.user=pickUser(session);
+ if(isOwner()){ const l=readFinLocal(); if(l) applyFin(DB,l); } else { stripFin(DB); DB.user='Ricardo'; }
  if(wantsLocal()) saveLocalOnly();
  if(SETTINGS.mode==='local') syncState={kind:'off',msg:'Saved on this device only.'}; else syncState={kind:'busy',msg:'Connecting to Supabase…'};
  render();
@@ -585,7 +1285,7 @@ async function signOutNow(){
  clearTimeout(pushTimer);
  try{ if(SESSION && remoteLoaded && wantsCloud() && !pushInFlight) await pushToSupabase(false); }catch(e){}
  try{ await SB.auth.signOut(); }catch(e){}
- SESSION=null; appEntered=false; remoteLoaded=false; ARRIVED_VIA_LINK=false;
+ SESSION=null; appEntered=false; remoteLoaded=false; finLoaded=false; finIssue=null; ARRIVED_VIA_LINK=false;
  el$('authPass').value=''; authMsg('authLoginMsg','');
  authShow('authLogin');
 }
