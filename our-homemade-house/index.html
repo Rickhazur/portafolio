@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>Our Homemade House</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --forest:#2F5A47;--forest2:#234434;--green:#3E7A5E;--cream:#FFF8EC;--paper:#FFFDF8;
+ --gold:#FFC94D;--gold2:#E8A91C;--coral:#E86A4A;--sky:#4E93C4;--berry:#9B6BAE;--pink:#D96C8A;--teal:#2A9D8F;
+ --sage:#DDEBDD;--ink:#22332A;--muted:#5F7267;--card:#fff;--line:#EADFC8;
+ --shadow:0 10px 28px rgba(47,90,71,.10);--shadow-sm:0 4px 14px rgba(47,90,71,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+ background-color:var(--cream);
+ background-image:radial-gradient(rgba(47,90,71,.055) 1.6px,transparent 1.7px),radial-gradient(rgba(232,169,28,.07) 1.6px,transparent 1.7px);
+ background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
+h1,h2,h3{font-family:'Fredoka',sans-serif;margin:0;font-weight:600}
+button,input,select,textarea{font:inherit}
+button,[role=button],select,summary,input:not([type=checkbox]){min-height:40px}
+a{color:var(--forest)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+
+
+/* ---------- sign-in gate ---------- */
+body.locked>header.top,body.locked>main.wrap{display:none}
+#authGate{display:none;position:fixed;inset:0;z-index:200;overflow:auto;padding:24px 16px;background-color:var(--cream);background-image:radial-gradient(rgba(47,90,71,.055) 1.6px,transparent 1.7px),radial-gradient(rgba(232,169,28,.07) 1.6px,transparent 1.7px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
+body.locked #authGate{display:grid;place-items:center}
+.authCard{width:min(440px,100%);background:#fff;border-radius:26px;box-shadow:var(--shadow);border:1.5px solid var(--line);overflow:hidden}
+.authTop{background:linear-gradient(125deg,var(--forest2),var(--forest) 55%,#47795F);color:#fff;padding:22px 24px 0;position:relative}
+.authTop .logo{width:52px;height:52px;border-radius:18px;margin-bottom:10px}
+.authTop h1{font-size:26px;line-height:1.1}
+.authTop p{margin:4px 0 16px;font-size:13px;font-weight:700;opacity:.92}
+.authBody{padding:8px 24px 24px}
+.authBody h2{font-size:21px;color:var(--forest);margin:14px 0 2px}
+.authBody p.hint{color:var(--muted);font-size:14px;line-height:1.5;margin:4px 0 6px}
+.authBody .btn{width:100%;margin-top:16px;min-height:44px}
+.authBody .btn.ghost{margin-top:10px}
+.authOr{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;font-weight:800;margin:18px 0 2px}
+.authOr:before,.authOr:after{content:"";flex:1;height:1.5px;background:var(--line)}
+.authMsg{margin-top:14px;display:none}
+.authMsg.show{display:block}
+.signedAs{font-size:12px;font-weight:800;opacity:.92}
+
+/* ---------- header ---------- */
+.top{background:linear-gradient(125deg,var(--forest2),var(--forest) 52%,#47795F);color:#fff;padding:18px 16px 0;position:sticky;top:0;z-index:20;box-shadow:0 6px 24px rgba(35,68,52,.35);overflow:hidden}
+.top:before{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,201,77,.16)}
+.top:after{content:"";position:absolute;left:38%;top:-120px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.07)}
+.toprow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.logo{width:58px;height:58px;border-radius:20px;background:var(--gold);display:grid;place-items:center;flex-shrink:0;border:3px solid rgba(255,255,255,.55);box-shadow:0 6px 14px rgba(0,0,0,.18);transform:rotate(-3deg)}
+.title h1{font-size:26px;line-height:1.05;letter-spacing:.01em}
+.title p{margin:3px 0 0;opacity:.92;font-size:13px;font-weight:700}
+.who{margin-left:auto;display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);padding:6px;border-radius:999px;border:1.5px solid rgba(255,255,255,.25)}
+.who button{border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;background:transparent;color:#fff;min-height:38px}
+.who button.on{background:var(--gold);color:#22332A;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.dataBtns{display:flex;gap:8px;flex-wrap:wrap}
+.dataBtns button,.dataBtns label{border:0;background:#fff;color:var(--forest);font-weight:800;border-radius:999px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.14)}
+.rainbow{height:7px;margin:14px -16px 0;background:linear-gradient(90deg,#E86A4A 0 20%,#FFC94D 20% 40%,#2A9D8F 40% 60%,#4E93C4 60% 80%,#9B6BAE 80% 100%);position:relative;z-index:1}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;max-width:1180px;margin:0 auto;scrollbar-width:none;position:relative;z-index:1}
+.nav::-webkit-scrollbar{display:none}
+.nav button{white-space:nowrap;border:0;border-radius:999px;padding:10px 16px;font-weight:800;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;border:1.5px solid rgba(255,255,255,.14)}
+.nav button.on{background:var(--gold);color:#22332A;border-color:var(--gold);box-shadow:0 4px 10px rgba(0,0,0,.18)}
+
+/* ---------- layout & hero ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:var(--paper);border-radius:26px;padding:20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;border:2px solid #fff;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -30px -46px auto;width:170px;height:170px;border-radius:50%;background:var(--sage);opacity:.55}
+.heroArt{flex-shrink:0;position:relative;z-index:1}
+.heroText{flex:1;min-width:230px;position:relative;z-index:1}
+.hero h2{font-size:29px;color:var(--forest);line-height:1.12}
+.heroText p{margin:6px 0 0;color:var(--muted);font-weight:600;max-width:52ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.stat{border-radius:18px;padding:12px 14px;text-align:center;min-width:94px;border:2px solid #fff;box-shadow:var(--shadow-sm)}
+.stat b{font-size:23px;display:block;font-family:'Fredoka',sans-serif;font-weight:600}
+.stat span{font-size:12px;font-weight:800}
+.stat.s1{background:#FDEBD2;color:#8A4B12}.stat.s2{background:#DDEBDD;color:var(--forest)}.stat.s3{background:#FBE3EC;color:#8C3355}.stat.s4{background:#DEEBF7;color:#24567D}
+.syncbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;background:#fff;border:1.5px dashed var(--gold2);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-sm);font-size:14px}
+.syncdot{width:12px;height:12px;border-radius:50%;flex-shrink:0;background:#B9C6BC}
+.syncdot.ok{background:#2E9E5B}.syncdot.busy{background:var(--gold2)}.syncdot.err{background:#D64541}.syncdot.off{background:#B9C6BC}
+.syncbar .grow{flex:1;min-width:200px}
+
+/* ---------- cards & content ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.card:hover{box-shadow:var(--shadow)}
+.cover{padding:18px;color:#fff;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;right:-24px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.20)}
+.cover:before{content:"";position:absolute;right:56px;bottom:-38px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.13)}
+.cover .subj{font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:900;opacity:.95;display:flex;align-items:center;gap:8px}
+.cover .subj .ic{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:16px;letter-spacing:0}
+.cover h3{font-size:23px;margin:8px 0 4px;position:relative;z-index:1}
+.cover .meta{position:relative;z-index:1;font-weight:700;font-size:14px;opacity:.95}
+.body{padding:18px}
+.body p{margin:8px 0;line-height:1.5}
+.kidtag{display:inline-flex;align-items:center;gap:6px;background:#FFF3D6;color:#8A5A00;font-weight:900;font-size:12px;padding:5px 10px;border-radius:999px;margin:2px 4px 2px 0;border:1px solid #F3DFA6}
+.pill{display:inline-block;background:var(--sage);color:var(--forest);font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;margin:2px}
+.starBadge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#FFE9A8,#FFD968);color:#7A5200;font-weight:900;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid #EBC95C}
+.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;background:var(--forest);color:#fff;box-shadow:0 3px 0 #1D3A2C}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.gold{background:var(--gold);color:#22332A;box-shadow:0 3px 0 #C78F14}
+.btn.gold:active{box-shadow:none}
+.btn.coral{background:var(--coral);color:#fff;box-shadow:0 3px 0 #B34A30}
+.btn.ghost{background:#fff;border:2px solid var(--forest);color:var(--forest);box-shadow:none}
+.btn.small{padding:8px 13px;font-size:13px}
+.btn.danger{background:#B42318;box-shadow:0 3px 0 #7E1710}
+.bar{height:12px;background:#EDF1E4;border-radius:99px;overflow:hidden;border:1px solid #E2E8D5}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px;transition:width .4s ease}
+label{font-weight:800;font-size:13px;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid #CBD5CB;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:3px solid rgba(62,122,94,.18)}
+dialog{border:0;border-radius:22px;padding:22px;width:min(560px,92vw);max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(28,43,36,.5)}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.sectionHead h2{color:var(--forest);font-size:24px}
+.lede{color:var(--muted);font-weight:600;line-height:1.55;max-width:75ch}
+.listRow{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;box-shadow:var(--shadow-sm)}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;flex-shrink:0;border:3px solid #fff;box-shadow:0 0 0 2px var(--line),0 4px 8px rgba(0,0,0,.10);font-family:'Fredoka',sans-serif}
+.sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
+.day{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow-sm);overflow:hidden;position:relative}
+.day:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--dc,var(--gold))}
+.day h4{margin:4px 0 8px;color:var(--forest);font-family:'Fredoka',sans-serif;font-weight:600}
+.notice{background:#FFF6D6;border:1.5px dashed var(--gold2);border-radius:16px;padding:14px 16px;margin-top:16px;line-height:1.55}
+textarea.report{white-space:pre-wrap;min-height:180px;background:#FFFEF9}
+.stepsBox{background:#F7FAF3;border:1.5px solid #E3EDDC;border-radius:14px;padding:12px 14px;white-space:pre-line;line-height:1.6;font-weight:600}
+.chipsRow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+
+/* ---------- settings ---------- */
+.modeGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.modeCard{border:2.5px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;background:#fff;text-align:left;width:100%}
+.modeCard h3{font-size:18px;margin:6px 0 4px}
+.modeCard p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;font-weight:600}
+.modeCard .mic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px}
+.modeCard.on{border-color:var(--forest);background:#F2F8F1;box-shadow:var(--shadow-sm)}
+.modeCard .rec{font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;background:var(--gold);color:#5C4300;border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:middle}
+pre.sql{background:#22332A;color:#D9F2DF;border-radius:14px;padding:14px;overflow-x:auto;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.stepNum{width:30px;height:30px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font-weight:900;flex-shrink:0;font-family:'Fredoka',sans-serif}
+.keyRow{display:flex;gap:8px;flex-wrap:wrap}
+.keyRow input{flex:1;min-width:220px}
+.statusBox{border-radius:14px;padding:13px 15px;font-weight:700;line-height:1.55;margin-top:12px}
+.statusBox.ok{background:#E5F4E8;border:1.5px solid #9ED3A8;color:#1E5B31}
+.statusBox.warn{background:#FFF3D6;border:1.5px solid #EBC95C;color:#6B4E00}
+.statusBox.err{background:#FDE8E6;border:1.5px solid #F0A49E;color:#7E231B}
+.statusBox.info{background:#E7F0F8;border:1.5px solid #A9C8E4;color:#24567D}
+
+@media(max-width:640px){
+ .title h1{font-size:21px}.who{margin-left:0}.hero h2{font-size:24px}
+ .heroArt{display:none}.grid{grid-template-columns:1fr}
+ .sched{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="toprow">
+    <div class="logo" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 22 24 7l18 15" stroke="#2F5A47" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21v19h24V21" stroke="#2F5A47" stroke-width="4" stroke-linejoin="round"/><path d="M20 40V29c0-2.2 1.8-4 4-4s4 1.8 4 4v11" fill="#2F5A47"/><circle cx="24" cy="17" r="2.6" fill="#E86A4A"/></svg>
+    </div>
+    <div class="title"><h1>Our Homemade House</h1><p>Learning at home — songs, stories, games &amp; Spanish, together</p></div>
+    <div class="who" role="group" aria-label="Who is using the app">
+      <span style="font-size:12px;font-weight:800;padding-left:6px">I am:</span>
+      <button id="whoSam" onclick="setUser('Samantha')">Samantha</button>
+      <button id="whoRic" onclick="setUser('Ricardo')">Ricardo</button>
+    </div>
+    <div class="dataBtns">
+      <button onclick="exportData()">Export backup</button>
+      <button onclick="signOutNow()" title="Sign out of this device">Sign out</button>
+      <label>Import backup <input type="file" accept=".json" style="display:none" onchange="importData(event)"></label>
+    </div>
+  </div>
+  <div class="rainbow" aria-hidden="true"></div>
+  <nav class="nav" id="nav" aria-label="Main sections"></nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="heroArt" aria-hidden="true">
+      <svg width="132" height="104" viewBox="0 0 132 104" fill="none">
+        <circle cx="112" cy="18" r="11" fill="#FFC94D"/><g stroke="#FFC94D" stroke-width="2.5" stroke-linecap="round"><path d="M112 1v4M112 31v4M95 18h4M125 18h4M100 6l3 3M121 27l3 3M124 6l-3 3M103 27l-3 3"/></g>
+        <path d="M14 44 46 18l32 26" stroke="#2F5A47" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 42v40h48V42" stroke="#2F5A47" stroke-width="4.5" stroke-linejoin="round" fill="#FFF3D6"/>
+        <path d="M38 82V64c0-4 3.6-7 8-7s8 3 8 7v18" fill="#E86A4A"/>
+        <rect x="27" y="50" width="9" height="9" rx="2" fill="#4E93C4"/><rect x="57" y="50" width="9" height="9" rx="2" fill="#4E93C4"/>
+        <path d="M6 84c10-6 18 4 28-1s16 4 26 0 18 3 28-1 20 3 30-2" stroke="#2A9D8F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M96 82V58" stroke="#2F5A47" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="96" cy="48" r="13" fill="#3E7A5E"/><circle cx="86" cy="55" r="8" fill="#5E9C7C"/><circle cx="107" cy="55" r="8" fill="#5E9C7C"/>
+        <circle cx="96" cy="44" r="3" fill="#E86A4A"/><circle cx="89" cy="51" r="2.4" fill="#FFC94D"/><circle cx="103" cy="51" r="2.4" fill="#D96C8A"/>
+      </svg>
+    </div>
+    <div class="heroText"><h2 id="hello">Welcome!</h2><p id="helloSub">Your flexible, mastery-based day — no grades, no due dates, just real progress.</p></div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="syncbar" id="syncbar" role="status"></div>
+
+  <div id="view"></div>
+</main>
+
+
+<div id="authGate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="authCard">
+    <div class="authTop">
+      <div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" fill="none"><path d="M6 22 24 7l18 15" stroke="#2F5A47" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21v19h24V21" stroke="#2F5A47" stroke-width="4" stroke-linejoin="round"/></svg></div>
+      <h1>Our Homemade House</h1><p>Learning at home — songs, stories, games &amp; Spanish, together</p>
+      <div class="rainbow" aria-hidden="true" style="margin:0 -24px"></div>
+    </div>
+    <div class="authBody">
+      <!-- loading -->
+      <div id="authLoading"><h2 id="authTitle">One moment…</h2><p class="hint">Checking your sign-in.</p></div>
+      <!-- sign in -->
+      <form id="authLogin" style="display:none" onsubmit="return doPasswordLogin(event)" novalidate>
+        <h2>Sign in</h2><p class="hint">This house is private. Please sign in to continue.</p>
+        <label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="username" inputmode="email" required>
+        <label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password">
+        <button class="btn" type="submit" id="authLoginBtn">Sign in</button>
+        <div class="authOr">or</div>
+        <button class="btn ghost" type="button" id="authLinkBtn" onclick="sendMagicLink()">First time or forgot your password? Email me a link</button>
+        <div id="authLoginMsg" class="statusBox authMsg" role="status" aria-live="polite"></div>
+      </form>
+      <!-- create password -->
+      <form id="authPw" style="display:none" onsubmit="return doSetPassword(event)" novalidate>
+        <h2>Create your password</h2><p class="hint">Choose a password you will remember — at least 8 characters. You need this step before you can go in.</p>
+        <label for="pwNew">New password</label><input id="pwNew" type="password" autocomplete="new-password" minlength="8">
+        <label for="pwNew2">Confirm password</label><input id="pwNew2" type="password" autocomplete="new-password" minlength="8">
+        <button class="btn gold" type="submit" id="pwBtn">Save password &amp; continue</button>
+        <button class="btn ghost" type="button" onclick="signOutNow()">Cancel and sign out</button>
+        <div id="authPwMsg" class="statusBox authMsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg"><div id="dlgContent"></div></dialog>
+<div id="toast" style="display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2F5A47;color:#fff;padding:14px 20px;border-radius:999px;font-weight:800;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script>
+const KEY='ohh_crm_v2';
+const SETTINGS_KEY='ohh_settings_v1';
+const SB_URL='https://snqgzwygtlctbpxzmzns.supabase.co';
+const SB_TABLE='crm_state';
+const SB_ROW_ID='main';
+const SB_KEY='sb_publishable_Ct2o8eu-hSrxOeEavFobUQ_NniT-fAe'; /* publishable key: public by design, safe in the page. Access is protected by sign-in + database rules. */
+const PAGE_URL='https://rickhazur.github.io/portafolio/our-homemade-house/';
+const SUBJECT_STYLE={Spanish:{c:'linear-gradient(120deg,#C94F2E,#E8933A)',icon:'🇪🇸'},Math:{c:'linear-gradient(120deg,#B8860B,#F2C14E)',icon:'🔢'},Reading:{c:'linear-gradient(120deg,#7C4D8C,#9B6BAE)',icon:'📚'},Language:{c:'linear-gradient(120deg,#8A5FA3,#B07CC6)',icon:'✏️'},Science:{c:'linear-gradient(120deg,#1F7A6D,#2AA198)',icon:'🔬'},STEM:{c:'linear-gradient(120deg,#1F7A6D,#3E9BC4)',icon:'🧪'},Art:{c:'linear-gradient(120deg,#C4507E,#E8935A)',icon:'🎨'},'Social Studies':{c:'linear-gradient(120deg,#2F6F9E,#4A90C4)',icon:'🌎'},Other:{c:'linear-gradient(120deg,#3E6B57,#5A8A73)',icon:'🌿'}};
+const AV=['#2F5A47','#C96A2B','#7C4D8C','#1F7A6D','#2F6F9E','#B8860B'];
+const DAY_COLORS={Mon:'#E86A4A',Tue:'#E8A91C',Wed:'#2A9D8F',Thu:'#4E93C4',Fri:'#9B6BAE'};
+function loadSettings(){
+ try{const s=JSON.parse(localStorage.getItem(SETTINGS_KEY)); if(s&&typeof s==='object'){
+   return {mode:['local','supabase','both'].includes(s.mode)?s.mode:'both'};
+ }}catch(e){}
+ return {mode:'both'};
+}
+let SETTINGS=loadSettings();
+let syncState={kind:'off', msg:'Local only on this device.'};
+let pushTimer=null, pushInFlight=false, applyingRemote=false, remoteLoaded=false;
+let SESSION=null, SB=null, appEntered=false;
+
+function persistSettings(){ try{localStorage.setItem(SETTINGS_KEY, JSON.stringify(SETTINGS))}catch(e){} }
+function wantsLocal(){return SETTINGS.mode==='local'||SETTINGS.mode==='both'}
+function wantsCloud(){return SETTINGS.mode==='supabase'||SETTINGS.mode==='both'}
+function cloudReady(){return wantsCloud() && !!SESSION}
+function modeLabel(){return SETTINGS.mode==='both'?'Supabase + this device':SETTINGS.mode==='supabase'?'Supabase only':'This device only'}
+
+function seed(){return {
+ user:'Samantha', view:'today',
+ families:[{id:'f1',name:'Binnie Family',parent:'Samantha Binnie',email:'',phone:''},{id:'f2',name:'Garcia Family',parent:'Maria Garcia',email:'',phone:''},{id:'f3',name:'Johnson Family',parent:'Emily Johnson',email:'',phone:''}],
+ students:[
+  {id:'s1',name:'Henna',age:6,familyId:'f1',color:0,needs:'Keep sessions playful and short. Ready for more sight words.',did:'Finished G&B Math Lesson 12, read “The Little Seed” aloud.'},
+  {id:'s2',name:'Micah',age:9,familyId:'f1',color:1,needs:'Needs more practice with multiplication facts 6–8.',did:'Time4Learning fractions intro, IXL practice 20 min.'},
+  {id:'s3',name:'Sofia Garcia',age:8,familyId:'f2',color:2,needs:'Practice listening — replay audio once before answering.',did:'Spanish Lesson 4: Greetings — can introduce herself confidently.'},
+  {id:'s4',name:'Diego Garcia',age:11,familyId:'f2',color:3,needs:'Ready for past tense. Challenge with short dialogues.',did:'Spanish Lesson 7: My Family — described 5 family members.'},
+  {id:'s5',name:'Emma Johnson',age:7,familyId:'f3',color:4,needs:'Build confidence speaking — lots of praise and games.',did:'Spanish Lesson 2: Colors — named 10 colors.'}],
+ classes:[
+  {id:'c1',title:'Morning Reading & Language',subject:'Reading',teacher:'Samantha',days:['Mon','Tue','Wed','Thu','Fri'],time:'9:30 AM',studentIds:['s1','s2'],topic:'The Good and the Beautiful — Reading fluency & narration',materials:'G&B reader, notebook, pencils',canva:'',steps:'1. Silent reading (10 min)\n2. Read aloud together\n3. Narrate back in own words\n4. Copywork — one beautiful sentence'},
+  {id:'c2',title:'Math Together',subject:'Math',teacher:'Samantha',days:['Mon','Wed','Fri'],time:'11:00 AM',studentIds:['s1','s2'],topic:'G&B Math — 3 lessons per week, move on when mastered',materials:'G&B Math, counters, whiteboard',canva:'',steps:'1. Warm-up facts (5 min)\n2. New lesson together\n3. Independent practice\n4. IXL practice if energy allows'},
+  {id:'c3',title:'Spanish with Ricardo — Beginners',subject:'Spanish',teacher:'Ricardo',days:['Mon','Wed'],time:'1:00 PM',studentIds:['s3','s5'],topic:'Unit 1: Greetings, Colors & Numbers',materials:'Canva slides, flashcards, notebook',canva:'',steps:'1. Warm-up song & greeting chain\n2. Canva slides — new phrases\n3. Pair practice dialogues\n4. Game: color hunt / number bingo\n5. Exit phrase — each child says one sentence'},
+  {id:'c4',title:'Spanish with Ricardo — Intermediate',subject:'Spanish',teacher:'Ricardo',days:['Tue','Thu'],time:'2:15 PM',studentIds:['s4'],topic:'Unit 2: My Family & My Day',materials:'Canva slides, family photos, worksheet',canva:'',steps:'1. Review last lesson\n2. Canva slides — family vocabulary\n3. Describe a photo in Spanish\n4. Short dialogue role-play'}],
+ units:[
+  {id:'u1',title:'Spanish Unit 1 — Hola! Greetings, Colors & Numbers',canva:'',lessons:[{id:'l1',title:'Lesson 1: Hola — Greetings',canva:'',mastery:{s3:100,s5:100,s4:100}},{id:'l2',title:'Lesson 2: Colors',canva:'',mastery:{s3:100,s5:80,s4:100}},{id:'l3',title:'Lesson 3: Numbers 1–20',canva:'',mastery:{s3:80,s5:40,s4:100}},{id:'l4',title:'Lesson 4: Introducing Myself',canva:'',mastery:{s3:60,s5:0,s4:80}}]},
+  {id:'u2',title:'Spanish Unit 2 — My Family & My Day',canva:'',lessons:[{id:'l5',title:'Lesson 5: Family Members',canva:'',mastery:{s4:80,s3:0,s5:0}},{id:'l6',title:'Lesson 6: My Daily Routine',canva:'',mastery:{s4:40,s3:0,s5:0}},{id:'l7',title:'Lesson 7: Describing My Family',canva:'',mastery:{s4:60,s3:0,s5:0}}]},
+  {id:'u3',title:'Nature Study — Botany & Garden (Seasonal)',canva:'',lessons:[{id:'l8',title:'Seeds & How They Grow',canva:'',mastery:{s1:100,s2:100}},{id:'l9',title:'Parts of a Plant',canva:'',mastery:{s1:80,s2:60}}]}],
+ logs:[{id:'lg1',studentId:'s3',date:'This week',text:'Completed Lesson 4 practice, played greeting bingo, helped Emma with colors.'},{id:'lg2',studentId:'s1',date:'This week',text:'Read aloud with confidence, planted bean seeds for botany.'}],
+ automations:[{id:'a1',name:'Weekly Family Reports',desc:'A fresh report is ready for every family each week — generated Fridays at 4:00 p.m. from the tracker.',on:true},{id:'a2',name:'Today Guide',desc:'Every morning, Today shows exactly what to teach in each class, with steps, materials and Canva slides.',on:true},{id:'a3',name:'Mastery Nudges',desc:'When a student reaches 80%+ on a lesson, the tracker flags them as ready for the next lesson.',on:true},{id:'a4',name:'Cloud Sync & Backup',desc:'Changes save to Supabase (and to this device, if you chose “Both”) so Samantha and Ricardo always see the same children, classes and progress.',on:true}],
+ reports:{}
+}}
+
+function sanitizeDB(d){
+ const daysOk=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ const sidOk=s=>String(s||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40)||('id'+Math.random().toString(36).slice(2,9));
+ const str=s=>String(s==null?'':s).slice(0,2000);
+ const url=s=>{s=String(s||'').trim(); return /^https:\/\//i.test(s)?s.slice(0,500):''};
+ const num=n=>{n=+n; return isFinite(n)?Math.max(0,Math.min(100,n)):0};
+ if(!d||typeof d!=='object') return seed();
+ d.user=d.user==='Ricardo'?'Ricardo':'Samantha'; d.view=String(d.view||'today');
+ d.families=(Array.isArray(d.families)?d.families:[]).map(f=>({id:sidOk(f.id),name:str(f.name),parent:str(f.parent),email:str(f.email),phone:str(f.phone)}));
+ d.students=(Array.isArray(d.students)?d.students:[]).map(s=>({id:sidOk(s.id),name:str(s.name),age:Math.max(0,Math.min(99,+s.age||0)),familyId:sidOk(s.familyId),color:Math.abs(+s.color||0)%6,needs:str(s.needs),did:str(s.did)}));
+ d.classes=(Array.isArray(d.classes)?d.classes:[]).map(c=>({id:sidOk(c.id),title:str(c.title),subject:str(c.subject),teacher:c.teacher==='Ricardo'?'Ricardo':'Samantha',days:(Array.isArray(c.days)?c.days:[]).filter(x=>daysOk.includes(x)),time:str(c.time),studentIds:(Array.isArray(c.studentIds)?c.studentIds:[]).map(sidOk),topic:str(c.topic),materials:str(c.materials),canva:url(c.canva),steps:str(c.steps)}));
+ d.units=(Array.isArray(d.units)?d.units:[]).map(u=>({id:sidOk(u.id),title:str(u.title),canva:url(u.canva),lessons:(Array.isArray(u.lessons)?u.lessons:[]).map(l=>{const m={}; if(l.mastery&&typeof l.mastery==='object') Object.keys(l.mastery).forEach(k=>m[sidOk(k)]=num(l.mastery[k])); return {id:sidOk(l.id),title:str(l.title),canva:url(l.canva),mastery:m}})}));
+ d.logs=(Array.isArray(d.logs)?d.logs:[]).map(l=>({id:sidOk(l.id),studentId:sidOk(l.studentId),date:str(l.date),text:str(l.text)})); d.automations=(Array.isArray(d.automations)&&d.automations.length?d.automations:seed().automations).map(a=>({id:sidOk(a.id),name:str(a.name),desc:str(a.desc),on:!!a.on})); d.reports=d.reports&&typeof d.reports==='object'?d.reports:{};
+ return d;
+}
+let DB; try{DB=sanitizeDB(JSON.parse(localStorage.getItem(KEY))||seed())}catch(e){DB=seed()}
+
+/* ---------- saving: local, Supabase, or both ---------- */
+function saveLocalOnly(){ try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){} }
+function save(){
+ if(wantsLocal()) saveLocalOnly();
+ if(applyingRemote) return;
+ if(wantsCloud()){
+   if(!SESSION){ setSync('off','You are signed out. Changes are '+(wantsLocal()?'saved on this device only.':'NOT being saved anywhere.')); return; }
+   if(!remoteLoaded){ setSync('warn','Waiting to load the shared house first, so nothing gets overwritten. '+(wantsLocal()?'Changes are safe on this device.':'')); return; }
+   setSync('busy','Saving to Supabase…');
+   clearTimeout(pushTimer); pushTimer=setTimeout(()=>pushToSupabase(false),900);
+ } else {
+   setSync('off','Saved on this device only.');
+ }
+}
+function setSync(kind,msg){ syncState={kind:kind,msg:msg}; renderSyncBar(); const box=document.getElementById('sbStatusBox'); if(box){box.className='statusBox '+(kind==='ok'?'ok':kind==='err'?'err':kind==='busy'?'info':'warn'); box.innerHTML=esc(msg);} }
+function sbErrorText(err){
+ if(!err) return 'unknown error';
+ const code=String(err.code||''), st=err.status||0, msg=String(err.message||'');
+ if(st===401||st===403||code==='42501'||/row-level security|JWT/i.test(msg)) return 'this account is not allowed to use the shared house (or your sign-in expired). Sign out and sign in again. '+msg;
+ if(st===404||code==='42P01'||code==='PGRST205') return 'the crm_state table was not found. '+msg;
+ return (st?'HTTP '+st+'. ':'')+msg;
+}
+async function pushToSupabase(manual){
+ if(!cloudReady()){ if(manual) toast('Sign in first.'); return false; }
+ if(!remoteLoaded){ if(manual) toast('Load from Supabase first, so nothing gets overwritten.'); return false; }
+ if(pushInFlight){ return false; }
+ pushInFlight=true; setSync('busy','Saving to Supabase…');
+ try{
+   const {error}=await SB.from(SB_TABLE).upsert({id:SB_ROW_ID, data:DB, updated_at:new Date().toISOString()},{onConflict:'id'});
+   if(error) throw error;
+   setSync('ok','✓ Saved to Supabase at '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+(wantsLocal()?' — and kept on this device too.':''));
+   if(manual) toast('Saved to Supabase ✓');
+   return true;
+ }catch(err){
+   setSync('err','Could not save to Supabase: '+sbErrorText(err)+(wantsLocal()?' Your changes are safe on this device and will be there when you come back.':''));
+   if(manual) toast('Supabase save failed — see the bar at the top.');
+   return false;
+ } finally { pushInFlight=false; }
+}
+async function pullFromSupabase(manual){
+ if(!cloudReady()){ if(manual) toast('Sign in first.'); return false; }
+ setSync('busy','Loading the shared house from Supabase…');
+ try{
+   const {data:rows,error}=await SB.from(SB_TABLE).select('data,updated_at').eq('id',SB_ROW_ID).limit(1);
+   if(error) throw error;
+   if(!rows||!rows.length || !rows[0].data || !Object.keys(rows[0].data).length){
+     remoteLoaded=true;
+     setSync('warn','Supabase is connected, but the shared house is still empty. Saving your current data up there now…');
+     return await pushToSupabase(manual);
+   }
+   const keepView=DB.view, keepUser=DB.user;
+   applyingRemote=true;
+   DB=sanitizeDB(rows[0].data); DB.view=keepView; DB.user=keepUser;
+   if(wantsLocal()) saveLocalOnly();
+   applyingRemote=false;
+   remoteLoaded=true;
+   setSync('ok','✓ Loaded from Supabase — you and Samantha are looking at the same house.'+(rows[0].updated_at?' Last shared save: '+new Date(rows[0].updated_at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':''));
+   render();
+   if(manual) toast('Loaded from Supabase ✓');
+   return true;
+ }catch(err){
+   applyingRemote=false;
+   setSync('err','Could not load from Supabase: '+sbErrorText(err)+(wantsLocal()?' You are seeing the copy on this device.':''));
+   if(manual) toast('Supabase load failed — see the bar at the top.');
+   return false;
+ }
+}
+async function testConnection(){
+ if(!SESSION){ toast('Sign in first.'); return; }
+ setSync('busy','Testing the Supabase connection…');
+ try{
+   const {error}=await SB.from(SB_TABLE).select('id').limit(1);
+   if(!error){ setSync('ok','✓ Connected! Supabase answered and you are signed in as '+SESSION.user.email+'.'); toast('Connected to Supabase ✓'); }
+   else { setSync('err','Not connected yet: '+sbErrorText(error)); }
+ }catch(err){ setSync('err','Could not reach Supabase from this browser: '+err.message); }
+}
+function renderSyncBar(){
+ const bar=document.getElementById('syncbar'); if(!bar) return;
+ const dotCls=syncState.kind==='ok'?'ok':syncState.kind==='busy'?'busy':syncState.kind==='err'?'err':'off';
+ bar.innerHTML='<span class="syncdot '+dotCls+'" aria-hidden="true"></span><div class="grow"><strong>Saving to: '+esc(modeLabel())+'</strong> — '+esc(syncState.msg)+'</div>'+(DB.view!=='settings'?'<button class="btn small gold" onclick="go(\'settings\')">Connection settings</button>':'<button class="btn small ghost" onclick="pullFromSupabase(true)">Reload from Supabase</button>');
+}
+function setMode(m){
+ SETTINGS.mode=m; persistSettings();
+ if(wantsLocal()) saveLocalOnly();
+ save(); render();
+ toast(m==='both'?'Saving to Supabase AND this device.':m==='supabase'?'Saving to Supabase only.':'Saving on this device only.');
+ if(cloudReady()) pullFromSupabase(false);
+}
+
+function fam(id){return DB.families.find(f=>f.id===id)||{name:''}} function stu(id){return DB.students.find(s=>s.id===id)}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function setUser(u){DB.user=u;save();render()}
+const VIEWS=[['today','☀️ Today'],['classes','📚 Classes'],['mygroup','🇪🇸 My Group — Ricardo'],['tracker','🌱 Student Tracker'],['curriculum','🗂️ Curriculum & Canva'],['schedule','🗓️ Schedule'],['reports','💌 Family Reports'],['auto','⚡ Automations'],['settings','☁️ Settings & Supabase']];
+function go(v){DB.view=v;save();render();window.scrollTo({top:0})}
+function masteryAvg(sid){let t=0,n=0;DB.units.forEach(u=>u.lessons.forEach(l=>{if(l.mastery&&sid in l.mastery){t+=l.mastery[sid];n++}}));return n?Math.round(t/n):0}
+function readyBadge(sid){return masteryAvg(sid)>=80?'<span class="starBadge">⭐ Ready for the next adventure</span>':''}
+function reportText(f){
+ const kids=DB.students.filter(s=>s.familyId===f.id); if(!kids.length) return 'No students linked to this family yet.';
+ let lines=[`🌿 Weekly Update — ${f.name}`,'Week of '+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),''];
+ kids.forEach(k=>{lines.push(`✨ ${k.name} (age ${k.age}) — Overall mastery: ${masteryAvg(k.id)}%`);lines.push(`What we did: ${k.did||'—'}`);lines.push(`What's next / what they need: ${k.needs||'—'}`);lines.push('Lesson progress:');DB.units.forEach(u=>u.lessons.forEach(l=>{if(l.mastery&&k.id in l.mastery&&l.mastery[k.id]>0)lines.push(`  • ${l.title} — ${l.mastery[k.id]}%`)}));lines.push('')});
+ lines.push('Thank you for learning with Our Homemade House! 🏠'); return lines.join('\n')}
+
+function render(){
+ document.getElementById('whoSam').className=DB.user==='Samantha'?'on':''; document.getElementById('whoRic').className=DB.user==='Ricardo'?'on':'';
+ document.getElementById('hello').textContent = DB.user==='Samantha' ? 'Welcome back, Samantha!' : '¡Bienvenido, Ricardo!';
+ document.getElementById('helloSub').textContent = DB.user==='Samantha' ? 'A gentle, mastery-based day at home: read, build, sing, play — then log what you actually did, your way.' : 'Your Spanish group at a glance — songs, games and real talking. Progress by lesson and by mastery, no grades, no due dates.';
+ const hrs=(DB.classes.length*0.5+DB.students.length*0.4).toFixed(1);
+ document.getElementById('stats').innerHTML=`<div class="stat s1"><b>${DB.classes.length}</b><span>Classes</span></div><div class="stat s2"><b>${DB.students.length}</b><span>Children</span></div><div class="stat s3"><b>${DB.families.length}</b><span>Families</span></div><div class="stat s4"><b>~${hrs}h</b><span>Est. saved / wk*</span></div>`;
+ document.getElementById('nav').innerHTML=VIEWS.map(v=>`<button class="${DB.view===v[0]?'on':''}" onclick="go('${v[0]}')">${v[1]}</button>`).join('');
+ renderSyncBar();
+ const el=document.getElementById('view'); const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()];
+ if(DB.view==='today'){
+   let list=DB.classes.filter(c=>c.days.includes(day)&&c.teacher===DB.user); if(!list.length) list=DB.classes.filter(c=>c.teacher===DB.user);
+   el.innerHTML=`<div class="sectionHead"><h2>☀️ Today — ${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}</h2><span class="pill">Showing ${DB.user}'s classes</span></div>
+   <p class="lede">Your teaching guide for today. (*Time saved is a rough estimate, not measured.) Open the Canva slides, sing, play, follow the steps — then log what you actually did in the Tracker.</p>
+   <div class="grid">${list.map(c=>{const st=SUBJECT_STYLE[c.subject]||SUBJECT_STYLE.Other;return `<article class="card"><div class="cover" style="background:${st.c}"><div class="subj"><span class="ic">${st.icon}</span> ${esc(c.subject)} • ${esc(c.time)} • ${esc(c.days.join(', '))}</div><h3>${esc(c.title)}</h3><div class="meta">With ${esc(c.teacher)}</div></div><div class="body"><p><strong>📌 Teach today:</strong> ${esc(c.topic)}</p><p><strong>🎒 Materials:</strong> ${esc(c.materials)}</p><div class="chipsRow">${c.studentIds.map(id=>`<span class="kidtag">🧒 ${esc((stu(id)||{}).name||'')}</span>`).join('')}</div><p style="margin-bottom:6px"><strong>Our path today:</strong></p><div class="stepsBox">${esc(c.steps)}</div><div style="margin-top:14px">${c.canva?`<a href="${esc(c.canva)}" target="_blank" rel="noopener"><button class="btn gold">🎨 Open in Canva</button></a>`:`<button class="btn ghost" onclick="editClass('${c.id}')">+ Add Canva link</button>`}</div></div></article>`}).join('')}</div>`;
+ }
+ if(DB.view==='classes'){
+   el.innerHTML=`<div class="sectionHead"><h2>📚 Class Organizer</h2><div><button class="btn gold" onclick="editClass()">+ New Class</button> <button class="btn" onclick="editStudent()">+ New Student</button></div></div>
+   <div class="grid">${DB.classes.map(c=>{const st=SUBJECT_STYLE[c.subject]||SUBJECT_STYLE.Other;return `<article class="card"><div class="cover" style="background:${st.c}"><div class="subj"><span class="ic">${st.icon}</span> ${esc(c.subject)}</div><h3>${esc(c.title)}</h3><div class="meta">${esc(c.teacher)} • ${esc(c.time)} • ${esc(c.days.join(', '))}</div></div><div class="body"><p>${esc(c.topic)}</p><p>${c.studentIds.map(id=>`<span class="pill">${esc((stu(id)||{}).name||'')}</span>`).join('')}</p><button class="btn small ghost" onclick="editClass('${c.id}')">Edit</button> <button class="btn small danger" onclick="delClass('${c.id}')">Delete</button></div></article>`}).join('')}</div>
+   <div class="sectionHead"><h2>🧒 Our Children</h2></div>${DB.students.map(s=>`<div class="listRow" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${esc(s.name[0])}</div><div style="flex:1;min-width:180px"><strong>${esc(s.name)}</strong>, ${s.age} — ${esc(fam(s.familyId).name)}<br><span style="color:var(--muted)">${esc(s.needs)}</span></div>${readyBadge(s.id)}<button class="btn small ghost" onclick="editStudent('${s.id}')">Edit</button><button class="btn small danger" onclick="delStudent('${s.id}')">Delete</button></div>`).join('')}`;
+ }
+ if(DB.view==='mygroup'){
+   const ric=DB.students.filter(s=>DB.classes.some(c=>c.teacher==='Ricardo'&&c.studentIds.includes(s.id)));
+   el.innerHTML=`<div class="sectionHead"><h2>🇪🇸 My Group — Ricardo's Spanish Students</h2></div><p class="lede">Progress by lesson and by mastery. No grades, no due dates — children move on when they're ready, with songs, games and lots of talking.</p>
+   <div class="grid">${ric.map(s=>`<article class="card"><div class="body"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${esc(s.name[0])}</div><div><h3>${esc(s.name)}</h3><span style="color:var(--muted)">${esc(fam(s.familyId).name)} • Age ${s.age}</span></div><b style="margin-left:auto;font-size:22px;color:var(--forest);font-family:'Fredoka',sans-serif">${masteryAvg(s.id)}%</b></div><div class="bar" style="margin:12px 0"><i style="width:${masteryAvg(s.id)}%"></i></div>${masteryAvg(s.id)>=80?'<p>'+readyBadge(s.id)+'</p>':''}${DB.units.filter(u=>u.title.includes('Spanish')).map(u=>`<p style="margin:10px 0 2px"><strong>${esc(u.title)}</strong></p>`+u.lessons.map(l=>`<div style="display:flex;justify-content:space-between;font-size:14px;padding:3px 0"><span>${esc(l.title)}</span><span><strong>${(l.mastery&&l.mastery[s.id])||0}%</strong></span></div><div class="bar"><i style="width:${(l.mastery&&l.mastery[s.id])||0}%"></i></div>`).join('')).join('')}<p style="margin-top:12px"><strong>Needs:</strong> ${esc(s.needs)}</p></div></article>`).join('')}</div>`;
+ }
+ if(DB.view==='tracker'){
+   el.innerHTML=`<div class="sectionHead"><h2>🌱 Student Tracker — watch them grow</h2></div><p class="lede">Per child: what they did, how they're growing lesson by lesson, and what they need next. This feeds the weekly family reports automatically.</p>`+
+   DB.students.map(s=>`<div class="listRow"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${esc(s.name[0])}</div><h3>${esc(s.name)}</h3><span class="pill">${esc(fam(s.familyId).name)}</span>${readyBadge(s.id)}<b style="margin-left:auto;color:var(--forest)">${masteryAvg(s.id)}% mastery</b></div><div class="bar" style="margin:10px 0"><i style="width:${masteryAvg(s.id)}%"></i></div><label>What they did</label><textarea id="did-${s.id}" rows="2">${esc(s.did)}</textarea><label>What they need next</label><textarea id="needs-${s.id}" rows="2">${esc(s.needs)}</textarea><label>Update lesson mastery</label>${DB.units.map(u=>u.lessons.filter(l=>l.mastery&&s.id in l.mastery).map(l=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap"><span style="flex:1;min-width:140px;font-size:14px">${esc(l.title)}</span><input type="range" min="0" max="100" step="20" value="${l.mastery[s.id]}" style="width:130px" onchange="setMastery('${u.id}','${l.id}','${s.id}',this.value)" aria-label="Mastery for ${esc(l.title)}"><b>${l.mastery[s.id]}%</b></div>`).join('')).join('')}<button class="btn" style="margin-top:10px" onclick="saveTracker('${s.id}')">Save tracker for ${esc(s.name.split(' ')[0])}</button></div>`).join('');
+ }
+ if(DB.view==='curriculum'){
+   el.innerHTML=`<div class="sectionHead"><h2>🗂️ Curriculum &amp; Canva Links</h2><button class="btn gold" onclick="addUnit()">+ New Unit</button></div><p class="lede">Works with all your curricula at once — Time4Learning, The Good and the Beautiful, IXL, KiwiCo and your own Canva slides. Paste a Canva share link on any unit or lesson.</p>`+
+   DB.units.map(u=>`<div class="listRow"><h3>${esc(u.title)}</h3><label>Unit Canva link</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="uc-${u.id}" value="${esc(u.canva)}" placeholder="https://www.canva.com/design/…" style="flex:1;min-width:200px"><button class="btn small" onclick="saveUnitCanva('${u.id}')">Save</button>${u.canva?`<a href="${esc(u.canva)}" target="_blank" rel="noopener"><button class="btn small gold">🎨 Open in Canva</button></a>`:''}</div>${u.lessons.map(l=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)"><span style="flex:1;min-width:160px"><strong>${esc(l.title)}</strong></span><input id="lc-${l.id}" value="${esc(l.canva)}" placeholder="Canva link" style="flex:1;min-width:180px"><button class="btn small ghost" onclick="saveLessonCanva('${u.id}','${l.id}')">Save link</button>${l.canva?`<a href="${esc(l.canva)}" target="_blank" rel="noopener"><button class="btn small gold">🎨 Open in Canva</button></a>`:''}</div>`).join('')}<button class="btn small" style="margin-top:12px" onclick="addLesson('${u.id}')">+ Add lesson</button></div>`).join('');
+ }
+ if(DB.view==='schedule'){
+   const days=['Mon','Tue','Wed','Thu','Fri'];
+   const names={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday'};
+   el.innerHTML=`<div class="sectionHead"><h2>🗓️ Our Week at a Glance</h2></div><div class="sched">${days.map(d=>`<div class="day" style="--dc:${DAY_COLORS[d]}"><h4>${names[d]}</h4>${DB.classes.filter(c=>c.days.includes(d)).map(c=>{const st=SUBJECT_STYLE[c.subject]||SUBJECT_STYLE.Other;return `<p style="margin:8px 0">${st.icon} <strong>${esc(c.time)}</strong><br>${esc(c.title)}<br><span style="color:var(--muted)">${esc(c.teacher)}</span></p>`}).join('')||'<p style="color:var(--muted)">No classes — free / field day 🌿</p>'}</div>`).join('')}</div><div class="notice">Spanish blocks: <b>Mon &amp; Wed 1:00 p.m.</b> (Beginners) and <b>Tue &amp; Thu 2:15 p.m.</b> (Intermediate) — Bentonville time. That's 1 hour behind Bogotá for Ricardo.</div>`;
+ }
+ if(DB.view==='reports'){
+   el.innerHTML=`<div class="sectionHead"><h2>💌 Weekly Family Reports</h2><span class="pill">Auto-generated Fridays 4:00 p.m.</span></div><p class="lede">Reports build themselves from the Student Tracker. The report is <b>generated automatically</b> — sending is one tap: copy it for WhatsApp, or open it in email. WhatsApp sending is always copy &amp; paste.</p>`+
+   DB.families.map(f=>{const txt=reportText(f);const enc=encodeURIComponent(txt);return `<div class="listRow"><h3>${esc(f.name)}</h3><p style="color:var(--muted)">${DB.students.filter(s=>s.familyId===f.id).map(s=>esc(s.name)).join(', ')||'No students yet'}</p><textarea class="report" readonly id="rep-${f.id}">${esc(txt)}</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn gold" onclick="copyReport('${f.id}')">📋 Copy report</button><a href="https://wa.me/?text=${enc}" target="_blank" rel="noopener"><button class="btn">💬 Open in WhatsApp</button></a><a href="mailto:${esc(f.email)}?subject=${encodeURIComponent('Weekly Update — '+f.name)}&body=${enc}"><button class="btn ghost">✉️ Send by email</button></a></div><span id="copied-${f.id}" style="font-weight:800;color:var(--forest)"></span></div>`}).join('');
+ }
+ if(DB.view==='auto'){
+   el.innerHTML=`<div class="sectionHead"><h2>⚡ Automations Center</h2></div><div class="card"><div class="cover" style="background:linear-gradient(120deg,var(--forest),var(--gold2))"><h3>Set it once — it runs every week</h3><p>Estimated time saved: ~4.3 hours / week</p></div><div class="body">${DB.automations.map(a=>`<div style="display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><strong>${esc(a.name)}</strong><br><span style="color:var(--muted)">${esc(a.desc)}</span></div><label style="margin:0"><input type="checkbox" ${a.on?'checked':''} onchange="toggleAuto('${a.id}',this.checked)" style="width:24px;height:24px" aria-label="${esc(a.name)}"></label></div>`).join('')}</div></div><div class="notice"><strong>🔗 Canva, honestly:</strong> Canva creates the lessons; this CRM organizes them. Paste each lesson's Canva share link in Curriculum — the CRM then shows it in Today, tracks who did it, and reports it. Canva itself doesn't send reports or track students.</div>`;
+ }
+ if(DB.view==='settings'){
+   const modes=[
+     ['both','☁️🏠','Supabase + this device','Every change saves to the shared Supabase house AND keeps a copy on this device. If the internet drops, you keep working — and Samantha sees everything when you reconnect.',true],
+     ['supabase','☁️','Supabase only','Everything lives in the shared cloud house. Nothing is kept on this device (except your settings). Best when you always have internet.'],
+     ['local','🏠','This device only','The old way: data stays in this browser. Samantha will not see your changes until you Export a backup and she Imports it.']
+   ];
+   el.innerHTML=`<div class="sectionHead"><h2>☁️ Settings &amp; Supabase</h2><span class="pill">Project: Our Homemade House</span></div>
+   <p class="lede">One shared house in the cloud: Samantha adds a child, Ricardo sees her. Ricardo updates Spanish progress, Samantha sees it. No more Export / Import to stay in sync — that stays below as a backup.</p>
+
+   <div class="listRow"><h3>1 · Connection — you are signed in</h3>
+   <p style="color:var(--muted);line-height:1.55">No key to paste anymore. Signing in connects this device to the shared house automatically. Only Samantha and Ricardo can get in.</p>
+   <label>Project URL</label><input value="${SB_URL}" readonly>
+   <label>Signed in as</label><input value="${esc(SESSION?SESSION.user.email:'')}" readonly>
+   <div id="sbStatusBox" class="statusBox ${syncState.kind==='ok'?'ok':syncState.kind==='err'?'err':syncState.kind==='busy'?'info':'warn'}">${esc(syncState.msg)}</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" onclick="testConnection()">Test connection</button><button class="btn ghost" onclick="pushToSupabase(true)">Save to Supabase now</button><button class="btn ghost" onclick="pullFromSupabase(true)">Load from Supabase</button><button class="btn ghost" onclick="signOutNow()">Sign out</button></div>
+   </div>
+
+   <div class="listRow"><h3>2 · Where should data be saved?</h3>
+   <div class="modeGrid">${modes.map(m=>`<button class="modeCard ${SETTINGS.mode===m[0]?'on':''}" onclick="setMode('${m[0]}')" aria-pressed="${SETTINGS.mode===m[0]}"><span class="mic" style="background:${SETTINGS.mode===m[0]?'#DDEBDD':'#F1EDE0'}">${m[1]}</span><h3>${m[2]}${m[4]?'<span class="rec">Recommended</span>':''}</h3><p>${m[3]}</p></button>`).join('')}</div>
+   <p style="color:var(--muted);margin-top:10px">Right now: <strong>${esc(modeLabel())}</strong>. The last save wins if you both edit at the exact same moment — tap “Load from Supabase” above to refresh before a class.</p>
+   </div>
+
+   <div class="notice"><strong>💾 Backup still works:</strong> Export / Import (top of the page) is still there for a file backup whenever you want one. With Supabase on, it is a backup — not the way you sync day to day.</div>`;
+ }
+}
+function openDlg(html){document.getElementById('dlgContent').innerHTML=html;document.getElementById('dlg').showModal()}
+function closeDlg(){document.getElementById('dlg').close()}
+function editClass(id){const c=DB.classes.find(x=>x.id===id)||{title:'',subject:'Spanish',teacher:DB.user,days:[],time:'',studentIds:[],topic:'',materials:'',canva:'',steps:''};
+ openDlg(`<h2>${id?'Edit':'New'} Class</h2><label>Title</label><input id="f-title" value="${esc(c.title)}"><label>Subject</label><select id="f-subject">${Object.keys(SUBJECT_STYLE).map(s=>`<option ${c.subject===s?'selected':''}>${s}</option>`).join('')}</select><label>Teacher</label><select id="f-teacher"><option ${c.teacher==='Samantha'?'selected':''}>Samantha</option><option ${c.teacher==='Ricardo'?'selected':''}>Ricardo</option></select><label>Time</label><input id="f-time" value="${esc(c.time)}" placeholder="1:00 PM"><label>Days (comma list: Mon, Wed)</label><input id="f-days" value="${esc(c.days.join(', '))}"><label>Students</label>${DB.students.map(s=>`<label style="font-weight:600"><input type="checkbox" class="f-stu" value="${s.id}" ${c.studentIds.includes(s.id)?'checked':''} style="width:20px;height:20px"> ${esc(s.name)}</label>`).join('')}<label>Topic — what to teach</label><input id="f-topic" value="${esc(c.topic)}"><label>Materials</label><input id="f-materials" value="${esc(c.materials)}"><label>Canva link</label><input id="f-canva" value="${esc(c.canva)}" placeholder="https://www.canva.com/design/…"><label>Steps (one per line)</label><textarea id="f-steps" rows="5">${esc(c.steps)}</textarea><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn gold" onclick="saveClass('${id||''}')">Save class</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`)}
+function saveClass(id){const v=x=>document.getElementById(x).value;const o={id:id||'c'+Date.now(),title:v('f-title'),subject:v('f-subject'),teacher:v('f-teacher'),time:v('f-time'),days:v('f-days').split(',').map(s=>s.trim()).filter(Boolean),studentIds:[...document.querySelectorAll('.f-stu:checked')].map(x=>x.value),topic:v('f-topic'),materials:v('f-materials'),canva:v('f-canva'),steps:v('f-steps')};if(id){DB.classes=DB.classes.map(c=>c.id===id?o:c)}else DB.classes.push(o);save();closeDlg();render()}
+function delClass(id){openDlg('<h2>Delete this class?</h2><p>This cannot be undone.</p><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn danger" onclick="DB.classes=DB.classes.filter(c=>c.id!==\''+id+'\');save();closeDlg();render()">Yes, delete</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>')}
+function editStudent(id){const s=DB.students.find(x=>x.id===id)||{name:'',age:'',familyId:DB.families[0]?.id||'',needs:'',did:''};
+ openDlg(`<h2>${id?'Edit':'New'} Student</h2><label>Name</label><input id="s-name" value="${esc(s.name)}"><label>Age</label><input id="s-age" type="number" value="${s.age}"><label>Family</label><select id="s-fam">${DB.families.map(f=>`<option value="${f.id}" ${s.familyId===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select><label>What they need</label><textarea id="s-needs" rows="3">${esc(s.needs)}</textarea><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn gold" onclick="saveStudent('${id||''}')">Save student</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`)}
+function saveStudent(id){const v=x=>document.getElementById(x).value;if(id){const s=stu(id);s.name=v('s-name');s.age=+v('s-age');s.familyId=v('s-fam');s.needs=v('s-needs')}else DB.students.push({id:'s'+Date.now(),name:v('s-name'),age:+v('s-age'),familyId:v('s-fam'),needs:v('s-needs'),did:'',color:DB.students.length%AV.length});save();closeDlg();render()}
+function delStudent(id){openDlg('<h2>Delete this student?</h2><p>This cannot be undone.</p><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn danger" onclick="DB.students=DB.students.filter(s=>s.id!==\''+id+'\');save();closeDlg();render()">Yes, delete</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>')}
+function saveTracker(id){const s=stu(id);s.did=document.getElementById('did-'+id).value;s.needs=document.getElementById('needs-'+id).value;save();toast('Saved! The weekly family report now includes this.')}
+function setMastery(uid,lid,sid,val){const u=DB.units.find(x=>x.id===uid);const l=u.lessons.find(x=>x.id===lid);l.mastery[sid]=+val;save();render()}
+function saveUnitCanva(uid){DB.units.find(u=>u.id===uid).canva=document.getElementById('uc-'+uid).value;save();render()}
+function saveLessonCanva(uid,lid){DB.units.find(u=>u.id===uid).lessons.find(l=>l.id===lid).canva=document.getElementById('lc-'+lid).value;save();render()}
+function addUnit(){openDlg('<h2>New Unit</h2><label>Unit title</label><input id="nu-t"><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn gold" onclick="DB.units.push({id:\'u\'+Date.now(),title:document.getElementById(\'nu-t\').value,canva:\'\',lessons:[]});save();closeDlg();render()">Add unit</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>')}
+function addLesson(uid){openDlg('<h2>New Lesson</h2><label>Lesson title</label><input id="nl-t"><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn gold" onclick="addLessonSave(\''+uid+'\')">Add lesson</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>')}
+function addLessonSave(uid){const t=document.getElementById('nl-t').value;if(!t)return;const u=DB.units.find(x=>x.id===uid);const m={};DB.students.forEach(s=>m[s.id]=0);u.lessons.push({id:'l'+Date.now(),title:t,canva:'',mastery:m});save();closeDlg();render()}
+function toast(m){const el=document.getElementById('toast');el.textContent=m;el.style.display='block';setTimeout(()=>el.style.display='none',3400)}
+function toggleAuto(id,on){DB.automations.find(a=>a.id===id).on=on;save()}
+function copyReport(fid){const t=document.getElementById('rep-'+fid);t.select();navigator.clipboard.writeText(t.value).then(()=>{document.getElementById('copied-'+fid).textContent=' ✓ Copied — paste it in WhatsApp!'}).catch(()=>{document.execCommand('copy');document.getElementById('copied-'+fid).textContent=' ✓ Copied!'})}
+function exportData(){const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='our-homemade-house-backup.json';a.click()}
+function importData(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{DB=sanitizeDB(JSON.parse(r.result));save();render();toast('Backup imported! Saving it to your chosen storage now.')}catch(e){toast('That file could not be read.')}};r.readAsText(f)}
+
+/* ---------- sign-in (Supabase Auth) ---------- */
+const LINK_ERR=(function(){ const h=location.hash||''; const m=/error_description=([^&]+)/.exec(h); return /error=|error_code=/.test(h)?(m?decodeURIComponent(m[1].replace(/\+/g,' ')):'The link did not work.'):''; })();
+let ARRIVED_VIA_LINK=/access_token=|type=(magiclink|recovery|invite)/.test(location.hash||'') || /[?&]code=/.test(location.search||'');
+const el$=id=>document.getElementById(id);
+function authShow(which){
+ document.body.classList.add('locked');
+ ['authLoading','authLogin','authPw'].forEach(id=>el$(id).style.display=(id===which)?'block':'none');
+ const f=which==='authLogin'?'authEmail':which==='authPw'?'pwNew':null; if(f) setTimeout(()=>el$(f).focus(),30);
+}
+function authMsg(id,kind,text){ const b=el$(id); if(!text){b.className='statusBox authMsg'; b.textContent=''; return;} b.className='statusBox authMsg show '+kind; b.textContent=text; }
+function nameFromSession(s){
+ const u=s.user||{}; const n=(u.user_metadata&&u.user_metadata.name)||'';
+ if(/samantha/i.test(n)||/samantha/i.test(u.email||'')) return 'Samantha';
+ return 'Ricardo';
+}
+function needsPassword(s){ return ARRIVED_VIA_LINK || !(s.user.user_metadata && s.user.user_metadata.password_set===true); }
+function handleSession(event,session){
+ SESSION=session||null;
+ if(!session){
+   appEntered=false; remoteLoaded=false; clearTimeout(pushTimer);
+   authShow('authLogin');
+   if(LINK_ERR && !el$('authLoginMsg').classList.contains('show')) authMsg('authLoginMsg','warn','That email link did not work or has expired. Please request a new one below.');
+   return;
+ }
+ if(event==='PASSWORD_RECOVERY' || needsPassword(session)){ authShow('authPw'); return; }
+ enterApp(session);
+}
+function enterApp(session){
+ el$('authGate').style.display='';
+ document.body.classList.remove('locked');
+ if(appEntered) return;
+ appEntered=true;
+ DB.user=nameFromSession(session);
+ if(wantsLocal()) saveLocalOnly();
+ if(SETTINGS.mode==='local') syncState={kind:'off',msg:'Saved on this device only.'}; else syncState={kind:'busy',msg:'Connecting to Supabase…'};
+ render();
+ if(wantsCloud()) setTimeout(()=>pullFromSupabase(false),0);
+}
+async function doPasswordLogin(ev){
+ if(ev) ev.preventDefault();
+ const email=el$('authEmail').value.trim(), pass=el$('authPass').value;
+ if(!email||!pass){ authMsg('authLoginMsg','warn','Please type your email and password. If this is your first time, use the email-link button below.'); return false; }
+ const btn=el$('authLoginBtn'); btn.disabled=true; authMsg('authLoginMsg','info','Signing in…');
+ try{
+   const {error}=await SB.auth.signInWithPassword({email,password:pass});
+   if(error) authMsg('authLoginMsg','err','That email or password did not work. If this is your first time or you forgot it, use the email-link button below.');
+ }catch(e){ authMsg('authLoginMsg','err','Could not reach the server. Check your internet and try again.'); }
+ btn.disabled=false; return false;
+}
+async function sendMagicLink(){
+ const email=el$('authEmail').value.trim();
+ if(!/^\S+@\S+\.\S+$/.test(email)){ authMsg('authLoginMsg','warn','Type your email above first, then tap the link button.'); return; }
+ const btn=el$('authLinkBtn'); btn.disabled=true;
+ try{
+   const {error}=await SB.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:PAGE_URL}});
+   if(error && (error.status===429||/rate|seconds/i.test(error.message||''))) authMsg('authLoginMsg','warn','Please wait a minute before asking for another link.');
+   else authMsg('authLoginMsg','ok','If that email is registered with Our Homemade House, a sign-in link is on its way. Check your inbox (and spam) and open the link on this device.');
+ }catch(e){ authMsg('authLoginMsg','err','Could not reach the server. Check your internet and try again.'); }
+ setTimeout(()=>{btn.disabled=false},4000);
+}
+async function doSetPassword(ev){
+ if(ev) ev.preventDefault();
+ const p1=el$('pwNew').value, p2=el$('pwNew2').value;
+ if(p1.length<8){ authMsg('authPwMsg','warn','Your password needs at least 8 characters.'); return false; }
+ if(p1!==p2){ authMsg('authPwMsg','warn','The two passwords are not the same. Please retype them.'); return false; }
+ const btn=el$('pwBtn'); btn.disabled=true; authMsg('authPwMsg','info','Saving…');
+ try{
+   const {data,error}=await SB.auth.updateUser({password:p1,data:{password_set:true}});
+   if(error){ authMsg('authPwMsg','err','Could not save the password: '+error.message); }
+   else {
+     ARRIVED_VIA_LINK=false; el$('pwNew').value=''; el$('pwNew2').value=''; authMsg('authPwMsg','');
+     try{ history.replaceState(null,'',location.pathname); }catch(e){}
+     const {data:s}=await SB.auth.getSession(); SESSION=s.session; if(s.session) enterApp(s.session);
+     toast('Password saved ✓ — next time sign in with your email and password.');
+   }
+ }catch(e){ authMsg('authPwMsg','err','Could not reach the server. Check your internet and try again.'); }
+ btn.disabled=false; return false;
+}
+async function signOutNow(){
+ clearTimeout(pushTimer);
+ try{ if(SESSION && remoteLoaded && wantsCloud() && !pushInFlight) await pushToSupabase(false); }catch(e){}
+ try{ await SB.auth.signOut(); }catch(e){}
+ SESSION=null; appEntered=false; remoteLoaded=false; ARRIVED_VIA_LINK=false;
+ el$('authPass').value=''; authMsg('authLoginMsg','');
+ authShow('authLogin');
+}
+
+/* ---------- start ---------- */
+if(wantsLocal()) saveLocalOnly();
+try{ const raw=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'null'); if(raw&&raw.anonKey){ delete raw.anonKey; localStorage.setItem(SETTINGS_KEY,JSON.stringify(raw)); } }catch(e){}
+authShow('authLoading');
+if(!window.supabase||!window.supabase.createClient){
+ authShow('authLogin'); authMsg('authLoginMsg','err','Could not load the sign-in library. Check your internet and reload the page.');
+} else {
+ SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'ohh_auth_v1'}});
+ SB.auth.onAuthStateChange((event,session)=>{ setTimeout(()=>handleSession(event,session),0); });
+}
+</script>
+</body>
+</html>
