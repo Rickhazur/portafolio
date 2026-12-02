@@ -107,7 +107,7 @@
       /* ---------- Selector de dirección ---------- */
       .dir-selector {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
         gap: 8px;
         background: var(--surface);
         border: 1px solid var(--line);
@@ -116,6 +116,19 @@
         margin-bottom: 14px;
         box-shadow: var(--shadow);
       }
+      .dir-btn.speak {
+        min-height: 92px;
+        padding: 16px 12px 14px;
+      }
+      .dir-btn.speak .dir-main { font-size: 1.22rem; }
+      .dir-btn.auto-opt {
+        grid-column: 1 / -1;
+        padding: 10px 12px;
+        background: transparent;
+        border: 1px dashed var(--line);
+      }
+      .dir-btn.auto-opt .dir-main { font-size: 0.98rem; font-weight: 700; }
+      .dir-btn.auto-opt.active { border-style: solid; }
       .dir-btn {
         appearance: none;
         border: 2px solid transparent;
@@ -149,9 +162,9 @@
       .dir-btn.active .dir-sub { color: var(--accent-ink); opacity: 0.88; }
       .dir-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
       @media (max-width: 640px) {
-        .dir-selector { grid-template-columns: 1fr; }
-        .dir-btn .dir-main { font-size: 1rem; }
-        .dir-btn { padding: 12px 8px 10px; }
+        .dir-selector { grid-template-columns: 1fr 1fr; }
+        .dir-btn.speak .dir-main { font-size: 1.02rem; }
+        .dir-btn.speak { padding: 12px 8px 10px; min-height: 80px; }
       }
 
       .big-btn {
@@ -450,18 +463,18 @@
         <span class="timer" id="timer" aria-hidden="true"></span>
       </div>
 
-      <div class="dir-selector" role="group" aria-label="Dirección de traducción">
-        <button type="button" class="dir-btn active" id="dirAuto" aria-pressed="true">
-          <span class="dir-main">Automático</span>
-          <span class="dir-sub">Escucha inglés y español · traduce solo</span>
-        </button>
-        <button type="button" class="dir-btn" id="dirEnEs" aria-pressed="false">
-          <span class="dir-main">English → Español</span>
+      <div class="dir-selector" role="group" aria-label="Idioma que se habla">
+        <button type="button" class="dir-btn speak active" id="dirEnEs" aria-pressed="true">
+          <span class="dir-main">Hablo inglés 🇺🇸</span>
           <span class="dir-sub">Escucha inglés · traduce a español</span>
         </button>
-        <button type="button" class="dir-btn" id="dirEsEn" aria-pressed="false">
-          <span class="dir-main">Español → English</span>
+        <button type="button" class="dir-btn speak" id="dirEsEn" aria-pressed="false">
+          <span class="dir-main">Hablo español 🇪🇸</span>
           <span class="dir-sub">Escucha español · traduce a inglés</span>
+        </button>
+        <button type="button" class="dir-btn auto-opt" id="dirAuto" aria-pressed="false">
+          <span class="dir-main">Automático</span>
+          <span class="dir-sub">Opcional: detecta el idioma y cambia el micrófono</span>
         </button>
       </div>
 
@@ -473,7 +486,7 @@
         </svg>
         <span id="btnLabel">Iniciar — empezar a escuchar</span>
       </button>
-      <p class="hint" id="hintText">Modo automático: un solo micrófono escucha, detecta si hablas en inglés o en español y traduce al otro idioma al momento. Funciona en Google Chrome o Microsoft Edge, en una página segura (https o localhost).</p>
+      <p class="hint" id="hintText">Pulsa «Hablo inglés» cuando se hable en inglés: el micrófono escucha en inglés y traduce al español. Un toque cambia a «Hablo español». Funciona en Google Chrome o Microsoft Edge.</p>
 
 
       <div class="opts">
@@ -488,13 +501,13 @@
           <button class="btn" id="testMicBtn" type="button">Probar el micrófono</button>
           <div class="meter" aria-hidden="true"><div class="meter-fill" id="meterFill"></div></div>
         </div>
-        <p class="mic-msg" id="micMsg">Modo automático activo: habla en inglés o en español; la app detecta el idioma y traduce sola. Pulsa «Probar el micrófono» si quieres comprobar que te escucha.</p>
+        <p class="mic-msg" id="micMsg">Modo activo: escucha inglés y traduce a español. Pulsa «Probar el micrófono» o «Iniciar» y habla en inglés.</p>
       </div>
 
       <section class="live-panel" aria-live="polite">
-        <p class="live-label" id="liveSrcLabel">Inglés o español — lo que se escucha</p>
-        <p class="live-en" id="liveEn"><span class="interim">Aquí aparece la frase apenas la escuches, en inglés o en español…</span></p>
-        <p class="live-label" id="liveTgtLabel">Traducción automática — al otro idioma</p>
+        <p class="live-label" id="liveSrcLabel">Inglés — lo que se escucha</p>
+        <p class="live-en" id="liveEn"><span class="interim">Aquí aparece la frase en inglés apenas la escuches…</span></p>
+        <p class="live-label" id="liveTgtLabel">Español — traducción</p>
         <p class="live-es" id="liveEs"><span class="placeholder">La traducción aparece aquí en letras grandes.</span></p>
       </section>
 
@@ -570,7 +583,7 @@
             tgtPanel: "Traducción automática — al otro idioma",
             srcPlaceholder: "Aquí aparece la frase apenas la escuches, en inglés o en español…",
             tgtPlaceholder: "La traducción aparece aquí en letras grandes, en el otro idioma.",
-            hint: "Modo automático: un solo micrófono escucha, detecta si hablas en inglés o en español y traduce al otro idioma al momento. Funciona en Google Chrome o Microsoft Edge, en una página segura (https o localhost).",
+            hint: "Modo automático (opcional): un micrófono intenta detectar si hablas en inglés o en español y, si se equivoca, cambia solo. Para una traducción más fiel, pulsa «Hablo inglés» o «Hablo español».",
             manualTitle: "¿El micrófono no funciona? Escribe la frase a mano",
             manualDesc: "Escribe o pega la frase en inglés o en español y pulsa «Traducir esta frase»: la app detecta el idioma, la traduce al otro y queda en el historial igual que si la hubiera escuchado.",
             manualPlaceholder: "Escribe la frase en inglés o en español…",
@@ -592,7 +605,7 @@
             tgtPanel: "Español — traducción",
             srcPlaceholder: "Aquí aparece la frase en inglés apenas la escuches…",
             tgtPlaceholder: "La traducción aparece aquí en letras grandes.",
-            hint: "Escucha inglés por el micrófono y lo traduce al español en vivo. Funciona en Google Chrome o Microsoft Edge.",
+            hint: "Pulsa «Hablo inglés» cuando se hable en inglés: el micrófono escucha en inglés y traduce al español. Un toque cambia a «Hablo español». Funciona en Google Chrome o Microsoft Edge.",
             manualTitle: "¿El micrófono no funciona? Escribe el inglés a mano",
             manualDesc: "Escribe o pega aquí la frase en inglés y pulsa «Traducir esta frase»: se traduce al español y queda en el historial igual que si la hubiera escuchado.",
             manualPlaceholder: "Type or paste the English sentence here…",
@@ -612,7 +625,7 @@
             tgtPanel: "English — traducción",
             srcPlaceholder: "Aquí aparece la frase en español apenas la escuches…",
             tgtPlaceholder: "La traducción aparece aquí en letras grandes.",
-            hint: "Escucha español por el micrófono y lo traduce al inglés en vivo. Funciona en Google Chrome o Microsoft Edge.",
+            hint: "Pulsa «Hablo español» cuando se hable en español: el micrófono escucha en español y traduce al inglés. Un toque cambia a «Hablo inglés». Funciona en Google Chrome o Microsoft Edge.",
             manualTitle: "¿El micrófono no funciona? Escribe el español a mano",
             manualDesc: "Escribe o pega aquí la frase en español y pulsa «Traducir esta frase»: se traduce al inglés y queda en el historial igual que si la hubiera escuchado.",
             manualPlaceholder: "Escribe o pega la frase en español aquí…",
@@ -626,14 +639,18 @@
             manualBoxName: "Escribe el español a mano"
           }
         };
-        var currentMode = "auto";
+        var currentMode = "en-es";
         function mode() { return MODES[currentMode]; }
 
         var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         var entries = [];
         var listening = false;
         var recognition = null;
-        var recogLang = "es-CO";
+        var recogLang = "en-US";
+        var finalBuffer = "";
+        var finalTimer = null;
+        var lastTranslateUrl = "";
+        var pendingAuto = null;
         var startingRec = false;
         var pausingForSpeech = false;
         var lastAccepted = { text: "", at: 0 };
@@ -660,8 +677,12 @@
         try {
           ttsOn = localStorage.getItem("traductor.tts") === "1";
           autoSwap = localStorage.getItem("traductor.swap") === "1";
+          var savedMode = localStorage.getItem("traductor.mode");
+          if (savedMode === "en-es" || savedMode === "es-en" || savedMode === "auto") currentMode = savedMode;
           var savedLang = localStorage.getItem("traductor.recogLang");
-          if (savedLang === "en-US" || savedLang === "es-CO" || savedLang === "es-ES") recogLang = savedLang;
+          if (currentMode === "en-es") recogLang = "en-US";
+          else if (currentMode === "es-en") recogLang = "es-CO";
+          else if (savedLang === "en-US" || savedLang === "es-CO" || savedLang === "es-ES") recogLang = savedLang;
         } catch (e) {}
         ttsToggle.checked = ttsOn;
         swapToggle.checked = autoSwap;
@@ -693,77 +714,125 @@
             localStorage.setItem("traductor.tts", ttsOn ? "1" : "0");
             localStorage.setItem("traductor.swap", autoSwap ? "1" : "0");
             localStorage.setItem("traductor.recogLang", recogLang);
+            localStorage.setItem("traductor.mode", currentMode);
           } catch (e) {}
         }
 
         /* ---------- Traducción sin clave, con varios respaldos ---------- */
         function parseGooglePayload(data) {
-          var out = "";
           if (typeof data === "string") {
-            out = data;
-          } else if (Array.isArray(data)) {
-            if (typeof data[0] === "string") {
-              out = data[0];
-            } else if (Array.isArray(data[0]) && typeof data[0][0] === "string" && data[0].length <= 3 && !Array.isArray(data[0][0])) {
-              /* clients5 sl=auto: [["Hello","es"]] */
-              out = data[0][0];
-            } else if (data[0] && data[0][0] !== undefined) {
-              if (Array.isArray(data[0][0])) {
-                data[0].forEach(function (seg) { if (seg && seg[0]) out += seg[0]; });
-              } else if (typeof data[0][0] === "string") {
-                out = data[0][0];
-              }
-            }
+            var s0 = data.trim();
+            if (!s0) throw new Error("empty");
+            return s0;
           }
-          out = (out || "").trim();
-          if (!out) throw new Error("empty");
-          return out;
+          if (!Array.isArray(data)) throw new Error("empty");
+          /* Classic gtx translate_a/single: concatenate EVERY sentence segment. */
+          if (Array.isArray(data[0]) && data[0].length && Array.isArray(data[0][0])) {
+            var out = "";
+            for (var i = 0; i < data[0].length; i++) {
+              var seg = data[0][i];
+              if (seg && typeof seg[0] === "string") out += seg[0];
+            }
+            out = out.trim();
+            if (out) return out;
+          }
+          /* gtx /t: ["Hola"] or ["Hola, ", "¿cómo estás?"] */
+          if (typeof data[0] === "string") {
+            var joined = "";
+            for (var j = 0; j < data.length; j++) {
+              if (typeof data[j] === "string") joined += data[j];
+            }
+            if (joined.trim()) return joined.trim();
+          }
+          /* clients5 sl=auto: [["Hello","es"]] */
+          if (Array.isArray(data[0]) && typeof data[0][0] === "string") {
+            var s1 = data[0][0].trim();
+            if (s1) return s1;
+          }
+          throw new Error("empty");
+        }
+        function detectedLangFromPayload(data) {
+          if (!Array.isArray(data)) return null;
+          if (typeof data[2] === "string" && /^[a-z]{2}/i.test(data[2])) return data[2].slice(0, 2).toLowerCase();
+          if (Array.isArray(data[0]) && typeof data[0][1] === "string" && /^[a-z]{2}/i.test(data[0][1])) {
+            return data[0][1].slice(0, 2).toLowerCase();
+          }
+          return null;
+        }
+        function gtxUrl(src, tgt, text) {
+          return "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + encodeURIComponent(src) + "&tl=" + encodeURIComponent(tgt) + "&dt=t&q=" + encodeURIComponent(text);
+        }
+        function fetchJson(url) {
+          lastTranslateUrl = url;
+          return fetch(url).then(function (r) {
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.json();
+          });
+        }
+        function translateGoogleGtx(text, src, tgt) {
+          return fetchJson(gtxUrl(src, tgt, text)).then(parseGooglePayload);
         }
         function translateGoogleGtxT(text, src, tgt) {
           var url = "https://translate.googleapis.com/translate_a/t?client=gtx&sl=" + encodeURIComponent(src) + "&tl=" + encodeURIComponent(tgt) + "&q=" + encodeURIComponent(text);
-          return fetch(url).then(function (r) {
-            if (!r.ok) throw new Error("gtx-t " + r.status);
-            return r.json();
-          }).then(parseGooglePayload);
-        }
-        function translateGoogleGtx(text, src, tgt) {
-          var url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + encodeURIComponent(src) + "&tl=" + encodeURIComponent(tgt) + "&dt=t&q=" + encodeURIComponent(text);
-          return fetch(url).then(function (r) {
-            if (!r.ok) throw new Error("google " + r.status);
-            return r.json();
-          }).then(parseGooglePayload);
+          return fetchJson(url).then(parseGooglePayload);
         }
         function translateGoogleClients5(text, src, tgt) {
           var url = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=" + encodeURIComponent(src) + "&tl=" + encodeURIComponent(tgt) + "&q=" + encodeURIComponent(text);
-          return fetch(url).then(function (r) {
-            if (!r.ok) throw new Error("clients5 " + r.status);
-            return r.json();
-          }).then(parseGooglePayload);
+          return fetchJson(url).then(parseGooglePayload);
         }
         function translateMyMemory(text, src, tgt) {
           var url = "https://api.mymemory.translated.net/get?langpair=" + encodeURIComponent(src) + "|" + encodeURIComponent(tgt) + "&q=" + encodeURIComponent(text);
-          return fetch(url).then(function (r) {
-            if (!r.ok) throw new Error("mymemory " + r.status);
-            return r.json();
-          }).then(function (data) {
+          return fetchJson(url).then(function (data) {
             var out = data && data.responseData && data.responseData.translatedText;
             if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(out)) throw new Error("mymemory quota");
             return String(out).trim();
           });
         }
+        /* In fixed modes src is always "en" or "es", never "auto". */
         function translate(text, src, tgt) {
           var key = src + "|" + tgt + "|" + text;
           if (translationCache[key]) return Promise.resolve(translationCache[key]);
           if (!text || !text.trim()) return Promise.reject(new Error("empty"));
           if (src && tgt && src === tgt) return Promise.resolve(text);
-          return translateGoogleGtxT(text, src, tgt)
-            .catch(function () { return translateGoogleGtx(text, src, tgt); })
+          return translateGoogleGtx(text, src, tgt)
+            .catch(function () { return translateGoogleGtxT(text, src, tgt); })
             .catch(function () { return translateGoogleClients5(text, src, tgt); })
             .catch(function () { return translateMyMemory(text, src, tgt); })
             .then(function (out) {
               translationCache[key] = out;
               return out;
             });
+        }
+        function detectSourceLanguage(text) {
+          var url = gtxUrl("auto", "es", text);
+          return fetchJson(url).then(function (data) {
+            var lang = detectedLangFromPayload(data);
+            if (lang === "en" || lang === "es") return lang;
+            /* fall back to word-list heuristic */
+            return langFit(text, "es") > langFit(text, "en") ? "es" : "en";
+          }).catch(function () {
+            return langFit(text, "es") > langFit(text, "en") ? "es" : "en";
+          });
+        }
+        function prepareForTranslation(text, lang) {
+          var s = String(text || "").replace(/\s+/g, " ").trim();
+          if (!s) return s;
+          try {
+            s = s.charAt(0).toLocaleUpperCase(lang === "es" ? "es" : "en-US") + s.slice(1);
+          } catch (e) {
+            s = s.charAt(0).toUpperCase() + s.slice(1);
+          }
+          var qStart = lang === "es"
+            ? /^(Qué|Quién|Quiénes|Cómo|Cuándo|Dónde|Por qué|Cuál|Cuáles|Adónde)\b/i
+            : /^(What|Who|Whom|How|When|Where|Why|Which|Is|Are|Do|Does|Did|Can|Could|Would|Will)\b/;
+          if (qStart.test(s)) {
+            s = s.replace(/[.]+$/, "");
+            if (!/\?$/.test(s)) s += "?";
+            if (lang === "es" && s.charAt(0) !== "¿") s = "¿" + s;
+          } else if (!/[.!?…]$/.test(s)) {
+            s += ".";
+          }
+          return s;
         }
 
         function enqueueTranslation(entry, liEs) {
@@ -1047,10 +1116,50 @@
         function bindRecognition(rec) {
           rec.continuous = true;
           rec.interimResults = true;
-          rec.maxAlternatives = 1;
+          rec.maxAlternatives = 5;
           rec.onresult = function (event) { onRecognitionResult(event); };
           rec.onerror = function (event) { onRecognitionError(event); };
           rec.onend = function () { onRecognitionEnd(); };
+        }
+        function bestAlternative(res) {
+          var best = res[0];
+          var bestScore = -1;
+          var n = res.length || 1;
+          for (var i = 0; i < n; i++) {
+            var alt = res[i];
+            if (!alt) continue;
+            var txt = (alt.transcript || "").trim();
+            if (!txt) continue;
+            var conf = typeof alt.confidence === "number" ? alt.confidence : 0.5;
+            var fit = Math.max(langFit(txt, "en"), langFit(txt, "es"));
+            var score = conf * 0.7 + fit * 0.5;
+            if (score > bestScore) { bestScore = score; best = alt; }
+          }
+          return best || res[0];
+        }
+        function joinUtterance(a, b) {
+          a = (a || "").replace(/\s+/g, " ").trim();
+          b = (b || "").replace(/\s+/g, " ").trim();
+          if (!a) return b;
+          if (!b) return a;
+          if (b.indexOf(a) === 0) return b;
+          if (a.indexOf(b) === 0) return a;
+          if (similarText(a, b)) return a.length >= b.length ? a : b;
+          return a + " " + b;
+        }
+        function isTinyFragment(text) {
+          var words = String(text || "").trim().split(/\s+/).filter(Boolean);
+          return words.length < 3 && String(text || "").trim().length < 18;
+        }
+        function showLiveSource(committed, interim) {
+          var html = "";
+          if (committed) html += esc(committed);
+          if (interim) html += (html ? " " : "") + '<span class="interim">' + esc(interim) + "</span>";
+          if (html) liveEn.innerHTML = html;
+        }
+        function resolvedDir() {
+          if (currentMode === "auto") return MODES[dirForSource(currentSrcFromRecog())];
+          return mode();
         }
         function getRecognition() {
           if (recognition) return recognition;
@@ -1085,7 +1194,7 @@
           var finals = [];
           for (var i = event.resultIndex; i < event.results.length; i++) {
             var res = event.results[i];
-            var alt = res[0];
+            var alt = currentMode === "auto" ? bestAlternative(res) : res[0];
             var txt = (alt && alt.transcript ? alt.transcript : "").trim();
             if (!txt) continue;
             if (res.isFinal) {
@@ -1094,17 +1203,14 @@
               interim += (interim ? " " : "") + txt;
             }
           }
-          var html = "";
-          if (finals.length) html += esc(finals[finals.length - 1].text);
-          if (interim) html += (html ? " " : "") + '<span class="interim">' + esc(interim) + "</span>";
-          if (html) liveEn.innerHTML = html;
-          if (interim) {
-            lastLiveSrc = interim;
-            scheduleInterimTranslate(interim);
-          }
           if (finals.length) {
-            clearTimeout(interimTimer);
-            finals.forEach(function (f) { acceptFinal(f.text, f.conf); });
+            finals.forEach(function (f) { queueFinalPiece(f.text, f.conf); });
+          }
+          var shown = finalBuffer || (finals.length ? finals[finals.length - 1].text : "");
+          showLiveSource(shown, interim);
+          if (interim) {
+            lastLiveSrc = (finalBuffer ? finalBuffer + " " : "") + interim;
+            if (!isTinyFragment(lastLiveSrc)) scheduleInterimTranslate(lastLiveSrc);
           }
         }
         function onRecognitionError(event) {
@@ -1140,12 +1246,13 @@
           }, delay);
         }
         function scheduleInterimTranslate(text) {
+          if (isTinyFragment(text)) return;
           clearTimeout(interimTimer);
           var token = ++interimToken;
           interimTimer = setTimeout(function () {
             if (token !== interimToken) return;
-            var dir = currentMode === "auto" ? MODES[detectDirForText(text)] : mode();
-            if (!dir || dir.auto) return;
+            var dir = resolvedDir();
+            if (!dir || dir.auto || !dir.src) return;
             translate(text, dir.src, dir.tgt).then(function (out) {
               if (token !== interimToken) return;
               if (!out) return;
@@ -1153,34 +1260,67 @@
               liveTgtLabel.textContent = dir.tgtPanel;
               liveEs.innerHTML = '<span class="interim-tr">' + esc(out) + "</span>";
             }).catch(function () { /* el final lo intentará de nuevo */ });
-          }, 450);
+          }, 500);
         }
-        function acceptFinal(text, conf) {
+        function queueFinalPiece(text, conf) {
           if (!text) return;
+          finalBuffer = joinUtterance(finalBuffer, text);
+          lastLiveSrc = finalBuffer;
+          showLiveSource(finalBuffer, "");
+          if (!isTinyFragment(finalBuffer)) scheduleInterimTranslate(finalBuffer);
+          clearTimeout(finalTimer);
+          finalTimer = setTimeout(function () { flushFinalBuffer(); }, 700);
+        }
+        function flushFinalBuffer() {
+          clearTimeout(finalTimer);
+          finalTimer = null;
+          var raw = (finalBuffer || "").replace(/\s+/g, " ").trim();
+          finalBuffer = "";
+          if (!raw) return;
+          if (currentMode === "auto") {
+            commitAutoSentence(raw);
+          } else {
+            commitSentence(raw, mode());
+          }
+        }
+        function commitSentence(raw, dir) {
+          if (!dir || dir.auto) dir = resolvedDir();
+          var text = prepareForTranslation(raw, dir.src);
           var now = Date.now();
           if (lastAccepted.text && similarText(text, lastAccepted.text) && now - lastAccepted.at < 6000) return;
           lastAccepted = { text: text, at: now };
           clearTimeout(interimTimer);
           interimToken++;
-
-          var dirKey;
-          if (currentMode === "auto") {
-            dirKey = detectDirForText(text);
-            var detectedSrcLang = MODES[dirKey].recog;
-            if (detectedSrcLang !== recogLang) {
-              recogLang = detectedSrcLang;
-              persistPrefs();
-            }
-          } else {
-            dirKey = currentMode;
-          }
-          addEntry(text, MODES[dirKey]);
-
+          addEntry(text, dir);
           if (autoSwap && currentMode !== "auto") {
             var next = currentMode === "en-es" ? "es-en" : "en-es";
             applyMode(next, true);
             showToast(next === "en-es" ? "Ahora escucha inglés → español" : "Ahora escucha español → inglés");
           }
+        }
+        function commitAutoSentence(raw) {
+          var recSrc = currentSrcFromRecog();
+          pendingAuto = (pendingAuto || 0) + 1;
+          var token = pendingAuto;
+          detectSourceLanguage(raw).then(function (detected) {
+            if (token !== pendingAuto) return;
+            var det = (detected === "en" || detected === "es") ? detected : recSrc;
+            if (det !== recSrc) {
+              recogLang = det === "es" ? "es-CO" : "en-US";
+              persistPrefs();
+              if (listening && recognition) {
+                try { recognition.stop(); } catch (e) {}
+              }
+              showAlert("Parece que estás hablando en " + (det === "en" ? "inglés" : "español") + ". Cambié el micrófono a ese idioma. Vuelve a decir la frase para traducirla bien.");
+              liveEn.innerHTML = '<span class="interim">' + esc(raw) + "</span>";
+              liveEs.innerHTML = '<span class="placeholder">Cambiando el idioma del micrófono… di la frase otra vez.</span>';
+              return;
+            }
+            commitSentence(raw, MODES[dirForSource(det)]);
+          });
+        }
+        function acceptFinal(text, conf) {
+          queueFinalPiece(text, conf);
         }
 
         function startTimer() {
@@ -1236,7 +1376,9 @@
           startingRec = false;
           if (currentMode !== "auto") recogLang = MODES[currentMode].recog;
           statusEl.classList.add("on");
-          statusText.textContent = "Escuchando… habla o reproduce la llamada";
+          statusText.textContent = currentMode === "en-es"
+            ? "Escuchando en inglés…"
+            : (currentMode === "es-en" ? "Escuchando en español…" : "Escuchando… habla en inglés o en español");
           toggleBtn.classList.add("stop");
           btnLabel.textContent = "Detener";
           btnIcon.innerHTML = STOP_ICON;
@@ -1249,6 +1391,7 @@
           startingRec = false;
           clearTimeout(silenceTimer);
           clearTimeout(interimTimer);
+          if (finalBuffer) flushFinalBuffer();
           stopSpeech();
           if (recognition) {
             try { recognition.stop(); } catch (e) {}
@@ -1327,6 +1470,9 @@
           translateQueue = [];
           lastAccepted = { text: "", at: 0 };
           historyList.innerHTML = "";
+          finalBuffer = "";
+          clearTimeout(finalTimer);
+          finalTimer = null;
           liveEn.innerHTML = '<span class="interim">' + esc(mode().srcPlaceholder) + '</span>';
           liveEs.innerHTML = '<span class="placeholder">' + esc(mode().tgtPlaceholder) + '</span>';
           liveSrcLabel.textContent = mode().srcPanel;
@@ -1342,13 +1488,14 @@
           manualInput.value = "";
           liveEn.textContent = text;
           if (currentMode === "auto") {
-            var dk = detectDirForText(text);
-            var d = MODES[dk];
-            lastAccepted = { text: text, at: Date.now() };
-            addEntry(text, d);
-            showToast("Idioma detectado: " + d.badge + ". Traduciendo…");
+            detectSourceLanguage(text).then(function (det) {
+              var src = (det === "es" || det === "en") ? det : currentSrcFromRecog();
+              var d = MODES[dirForSource(src)];
+              commitSentence(text, d);
+              showToast("Idioma detectado: " + d.badge + ". Traduciendo…");
+            });
           } else {
-            addEntry(text, mode());
+            commitSentence(text, mode());
             showToast("Traduciendo la frase escrita…");
           }
         });
@@ -1362,6 +1509,14 @@
         /* ---------- Selector de dirección ---------- */
         function applyMode(newMode, keepLive) {
           if (!MODES[newMode]) return;
+          if (finalBuffer && newMode !== currentMode) {
+            var raw = finalBuffer;
+            finalBuffer = "";
+            clearTimeout(finalTimer);
+            finalTimer = null;
+            var oldDir = currentMode === "auto" ? resolvedDir() : mode();
+            commitSentence(raw, oldDir);
+          }
           var wasListening = listening;
           if (wasListening) {
             listening = false;
@@ -1425,6 +1580,7 @@
           showAlert("El reconocimiento de voz funciona mejor en Google Chrome o Microsoft Edge. Si algo falla al hablar, ábrela en uno de esos dos navegadores.");
         }
         refreshHistoryUI();
+        applyMode(currentMode, false);
 
         /* Ganchos para pruebas automáticas (no aparecen en la pantalla). */
         window.__traductor = {
@@ -1444,11 +1600,14 @@
             onRecognitionResult(event);
             return true;
           },
+          flush: function () { flushFinalBuffer(); },
           translate: translate,
           applyMode: applyMode,
           startListening: startListening,
           stopListening: stopListening,
           beginRecognition: beginRecognition,
+          parseGooglePayload: parseGooglePayload,
+          prepareForTranslation: prepareForTranslation,
           getState: function () {
             return {
               listening: listening,
@@ -1456,6 +1615,8 @@
               recogLang: recogLang,
               ttsOn: ttsOn,
               autoSwap: autoSwap,
+              finalBuffer: finalBuffer,
+              lastTranslateUrl: lastTranslateUrl,
               entries: entries.map(function (e) {
                 return { srcText: e.srcText, tgtText: e.tgtText, src: e.src, tgt: e.tgt, badge: e.badge };
               })
