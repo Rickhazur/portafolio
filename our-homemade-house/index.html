@@ -176,6 +176,10 @@ textarea.report{white-space:pre-wrap;min-height:230px;background:#FFFEFA;line-he
 .canvaRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
 .canvaRow input{flex:1;min-width:160px;width:auto}
 .roster .chk{display:flex;align-items:center;gap:8px;margin:4px 0}
+.trkAtt{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.trkAttList{margin-top:4px}
+.groupKid{padding:12px 0;border-top:1px solid var(--line)}
+.groupKid:first-child{border-top:0;padding-top:0}
 .att{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 .attHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .attHead strong{font-family:var(--display);font-weight:500;font-size:17px}
@@ -222,6 +226,27 @@ textarea.report{white-space:pre-wrap;min-height:230px;background:#FFFEFA;line-he
 .statusBox.err{background:var(--errbg);border:1px solid #E7B8B2;color:var(--err)}
 .statusBox.info{background:var(--infobg);border:1px solid #BFD3E3;color:var(--info)}
 #toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--forest);color:#fff;padding:12px 20px;border-radius:4px;font-weight:500;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.kidTrayWrap{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;box-shadow:var(--shadow)}
+.kidTray{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;padding:4px 0}
+.kidCard{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;max-width:100%;min-width:min(100%,260px)}
+.kidCard:focus-visible,.rosterChip:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.kidCard.isDragging,.rosterChip.isDragging{opacity:.4}
+.kidCard .who2{flex:1;min-width:120px}
+.kidCard .who2 strong{display:block;font-size:16px}
+.kidCard .who2 span{color:var(--muted);font-size:14px}
+.addToClass{margin:0 0 0 auto}
+.addToClass select{width:auto;min-width:150px;margin:0;min-height:38px;padding:6px 10px}
+.classDrop{transition:box-shadow .15s,background .15s}
+.card[data-drop-class].dropOver,.classDrop.dropOver,#assignBoard .card.dropOver{box-shadow:0 0 0 3px var(--forest);background:var(--soft)}
+.kidTrayWrap.dropOver{box-shadow:0 0 0 3px var(--forest);background:var(--soft)}
+.rosterChips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.rosterChip{display:inline-flex;align-items:center;gap:4px;background:var(--sage);color:var(--forest);border-radius:99px;padding:4px 4px 4px 10px;font-size:14px;font-weight:500;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rosterChip .chipX{appearance:none;border:0;background:transparent;color:var(--forest);width:26px;height:26px;min-height:26px;border-radius:50%;padding:0;margin:0;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.rosterChip .chipX:hover,.rosterChip .chipX:focus-visible{background:var(--errbg);color:var(--err)}
+.dndGhost{position:fixed;z-index:500;pointer-events:none;background:var(--forest);color:#fff;padding:8px 14px;border-radius:99px;font-weight:500;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translate(-20%,-110%);white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis}
+body.dnd-on{cursor:grabbing;user-select:none;-webkit-user-select:none}
+body.dnd-on *{cursor:grabbing!important}
 
 @media(max-width:640px){
  .wm2{font-size:16px;letter-spacing:.15em}.wm1{font-size:10px}
@@ -406,7 +431,7 @@ function sanitizeDB(d){
  const oldA=Array.isArray(d.automations)?d.automations:[];
  o.automations=REMINDERS.map(r=>{const old=oldA.find(a=>a&&a.id===r.id); return {id:r.id,name:r.name,desc:r.desc,on:old?!!old.on:true}});
  o.reports=d.reports&&typeof d.reports==='object'&&!Array.isArray(d.reports)?d.reports:{};
- return o;
+ return purgeLegacySeed(o);
 }
 
 /* ---------- per-device view state (who is looking, which tab) — never shared ---------- */
@@ -415,7 +440,7 @@ const VIEW_ALIAS={reports:'messages',auto:'reminders'};
 let UI=(function(){try{const u=JSON.parse(localStorage.getItem(UI_KEY)); return u&&typeof u==='object'?u:{}}catch(e){return {}}})();
 function saveUI(){ try{localStorage.setItem(UI_KEY,JSON.stringify({user:DB.user,userFor:UI.userFor||'',view:DB.view,attDate:UI.attDate||'',payMonth:UI.payMonth||'',famFilter:UI.famFilter||'all',trkStu:UI.trkStu||'',readyFam:UI.readyFam||'',allTeachers:!!UI.allTeachers,onboardDismissed:!!UI.onboardDismissed,onboardDone:Object.assign({family:false,attendance:false,payment:false,report:false},UI.onboardDone||{})}))}catch(e){} }
 function full(){ const o=JSON.parse(JSON.stringify(DB)); delete o.user; delete o.view; return o; }   /* everything, owner's own backup only */
-function shared(){ const o=full(); delete o.payments; delete o.billing; (o.families||[]).forEach(f=>{ delete f.fee; }); o.msgLog=(o.msgLog||[]).filter(m=>m.type!=='payment'); return o; }   /* what goes to the shared Supabase row and the shared local copy: never any payment data */
+function shared(){ const o=purgeLegacySeed(full()); delete o.payments; delete o.billing; (o.families||[]).forEach(f=>{ delete f.fee; }); o.msgLog=(o.msgLog||[]).filter(m=>m.type!=='payment'); return o; }   /* what goes to the shared Supabase row and the shared local copy: never any payment data, and never the v1 example seed */
 
 let DB; try{const raw=JSON.parse(localStorage.getItem(KEY)); DB=raw?sanitizeDB(raw):emptyState()}catch(e){DB=emptyState()}
 DB.user=(UI.user==='Ricardo'||UI.user==='Samantha')?UI.user:'Samantha';
@@ -598,10 +623,35 @@ function closeDlg(){const d=document.getElementById('dlg'); if(d.open) d.close()
 function setUser(u){ if(!isOwner()) return; DB.user=u; UI.userFor=SESSION&&SESSION.user?SESSION.user.email:''; saveUI(); render()}   /* local only: never saved to the shared row */
 function go(v){ if(v==='payments'&&!isOwner()) v='today'; DB.view=v; saveUI(); render(); window.scrollTo({top:0})}
 function pickUser(session){ if(String(session&&session.user&&session.user.email||'').trim().toLowerCase()!==OWNER_EMAIL) return 'Ricardo'; const em=session&&session.user?session.user.email:''; if(UI.userFor===em&&(UI.user==='Samantha'||UI.user==='Ricardo')) return UI.user; return nameFromSession(session); }
-function masteryAvg(sid){let t=0,n=0; DB.units.forEach(u=>u.lessons.forEach(l=>{if(l.mastery&&sid in l.mastery){t+=l.mastery[sid];n++}})); return n?Math.round(t/n):0}
-function readyBadge(sid){return masteryAvg(sid)>=80?'<span class="starBadge">Ready for the next lesson</span>':''}
 function isExampleItem(kind,item){ const m=LEGACY_DEMO[kind]; if(!m) return false; return Array.isArray(m)?m.includes(item.id):(item.id in m && m[item.id]===(item.name!==undefined?item.name:item.title)); }
 function hasExampleData(){return DB.families.some(f=>isExampleItem('families',f))||DB.students.some(s=>isExampleItem('students',s))||DB.classes.some(c=>isExampleItem('classes',c))||DB.units.some(u=>isExampleItem('units',u))}
+/* Drop the original v1 seed (matched by id AND original name) on load, merge and push, so an old tab cannot put it back in the shared house. Real records, including classes that only had seed children on the roster, are kept. */
+function purgeLegacySeed(d){
+ if(!d||typeof d!=='object') return d;
+ const famIds=new Set((d.families||[]).filter(f=>isExampleItem('families',f)).map(f=>f.id));
+ const stuIds=new Set((d.students||[]).filter(s=>isExampleItem('students',s)||famIds.has(s.familyId)).map(s=>s.id));
+ d.families=(d.families||[]).filter(f=>!famIds.has(f.id));
+ d.students=(d.students||[]).filter(s=>!stuIds.has(s.id));
+ d.classes=(d.classes||[]).filter(c=>!isExampleItem('classes',c));
+ (d.classes||[]).forEach(c=>{ c.studentIds=(c.studentIds||[]).filter(id=>!stuIds.has(id)); });
+ d.units=(d.units||[]).filter(u=>!isExampleItem('units',u));
+ (d.units||[]).forEach(u=>(u.lessons||[]).forEach(l=>{ if(l.mastery) stuIds.forEach(id=>delete l.mastery[id]); }));
+ d.logs=(d.logs||[]).filter(l=>!(LEGACY_DEMO.logs||[]).includes(l.id) && !stuIds.has(l.studentId));
+ d.msgLog=(d.msgLog||[]).filter(m=>!famIds.has(m.familyId));
+ Object.keys(d.attendance||{}).forEach(dt=>{
+  const byC=d.attendance[dt]; if(!byC||typeof byC!=='object') return;
+  Object.keys(byC).forEach(cid=>{ stuIds.forEach(id=>{ if(byC[cid]) delete byC[cid][id]; }); if(byC[cid]&&!Object.keys(byC[cid]).length) delete byC[cid]; });
+  if(!Object.keys(byC).length) delete d.attendance[dt];
+ });
+ if(d.payments&&typeof d.payments==='object') Object.keys(d.payments).forEach(mk=>{
+  famIds.forEach(id=>{ if(d.payments[mk]) delete d.payments[mk][id]; });
+  if(d.payments[mk]&&!Object.keys(d.payments[mk]).length) delete d.payments[mk];
+ });
+ return d;
+}
+function realUnits(){ return (DB.units||[]).filter(u=>!isExampleItem('units',u)); }
+function masteryAvg(sid,units){ units=units||DB.units; let t=0,n=0; units.forEach(u=>u.lessons.forEach(l=>{if(l.mastery&&sid in l.mastery){t+=l.mastery[sid];n++}})); return n?Math.round(t/n):0}
+function readyBadge(sid,units){ return masteryAvg(sid,units)>=80?'<span class="starBadge">Ready for the next lesson</span>':''}
 
 /* ---------- contact checks, links ---------- */
 function phoneInfo(p){
@@ -652,6 +702,31 @@ function attendanceBlock(c,date){
 }
 function attCounts(sid,fromDate,toDate){ let p=0,a=0,e=0; Object.keys(DB.attendance).forEach(dt=>{ if(dt<fromDate||dt>toDate) return; const byC=DB.attendance[dt]; Object.keys(byC).forEach(cid=>{ const v=byC[cid][sid]; if(v==='present')p++; else if(v==='absent')a++; else if(v==='excused')e++; }); }); return {p:p,a:a,e:e}; }
 function weekBounds(){const s=weekStartStr(new Date()); return [s,addDays(s,6)]}
+function attHistory(sid){
+ const rows=[];
+ Object.keys(DB.attendance||{}).sort().reverse().forEach(dt=>{
+  const byC=DB.attendance[dt]; if(!byC||typeof byC!=='object') return;
+  Object.keys(byC).forEach(cid=>{ const v=byC[cid]&&byC[cid][sid]; if(v==='present'||v==='absent'||v==='excused'){ const c=DB.classes.find(x=>x.id===cid); rows.push({date:dt,cid,title:c?c.title:'(removed class)',time:c&&c.time?c.time:'',status:v}); }
+ });});
+ return rows;
+}
+function attTotals(sid){ let p=0,a=0,e=0; attHistory(sid).forEach(r=>{ if(r.status==='present')p++; else if(r.status==='absent')a++; else e++; }); return {p,a,e,n:p+a+e}; }
+function classesTodayFor(sid){ const day=DAYS[new Date().getDay()]; return DB.classes.filter(c=>c.studentIds.includes(sid)&&c.days.includes(day)); }
+function attPill(st){ return st==='present'?'ok':st==='absent'?'err':'warn'; }
+function attLabel(st){ return st==='present'?'Present':st==='absent'?'Absent':'Excused'; }
+function trackerAttBlock(s){
+ const today=todayStr(), week=attCounts(s.id,weekBounds()[0],weekBounds()[1]), all=attTotals(s.id), hist=attHistory(s.id).slice(0,20), todayCls=classesTodayFor(s.id);
+ const b=(cid,val,cls,label)=>{ const v=attGet(today,cid,s.id); return `<button class="${cls}" data-att="${s.id}:${val}" data-att-class="${cid}" aria-pressed="${v===val}" onclick="setAtt('${today}','${cid}','${s.id}','${val}')">${label}</button>`; };
+ let h=`<div class="trkAtt" id="trkAtt"><div class="attHead"><strong>Attendance</strong></div>
+  <p class="help">This week: ${week.p} present, ${week.a} absent, ${week.e} excused. All recorded: ${all.p} present, ${all.a} absent, ${all.e} excused.</p>`;
+ if(todayCls.length){
+  h+=`<p class="help" style="margin-top:10px"><b>Today — ${esc(fmtDay(today))}</b>. Marks you make here are the same attendance as on Today and Classes.</p>`;
+  h+=todayCls.map(c=>`<div class="attRow" data-trk-att="${c.id}"><span class="nm">${esc(c.title)}${c.time?' · '+esc(c.time):''}</span><span class="seg" role="group" aria-label="Today’s attendance for ${esc(s.name)} in ${esc(c.title)}">${b(c.id,'present','p','Present')}${b(c.id,'absent','a','Absent')}${b(c.id,'excused','e','Excused')}</span></div>`).join('');
+ } else h+=`<p class="help">This child has no class on the schedule today. Past sessions are listed below when they exist.</p>`;
+ if(hist.length){ h+=`<div class="trkAttList"><p class="help" style="margin-top:12px"><b>Recent sessions</b></p>${hist.map(r=>`<div class="sumRow" data-att-hist="${r.date}:${r.cid}"><span><strong>${esc(fmtDate(r.date))}</strong> · ${esc(r.title)}${r.time?' · '+esc(r.time):''}</span><span class="pill ${attPill(r.status)}">${attLabel(r.status)}</span></div>`).join('')}</div>`; }
+ else if(!todayCls.length) h+=`<p class="help">No attendance has been recorded for this child yet.</p>`;
+ return h+`</div>`;
+}
 
 /* ---------- payments ---------- */
 function payRec(mk,fid){return DB.payments[mk]&&DB.payments[mk][fid]||null}
@@ -808,7 +883,11 @@ function saveFamily(id){
  const keep=new Set();
  rows.forEach(r=>{ const ex=r.id&&stu(r.id); if(ex){ ex.name=r.name; ex.age=r.age; ex.grade=r.grade; ex.familyId=fid; keep.add(ex.id);} else { const nid=uid('s'); DB.students.push({id:nid,name:r.name,age:r.age,grade:r.grade,familyId:fid,color:DB.students.length%AV.length,needs:'',did:''}); keep.add(nid);} });
  kidsOf(fid).filter(k=>!keep.has(k.id)).forEach(k=>removeStudent(k.id));
- save(); closeDlg(); render(); toast('Family saved ✓');
+ save(); closeDlg();
+ DB.view='families'; saveUI(); render();
+ const kidN=kidsOf(fid).length;
+ toast(kidN?(DB.classes.length?'Family saved ✓. Drag a child onto a class to add them to the roster.':'Family saved ✓. Add a class in Classes, then drag the children onto it.'):'Family saved ✓');
+ const board=document.getElementById('assignBoard'); if(board) board.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function removeStudent(sid){
  DB.students=DB.students.filter(s=>s.id!==sid);
@@ -939,10 +1018,130 @@ function removePlanStep(cid,sid){ const root=document.querySelector('[data-plan=
  const next=classPlan(c).filter(s=>s.id!==sid); c.plan=next.length?next:emptyPlan(); c.steps=stepsFromPlan(c.plan);
  flushLock=true; save(); render(); flushLock=false; }
 function toggleRoster(cid,sid,on){ savePlanFields(cid); const c=DB.classes.find(x=>x.id===cid); if(!c) return; const set=new Set(c.studentIds); if(on) set.add(sid); else set.delete(sid); c.studentIds=[...set]; save(); render(); }
+function addToRoster(cid,sid){
+ const c=DB.classes.find(x=>x.id===cid), s=stu(sid); if(!c||!s) return false;
+ if((c.studentIds||[]).includes(sid)){ toast(s.name+' is already in “'+c.title+'”.'); return false; }
+ try{ savePlanFields(cid); }catch(e){}
+ c.studentIds=(c.studentIds||[]).concat([sid]);
+ save(); render();
+ toast(s.name+' added to “'+c.title+'” ✓');
+ return true;
+}
+function removeFromRoster(cid,sid){
+ const c=DB.classes.find(x=>x.id===cid), s=stu(sid); if(!c) return false;
+ if(!(c.studentIds||[]).includes(sid)) return false;
+ try{ savePlanFields(cid); }catch(e){}
+ c.studentIds=c.studentIds.filter(x=>x!==sid);
+ save(); render();
+ toast((s?s.name:'Child')+' removed from “'+c.title+'”.');
+ return true;
+}
+function addToClassSelect(sid,sel){ const cid=sel.value; sel.value=''; if(cid) addToRoster(cid,sid); }
+function classesForKid(sid){ return DB.classes.filter(c=>(c.studentIds||[]).includes(sid)); }
+function rosterChipHtml(c,s){
+ return `<span class="rosterChip" data-roster-chip data-chip-class="${c.id}" data-chip-stu="${s.id}" tabindex="0">${esc(s.name)} <button type="button" class="chipX" aria-label="Remove ${esc(s.name)} from ${esc(c.title)}">×</button></span>`;
+}
+function rosterChipsHtml(c){
+ const kids=(c.studentIds||[]).map(stu).filter(Boolean);
+ return `<div class="rosterChips" data-roster-chips="${c.id}">${kids.map(s=>rosterChipHtml(c,s)).join('')||'<span class="help" style="margin:0">No children on this roster yet. Drag a child here, use Add to class, or tick a name below.</span>'}</div>`;
+}
+function kidCardHtml(s){
+ const on=classesForKid(s.id), rest=DB.classes.filter(c=>!(c.studentIds||[]).includes(s.id));
+ const add=DB.classes.length?`<label class="addToClass"><span class="sr-only">Add ${esc(s.name)} to a class</span><select data-add-class-for="${s.id}" aria-label="Add ${esc(s.name)} to a class" onchange="addToClassSelect('${s.id}',this)" ${rest.length?'':'disabled'}><option value="">${rest.length?'Add to class…':'On every class'}</option>${rest.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select></label>`:'';
+ const chips=on.length?`<div class="rosterChips" style="margin:6px 0 0;flex-basis:100%">${on.map(c=>`<span class="rosterChip" data-roster-chip data-chip-class="${c.id}" data-chip-stu="${s.id}" tabindex="0">${esc(c.title)} <button type="button" class="chipX" aria-label="Remove ${esc(s.name)} from ${esc(c.title)}">×</button></span>`).join('')}</div>`:'';
+ return `<div class="kidCard" data-kid-card="${s.id}" tabindex="0"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><div class="who2"><strong>${esc(s.name)}</strong><span>${esc(fam(s.familyId).name)}${s.age?' · Age '+s.age:''}</span></div>${add}${chips}</div>`;
+}
+function kidsTrayHtml(kids){
+ kids=(kids||DB.students.slice()).slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
+ return `<div class="kidTrayWrap" id="kidTray" data-kid-tray data-drop-remove="1"><p class="help" style="margin-top:0">Drag a child onto a class to add them to the roster, or use <b>Add to class</b>. Drag a name back here, or tap ×, to remove them. This is the same roster as attendance, Today and My Group.</p><div class="kidTray">${kids.length?kids.map(kidCardHtml).join(''):'<p class="help">Add a family with children first, then drag them onto a class.</p>'}</div></div>`;
+}
+function classDropCardHtml(c){
+ const kids=(c.studentIds||[]).map(stu).filter(Boolean);
+ return `<article class="card classDrop" data-drop-class="${c.id}" style="--sc:${subjColor(c.subject)}"><div class="cardHead"><div class="subj">${esc(c.subject)}${c.time?' · '+esc(c.time):''}${c.days.length?' · '+esc(c.days.join(', ')):''}</div><h3>${esc(c.title)}</h3><div class="meta">Drop a child here to add them · With ${esc(c.teacher)}</div></div><div class="body">${rosterChipsHtml(c)}</div></article>`;
+}
+function assignBoardHtml(kids){
+ if(!DB.students.length && !kids) return '';
+ const list=kids||null;
+ let h=`<div id="assignBoard" class="assignBoard"><div class="sectionHead"><h2>Add children to a class</h2></div>`;
+ if(!DB.classes.length) return h+`<div class="empty"><h3>No classes yet</h3><p>Add a class in <a href="#" onclick="go('classes');return false">Classes</a>, then come back here and drag a child onto it.</p></div></div>`;
+ return h+kidsTrayHtml(list)+`<div class="grid" style="margin-top:14px">${DB.classes.map(classDropCardHtml).join('')}</div></div>`;
+}
+let dnd=null;
+function dndInteractive(el){ return el.closest && el.closest('button, select, a, input, textarea, label.addToClass'); }
+function dndSource(e){
+ if(e.isPrimary===false) return null;
+ if(e.pointerType==='mouse' && e.button!==0) return null;
+ if(dndInteractive(e.target)) return null;
+ const chip=e.target.closest('[data-roster-chip]');
+ if(chip) return {sid:chip.getAttribute('data-chip-stu'), fromClass:chip.getAttribute('data-chip-class')||'', el:chip};
+ const card=e.target.closest('[data-kid-card]');
+ if(card) return {sid:card.getAttribute('data-kid-card'), fromClass:'', el:card};
+ return null;
+}
+function dndClear(){
+ if(!dnd) return;
+ document.removeEventListener('pointermove', onKidPointerMove, true);
+ document.removeEventListener('pointerup', onKidPointerUp, true);
+ document.removeEventListener('pointercancel', onKidPointerUp, true);
+ document.body.classList.remove('dnd-on');
+ if(dnd.ghost) dnd.ghost.remove();
+ if(dnd.over) dnd.over.classList.remove('dropOver');
+ if(dnd.el) dnd.el.classList.remove('isDragging');
+ try{ if(dnd.el&&dnd.pointerId!=null) dnd.el.releasePointerCapture(dnd.pointerId); }catch(e){}
+ dnd=null;
+}
+function onKidPointerDown(e){
+ const src=dndSource(e); if(!src||!src.sid) return;
+ dnd={sid:src.sid, fromClass:src.fromClass, el:src.el, startX:e.clientX, startY:e.clientY, pointerId:e.pointerId, moved:false, ghost:null, over:null};
+ try{ src.el.setPointerCapture(e.pointerId); }catch(err){}
+ document.addEventListener('pointermove', onKidPointerMove, {capture:true, passive:false});
+ document.addEventListener('pointerup', onKidPointerUp, {capture:true, passive:false});
+ document.addEventListener('pointercancel', onKidPointerUp, {capture:true, passive:false});
+}
+function dndHit(x,y){
+ const ghost=dnd&&dnd.ghost; if(ghost) ghost.style.visibility='hidden';
+ const el=document.elementFromPoint(x,y);
+ if(ghost) ghost.style.visibility='visible';
+ if(!el) return null;
+ const drop=el.closest('[data-drop-class]');
+ if(drop) return drop;
+ const rem=el.closest('[data-drop-remove], [data-kid-tray]');
+ return rem||null;
+}
+function onKidPointerMove(e){
+ if(!dnd||e.pointerId!==dnd.pointerId) return;
+ const dx=e.clientX-dnd.startX, dy=e.clientY-dnd.startY;
+ if(!dnd.moved){ if(Math.hypot(dx,dy)<8) return; dnd.moved=true; document.body.classList.add('dnd-on'); dnd.el.classList.add('isDragging'); const s=stu(dnd.sid); dnd.ghost=document.createElement('div'); dnd.ghost.className='dndGhost'; dnd.ghost.setAttribute('aria-hidden','true'); dnd.ghost.textContent=s?s.name:'Child'; document.body.appendChild(dnd.ghost); }
+ e.preventDefault();
+ dnd.ghost.style.left=e.clientX+'px'; dnd.ghost.style.top=e.clientY+'px';
+ const edge=48; if(e.clientY<edge) window.scrollBy(0,-16); else if(e.clientY>window.innerHeight-edge) window.scrollBy(0,16);
+ const hit=dndHit(e.clientX,e.clientY);
+ if(dnd.over && dnd.over!==hit) dnd.over.classList.remove('dropOver');
+ dnd.over=hit; if(hit) hit.classList.add('dropOver');
+}
+function onKidPointerUp(e){
+ if(!dnd||e.pointerId!==dnd.pointerId) return;
+ const sid=dnd.sid, fromClass=dnd.fromClass, moved=dnd.moved, over=dnd.over;
+ dndClear();
+ if(!moved) return;
+ if(over && over.getAttribute('data-drop-class')){ addToRoster(over.getAttribute('data-drop-class'), sid); return; }
+ if(fromClass && over && (over.hasAttribute('data-drop-remove') || over.hasAttribute('data-kid-tray') || over.closest('[data-kid-tray]'))){ removeFromRoster(fromClass, sid); }
+}
+function onChipXClick(e){
+ const btn=e.target.closest('.chipX'); if(!btn) return;
+ const chip=btn.closest('[data-roster-chip]'); if(!chip) return;
+ e.preventDefault(); e.stopPropagation();
+ removeFromRoster(chip.getAttribute('data-chip-class'), chip.getAttribute('data-chip-stu'));
+}
+function bindKidDnd(){
+ if(bindKidDnd.done) return; bindKidDnd.done=true;
+ document.addEventListener('pointerdown', onKidPointerDown, {passive:false});
+ document.addEventListener('click', onChipXClick);
+}
 function saveCanvaLink(cid){ savePlanFields(cid); const el=document.getElementById('canva-'+cid); const c=DB.classes.find(x=>x.id===cid); if(!el||!c) return; const v=el.value.trim(); if(v&&!/^https:\/\//i.test(v)){ toast('The Canva link should start with https://'); return; } c.canva=v; save(); render(); toast(v?'Canva link saved ✓':'Canva link removed.'); }
 function rosterBlock(c){
  const kids=DB.students.slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
- let h=`<div class="roster" data-roster="${c.id}"><div class="rosterHead"><strong>Roster</strong></div><p class="help">Tick the children who come to this class. Changes save automatically.</p>`;
+ let h=`<div class="roster" data-roster="${c.id}"><div class="rosterHead"><strong>Roster</strong></div><p class="help">Drop a child here, use Add to class, or tick the names. Changes save automatically and are the same roster as Today, attendance and My Group.</p>`+rosterChipsHtml(c);
  if(!kids.length) return h+`<p class="help">Add a family with children first (Families tab).</p></div>`;
  return h+kids.map(s=>`<label class="chk"><input type="checkbox" class="roster-stu" data-roster-stu="${s.id}" ${c.studentIds.includes(s.id)?'checked':''} onchange="toggleRoster('${c.id}','${s.id}',this.checked)"> ${esc(s.name)} <span class="help" style="margin:0">— ${esc(fam(s.familyId).name)}</span></label>`).join('')+`</div>`;
 }
@@ -953,7 +1152,7 @@ function canvaBlock(c){
 function classCard(c,date,withAtt,withEdit){
  const col=subjColor(c.subject); const plan=classPlan(c);
  const meets=date&&c.days.includes(DAYS[parseYmd(date).getDay()]);
- return `<article class="card" data-class="${c.id}" style="--sc:${col}"><div class="cardHead"><div class="subj">${esc(c.subject)}${c.time?' · '+esc(c.time):''}${c.days.length?' · '+esc(c.days.join(', ')):''}</div><h3>${esc(c.title)}</h3><div class="meta">With ${esc(c.teacher)}</div></div><div class="body">`+
+ return `<article class="card" data-class="${c.id}" data-drop-class="${c.id}" style="--sc:${col}"><div class="cardHead"><div class="subj">${esc(c.subject)}${c.time?' · '+esc(c.time):''}${c.days.length?' · '+esc(c.days.join(', ')):''}</div><h3>${esc(c.title)}</h3><div class="meta">With ${esc(c.teacher)}</div></div><div class="body">`+
   (c.topic?`<p><strong>Teach today:</strong> ${esc(c.topic)}</p>`:'')+
   `<label for="mat-${c.id}">Materials for the class</label><input id="mat-${c.id}" data-class-materials="${c.id}" value="${esc(c.materials)}" placeholder="Slides, flashcards, notebook…" onchange="savePlanFields('${c.id}')">`+
   canvaBlock(c)+
@@ -972,14 +1171,14 @@ const START_STEPS=[
 ];
 const HELP={
  today:{title:'Today',body:'<p>This is your home page for the day. Each class on Today (and on Classes) has its Canva lesson, the steps of the class, attendance, and the roster.</p><ol><li>Tap <b>Open in Canva</b> to open the lesson, or paste a Canva link and tap <b>Save Canva link</b>.</li><li>Write the steps of the class (warm-up, presentation, practice, wrap-up) and the materials for each one. Tap <b>+ Add a step</b> if you need more.</li><li>Under <b>Roster</b>, tick the children who come to this class.</li><li>Use the buttons under <b>Attendance</b> to mark each child <b>Present</b>, <b>Absent</b> or <b>Excused</b>.</li><li>Yellow notes appear if a payment is late or a weekly report is still to send. They only remind you — nothing is sent by itself.</li><li>A message near the top, sometimes with a yellow button, means your work is saving automatically. You do not need to do anything.</li></ol>'},
- families:{title:'Families',body:'<p>This is your list of families.</p><ol><li>Tap <b>+ New family</b>.</li><li>Fill in the family name, the parents, a phone number that starts with <b>+</b> and the country code (for example +1 for the United States), an email, and the children.</li><li>Tick the boxes if the parents are happy to get WhatsApp or email.</li><li>Tap <b>Save family</b>. Everything saves automatically.</li></ol>'},
- classes:{title:'Classes',body:'<p>This is where you add a class, and also where you run it — the same tools as on Today, for any day you pick at the top.</p><ol><li>Tap <b>+ New class</b> to set the name, days, time and teacher.</li><li>On the class card, paste the <b>Canva</b> link, write the <b>steps of the class</b> (warm-up, presentation, practice, wrap-up) with materials, tick the <b>roster</b>, and take <b>attendance</b>.</li><li>Tap <b>Edit class</b> if you want to change the name, days or time.</li></ol>'},
+ families:{title:'Families',body:'<p>This is your list of families.</p><ol><li>Tap <b>+ New family</b>.</li><li>Fill in the family name, the parents, a phone number that starts with <b>+</b> and the country code (for example +1 for the United States), an email, and the children.</li><li>Tick the boxes if the parents are happy to get WhatsApp or email.</li><li>Tap <b>Save family</b>. Each child appears as a card. Drag the card onto a class (or use <b>Add to class</b>) to put them on that roster. Tap × on a name, or drag it back, to remove them.</li></ol>'},
+ classes:{title:'Classes',body:'<p>This is where you add a class, and also where you run it — the same tools as on Today, for any day you pick at the top.</p><ol><li>Tap <b>+ New class</b> to set the name, days, time and teacher.</li><li>Drag a child from the cards at the top onto a class (or use <b>Add to class</b>) to put them on the roster. Tap × on a name, or drag it back, to remove them. You can still tick names under <b>Roster</b>.</li><li>On the class card, paste the <b>Canva</b> link, write the <b>steps of the class</b>, and take <b>attendance</b>.</li><li>Tap <b>Edit class</b> if you want to change the name, days or time.</li></ol>'},
  payments:{title:'Payments',body:'<p>Each active family has a monthly fee.</p><ol><li>When the money arrives, tap <b>Mark paid</b>.</li><li>If a payment is late, it is marked Overdue.</li><li>Tap <b>Remind</b> if you want to draft a message — you still send it yourself in WhatsApp or email.</li></ol><p>Use <b>Track payments from</b> so months before you started with this app are not marked late.</p>'},
  messages:{title:'Messages',body:'<p>This is where you write to parents.</p><ol><li>Under <b>Ready this week</b>, choose a family from the list (the children’s names are there too). A <b>✓</b> means that weekly report is already marked as sent. The count, for example <b>1 of 3 sent</b>, stays visible at the top.</li><li>Tap <b>Prepare report</b> to open their weekly report, or choose the family and the kind of message below (weekly report, class reminder, or payment reminder).</li><li>Edit the words if you like.</li><li>Tap <b>Open WhatsApp</b> or <b>Open email</b>.</li><li>The message is <b>not sent</b> until you tap Send in WhatsApp or your mail app.</li><li>Come back and tap <b>Mark as sent</b> so you remember it is done.</li></ol>'},
- tracker:{title:'Student Tracker',body:'<p>This page does not show every child at once.</p><ol><li>Choose a student from the list at the top. The default is <b>Choose a student…</b>, so the page starts empty.</li><li>Only that child’s card appears. Write a short note about what they did, and what they need next.</li><li>Tap <b>Save notes</b> when you are done — the student you chose stays on the screen.</li></ol><p>These notes are used when you prepare the weekly report, so a few sentences here save time later.</p>'},
+ tracker:{title:'Student Tracker',body:'<p>This page does not show every child at once.</p><ol><li>Choose a student from the list at the top. The default is <b>Choose a student…</b>, so the page starts empty.</li><li>You will see that child’s <b>attendance</b>: totals, recent sessions (Present, Absent or Excused for each class date), and — if they have a class today — buttons to mark today’s attendance, the same record as on Today and Classes.</li><li>Write a short note about what they did, and what they need next. Tap <b>Save notes</b> when you are done — the student you chose stays on the screen.</li></ol><p>These notes are used when you prepare the weekly report, so a few sentences here save time later.</p>'},
  curriculum:{title:'Curriculum &amp; Canva',body:'<p>Your units and lessons live here, with a Canva link next to a lesson if you use one. This page is only for you — parents do not see it.</p><p>To open the Canva lesson, follow the steps of the class, take attendance and choose the roster, go to <b>Today</b> or <b>Classes</b> and use the class card there.</p>'},
  schedule:{title:'Schedule',body:'<p>The week at a glance: which class happens on which day. Tap a class if you want to edit it.</p>'},
- mygroup:{title:'My Group',body:'<p>This page is for Ricardo’s Spanish group: the children and how they are doing in each lesson. If you are Samantha, you can still look, then switch View as back to Samantha.</p>'},
+ mygroup:{title:'My Group',body:'<p>This page lists <b>your classes</b> — the ones you teach — with the children on each roster and their real lesson progress.</p><ol><li>Each card is one of your classes, with the days, the time, and who is on the roster.</li><li>Lesson bars come from units you add in <b>Curriculum &amp; Canva</b>. Sample lessons from the first version of the app are not shown here.</li></ol><p>If you are Samantha, use <b>View as</b> to look at Ricardo’s classes, then switch back.</p>'},
  reminders:{title:'Reminders',body:'<p>These are little reminders for you, shown on Today. Nothing here sends a message by itself. You can turn each reminder on or off.</p>'},
  settings:{title:'Settings',body:'<p>This page is for backup and connection settings. The safest thing here is <b>Export backup</b>, which downloads a copy of your families and classes to this device.</p><p>If you are not sure about the other options, leave them as they are and ask Ricardo.</p>'}
 };
@@ -1057,21 +1256,24 @@ function viewFamilies(){
  const flt=UI.famFilter||'all';
  let list=DB.families.filter(f=>flt==='all'||f.status===flt);
  const stLabel={active:'Active',paused:'Paused',waitlist:'Waitlist'}, stCls={active:'ok',paused:'mute',waitlist:'info'};
- let h=`<div class="sectionHead first"><h2>Families</h2><div class="btns"><select aria-label="Filter by enrollment" onchange="setFamFilter(this.value)" style="width:auto"><option value="all" ${flt==='all'?'selected':''}>All</option><option value="active" ${flt==='active'?'selected':''}>Active</option><option value="paused" ${flt==='paused'?'selected':''}>Paused</option><option value="waitlist" ${flt==='waitlist'?'selected':''}>Waitlist</option></select><button class="btn" onclick="editFamily()">+ New family</button></div></div><p class="lede">One profile per family: contact details, children, enrollment${isOwner()?', monthly fee':''} and whether the parents are happy to be messaged.</p>`;
+ let h=`<div class="sectionHead first"><h2>Families</h2><div class="btns"><select aria-label="Filter by enrollment" onchange="setFamFilter(this.value)" style="width:auto"><option value="all" ${flt==='all'?'selected':''}>All</option><option value="active" ${flt==='active'?'selected':''}>Active</option><option value="paused" ${flt==='paused'?'selected':''}>Paused</option><option value="waitlist" ${flt==='waitlist'?'selected':''}>Waitlist</option></select><button class="btn" onclick="editFamily()">+ New family</button></div></div><p class="lede">One profile per family: contact details, children, enrollment${isOwner()?', monthly fee':''} and whether the parents are happy to be messaged. After you save, drag a child’s card onto a class (or use Add to class) to put them on the roster.</p>`;
  if(!DB.families.length) return h+`<div class="empty"><h3>No families yet</h3><p>Add your first family to start tracking attendance${isOwner()?', payments':''} and messages.</p><div class="btns" style="margin-top:12px"><button class="btn" onclick="editFamily()">Add the first family</button><button class="btn ghost" onclick="loadExample()">Load example data (optional)</button></div></div>`;
  if(!list.length) h+=`<div class="empty">No ${esc(flt)} families.</div>`;
  h+=`<div class="grid">${list.map(f=>{const kids=kidsOf(f.id); const wa=canMsg(f,'whatsapp'), em=canMsg(f,'email');
   return `<article class="card" data-family="${f.id}"><div class="cardHead"><div class="subj"><span class="pill ${stCls[f.status]}" style="margin:0">${stLabel[f.status]}</span></div><h3>${esc(f.name)}</h3>${f.parents?`<div class="meta">${esc(f.parents)}</div>`:''}</div><div class="body">
   <dl class="kv"><dt>Phone</dt><dd>${f.phone?esc(f.phone):'<span style="color:var(--muted)">—</span>'}</dd><dt>Email</dt><dd>${f.email?esc(f.email):'<span style="color:var(--muted)">—</span>'}</dd><dt>Children</dt><dd>${kids.length?kids.map(k=>esc(k.name)+(k.age||k.grade?` <span style="color:var(--muted)">(${[k.age?k.age+' yrs':'',esc(k.grade)].filter(Boolean).join(', ')})</span>`:'')).join('<br>'):'<span style="color:var(--muted)">None yet</span>'}</dd>${isOwner()?`<dt>Monthly fee</dt><dd>${f.fee>0?esc(money(f.fee)):'<span style="color:var(--muted)">not set</span>'}</dd>`:''}<dt>Started</dt><dd>${f.startDate?esc(fmtDate(f.startDate)):'<span style="color:var(--muted)">—</span>'}</dd></dl>
+  ${kids.length?`<div class="kidTray" style="padding:8px 0 0">${kids.map(kidCardHtml).join('')}</div>`:''}
   <div class="chipsRow"><span class="pill ${wa.ok?'ok':'mute'}" title="${esc(wa.reason)}">WhatsApp ${f.okWhatsApp?'OK':'not allowed'}</span><span class="pill ${em.ok?'ok':'mute'}" title="${esc(em.reason)}">Email ${f.okEmail?'OK':'not allowed'}</span></div>
   ${f.notes?`<p style="color:var(--muted);font-size:15px">${esc(f.notes)}</p>`:''}
   <div class="btns" style="margin-top:12px"><button class="btn small" onclick="editFamily('${f.id}')">Edit</button><button class="btn small ghost" onclick="prepare('${f.id}','report')">Message</button><button class="btn small danger" onclick="delFamily('${f.id}')">Delete</button></div></div></article>`}).join('')}</div>`;
+ if(DB.students.length) h+=assignBoardHtml();
  return h;
 }
 function viewClasses(){
  const date=UI.attDate&&/^\d{4}-\d{2}-\d{2}$/.test(UI.attDate)?UI.attDate:todayStr();
  let h=`<div class="sectionHead first"><h2>Classes</h2><div class="btns"><button class="btn" onclick="editClass()">+ New class</button><button class="btn ghost" onclick="editStudent()">+ New child</button></div></div>
- <p class="lede">This is where you add a class, and also where you open the Canva lesson, write the steps, take attendance and choose the roster — the same tools as on Today, for any day you pick.</p>
+ <p class="lede">This is where you add a class, and also where you open the Canva lesson, write the steps, take attendance and choose the roster — the same tools as on Today, for any day you pick. Drag a child onto a class to add them to the roster.</p>
+ ${DB.students.length||DB.classes.length?kidsTrayHtml():''}
  <div class="sectionHead"><h2>Lesson for</h2><div class="btns"><button class="btn small ghost" onclick="setAttDate('${addDays(date,-1)}')" aria-label="Previous day">‹</button><input type="date" id="attDate" value="${date}" onchange="setAttDate(this.value)" style="width:auto" aria-label="Class date"><button class="btn small ghost" onclick="setAttDate('${addDays(date,1)}')" aria-label="Next day">›</button><button class="btn small ghost" onclick="setAttDate('${todayStr()}')">Today</button></div></div>
  <p class="help" style="margin-top:0">${esc(fmtDay(date))}. Attendance you mark below is for this date.</p>`;
  if(!DB.classes.length) h+=`<div class="empty"><h3>No classes yet</h3><p>Add a class, pick its days and time, paste a Canva link, write the steps, and choose which children are on the roster.</p></div>`;
@@ -1134,10 +1336,12 @@ function viewMessages(){
  if(recent.length) h+=`<div class="listRow"><h3>Recently marked as sent</h3>${recent.map(m=>`<div class="sumRow"><span>${logLine(m)}</span><button class="btn small ghost" onclick="undoSent('${m.id}')">Undo</button></div>`).join('')}</div>`;
  return h;
 }
-function trackerCard(s){ const c=attCounts(s.id,weekBounds()[0],weekBounds()[1]);
- return `<div class="listRow" id="trkCard" data-student="${s.id}"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><h3>${esc(s.name)}</h3><span class="pill">${esc(fam(s.familyId).name)}</span>${readyBadge(s.id)}<b style="margin-left:auto;color:var(--forest)">${masteryAvg(s.id)}% mastery</b></div><div class="bar" style="margin:10px 0"><i style="width:${masteryAvg(s.id)}%"></i></div><p class="help">This week: ${c.p} present, ${c.a} absent, ${c.e} excused.</p><label for="did-${s.id}">What we worked on</label><textarea id="did-${s.id}" rows="2">${esc(s.did)}</textarea><label for="needs-${s.id}">What they need next</label><textarea id="needs-${s.id}" rows="2">${esc(s.needs)}</textarea>${DB.units.some(u=>u.lessons.some(l=>l.mastery&&s.id in l.mastery))?'<label>Lesson mastery</label>':''}${DB.units.map(u=>u.lessons.filter(l=>l.mastery&&s.id in l.mastery).map(l=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap"><span style="flex:1;min-width:140px;font-size:15px">${esc(l.title)}</span><input type="range" min="0" max="100" step="20" value="${l.mastery[s.id]}" style="width:130px;min-height:30px;padding:0" onchange="setMastery('${u.id}','${l.id}','${s.id}',this.value)" aria-label="Mastery for ${esc(l.title)}"><b>${l.mastery[s.id]}%</b></div>`).join('')).join('')}<button class="btn" style="margin-top:12px" onclick="saveTracker('${s.id}')">Save notes for ${esc(s.name.split(' ')[0])}</button></div>`; }
+function trackerCard(s){ const units=realUnits(), avg=masteryAvg(s.id,units);
+ return `<div class="listRow" id="trkCard" data-student="${s.id}"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><h3>${esc(s.name)}</h3><span class="pill">${esc(fam(s.familyId).name)}</span>${readyBadge(s.id,units)}<b style="margin-left:auto;color:var(--forest)">${avg}% mastery</b></div><div class="bar" style="margin:10px 0"><i style="width:${avg}%"></i></div>`+
+  trackerAttBlock(s)+
+  `<label for="did-${s.id}">What we worked on</label><textarea id="did-${s.id}" rows="2">${esc(s.did)}</textarea><label for="needs-${s.id}">What they need next</label><textarea id="needs-${s.id}" rows="2">${esc(s.needs)}</textarea>${units.some(u=>u.lessons.some(l=>l.mastery&&s.id in l.mastery))?'<label>Lesson mastery</label>':''}${units.map(u=>u.lessons.filter(l=>l.mastery&&s.id in l.mastery).map(l=>`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap"><span style="flex:1;min-width:140px;font-size:15px">${esc(l.title)}</span><input type="range" min="0" max="100" step="20" value="${l.mastery[s.id]}" style="width:130px;min-height:30px;padding:0" onchange="setMastery('${u.id}','${l.id}','${s.id}',this.value)" aria-label="Mastery for ${esc(l.title)}"><b>${l.mastery[s.id]}%</b></div>`).join('')).join('')}<button class="btn" style="margin-top:12px" onclick="saveTracker('${s.id}')">Save notes for ${esc(s.name.split(' ')[0])}</button></div>`; }
 function viewTracker(){
- let h=`<div class="sectionHead first"><h2>Student Tracker</h2></div><p class="lede">Choose a student, then write what you worked on, what they need next, and lesson mastery. The weekly report in Messages is built from this page.</p>`;
+ let h=`<div class="sectionHead first"><h2>Student Tracker</h2></div><p class="lede">Choose a student to see their attendance, write what you worked on and what they need next, and update lesson mastery. The weekly report in Messages is built from this page.</p>`;
  if(!DB.students.length) return h+`<div class="empty">No children yet. Add a family with children first.</div>`;
  const list=DB.students.slice().sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
  const pick=list.some(s=>s.id===UI.trkStu)?UI.trkStu:'';
@@ -1154,11 +1358,21 @@ function viewSchedule(){
  const days=['Mon','Tue','Wed','Thu','Fri']; if(DB.classes.some(c=>c.days.includes('Sat'))) days.push('Sat'); if(DB.classes.some(c=>c.days.includes('Sun'))) days.push('Sun');
  return `<div class="sectionHead first"><h2>Our week at a glance</h2></div><p class="lede">Times are shown exactly as you typed them. If families live in different time zones, add the zone to the class time.</p><div class="sched">${days.map(d=>`<div class="day" style="--dc:${DAY_COLORS[d]}"><h4>${DAY_NAMES[d]}</h4>${DB.classes.filter(c=>c.days.includes(d)).map(c=>`<p style="margin:8px 0"><strong>${esc(c.time)}</strong><br>${esc(c.title)}<br><span style="color:var(--muted)">${esc(c.teacher)}</span></p>`).join('')||'<p style="color:var(--muted)">No classes</p>'}</div>`).join('')}</div>`;
 }
+function teacherClasses(){ return DB.classes.filter(c=>c.teacher===DB.user); }
 function viewMyGroup(){
- const ric=DB.students.filter(s=>DB.classes.some(c=>c.teacher==='Ricardo'&&c.studentIds.includes(s.id)));
- let h=`<div class="sectionHead first"><h2>My Group — Ricardo’s Spanish students</h2></div><p class="lede">Progress by lesson and by mastery. Children move on when they are ready.</p>`;
- if(!ric.length) return h+`<div class="empty">No children are assigned to a class taught by Ricardo yet.</div>`;
- return h+`<div class="grid">${ric.map(s=>`<article class="card"><div class="body"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><div><h3>${esc(s.name)}</h3><span style="color:var(--muted)">${esc(fam(s.familyId).name)}${s.age?' · Age '+s.age:''}</span></div><b style="margin-left:auto;font-size:24px;color:var(--forest);font-family:var(--display);font-weight:500">${masteryAvg(s.id)}%</b></div><div class="bar" style="margin:12px 0"><i style="width:${masteryAvg(s.id)}%"></i></div>${masteryAvg(s.id)>=80?'<p>'+readyBadge(s.id)+'</p>':''}${DB.units.filter(u=>u.title.includes('Spanish')).map(u=>`<p style="margin:10px 0 2px"><strong>${esc(u.title)}</strong></p>`+u.lessons.map(l=>`<div style="display:flex;justify-content:space-between;font-size:15px;padding:3px 0"><span>${esc(l.title)}</span><span><strong>${(l.mastery&&l.mastery[s.id])||0}%</strong></span></div><div class="bar"><i style="width:${(l.mastery&&l.mastery[s.id])||0}%"></i></div>`).join('')).join('')}${s.needs?`<p style="margin-top:12px"><strong>Needs:</strong> ${esc(s.needs)}</p>`:''}</div></article>`).join('')}</div>`;
+ const who=DB.user==='Samantha'?'Samantha':'Ricardo';
+ const list=teacherClasses();
+ const units=realUnits();
+ let h=`<div class="sectionHead first"><h2>My Group — ${esc(who)}</h2></div><p class="lede">Your classes, the children on each roster, and their real lesson progress. Sample lessons left over from the first version of the app are not shown here.</p>`;
+ if(!list.length) return h+`<div class="empty" id="groupEmpty"><h3>No classes yet</h3><p>${esc(who)} has no classes yet. Add one in Classes and choose the children on the roster.</p></div>`;
+ return h+`<div class="lessonGrid" id="groupGrid">${list.map(c=>{
+  const kids=c.studentIds.map(stu).filter(Boolean);
+  return `<article class="card" data-group-class="${c.id}" style="--sc:${subjColor(c.subject)}"><div class="cardHead"><div class="subj">${esc(c.subject)}${c.time?' · '+esc(c.time):''}${c.days.length?' · '+esc(c.days.join(', ')):''}</div><h3>${esc(c.title)}</h3><div class="meta">${kids.length?kids.length+' on the roster':'No children on the roster yet'}</div></div><div class="body">`+
+   (kids.length?kids.map(s=>{ const avg=masteryAvg(s.id,units), week=attCounts(s.id,weekBounds()[0],weekBounds()[1]);
+     const lessons=units.map(u=>u.lessons.filter(l=>l.mastery&&s.id in l.mastery).map(l=>`<div style="display:flex;justify-content:space-between;font-size:15px;padding:3px 0"><span>${esc(l.title)}</span><span><strong>${l.mastery[s.id]}%</strong></span></div><div class="bar"><i style="width:${l.mastery[s.id]}%"></i></div>`).join('')).join('');
+     return `<div class="groupKid" data-group-kid="${s.id}"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><div><h3>${esc(s.name)}</h3><span style="color:var(--muted)">${esc(fam(s.familyId).name)}${s.age?' · Age '+s.age:''}</span></div>${units.length?`<b style="margin-left:auto;font-size:24px;color:var(--forest);font-family:var(--display);font-weight:500">${avg}%</b>`:''}</div>${units.length?`<div class="bar" style="margin:10px 0"><i style="width:${avg}%"></i></div>`:''}${avg>=80?readyBadge(s.id,units):''}<p class="help">This week: ${week.p} present, ${week.a} absent, ${week.e} excused.</p>${lessons||(units.length?'':'<p class="help">Lesson progress will show here when you add units in Curriculum &amp; Canva.</p>')}${s.needs?`<p style="margin-top:8px"><strong>Needs:</strong> ${esc(s.needs)}</p>`:''}</div>`;
+   }).join(''):`<p class="help">No children are on this roster yet. Open the class in Classes and tick their names.</p>`)+
+  `</div></article>`; }).join('')}</div>`;
 }
 function viewReminders(){
  const w=weekStartStr(new Date()), ck=DB.checks[w]||{};
@@ -1291,6 +1505,7 @@ async function signOutNow(){
 }
 
 /* ---------- start ---------- */
+bindKidDnd();
 if(wantsLocal()) saveLocalOnly();
 try{ const raw=JSON.parse(localStorage.getItem(SETTINGS_KEY)||'null'); if(raw&&raw.anonKey){ delete raw.anonKey; localStorage.setItem(SETTINGS_KEY,JSON.stringify(raw)); } }catch(e){}
 authShow('authLoading');
