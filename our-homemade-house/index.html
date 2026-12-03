@@ -274,6 +274,78 @@ textarea.report{white-space:pre-wrap;min-height:230px;background:#FFFEFA;line-he
 body.dnd-on{cursor:grabbing;user-select:none;-webkit-user-select:none}
 body.dnd-on *{cursor:grabbing!important}
 
+/* ---------- units & lessons ---------- */
+.classTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.classTile .classBanner{min-height:112px}
+.tileStats{display:flex;flex-wrap:wrap;gap:2px;align-items:center;margin:4px 0 2px}
+.progressWrap{flex:1;min-width:80px;height:6px;border-radius:99px;background:var(--sage);overflow:hidden;margin-left:8px}.progressWrap i{display:block;height:100%;background:var(--sc,var(--forest))}
+.nextLesson{background:var(--soft);border-left:4px solid var(--sc,var(--forest));border-radius:var(--radius-xs);padding:10px 12px;margin:10px 0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.nextLesson .k{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nextLesson.none{border-left-color:var(--line);background:#F7F5EF}
+.nextLesson .btn{margin-top:6px}
+.classLayout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:22px;align-items:start;margin-top:22px}
+.classSide{display:flex;flex-direction:column;gap:16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.panel h3{font-size:20px;color:var(--forest);margin-bottom:6px}
+.panel .canvaRow{border-top:0;padding-top:0;margin-top:4px}.panel .canvaRow input{flex:1 1 100%;min-width:100%}
+.classHero{max-width:none}
+.panel .rosterHead{display:none}.panel .roster,.panel .att{border-top:0;margin-top:0;padding-top:0}.panel .attHead strong{display:none}.panel .attHead{justify-content:flex-end}
+.units{margin-top:12px}
+.unit{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--sc,var(--forest));border-radius:var(--radius);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+.unitHead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 12px;background:linear-gradient(180deg,#fff,var(--soft))}
+.unitToggle{background:#fff;border:1px solid var(--line);border-radius:var(--radius-xs);width:42px;padding:0;cursor:pointer;display:grid;place-items:center}
+.unitTitle{flex:1;min-width:150px;width:auto;font-family:var(--display);font-size:21px;font-weight:500;border:1px solid transparent;background:transparent;padding:4px 8px;color:var(--forest)}
+.unitTitle:hover,.unitTitle:focus{border-color:var(--line);background:#fff}
+.unitProg{font-size:13px;color:var(--muted);white-space:nowrap}
+.unitBtns{display:flex;gap:6px;flex-wrap:wrap}
+.unitBar{height:5px;background:var(--sage)}.unitBar i{display:block;height:100%;background:var(--sc,var(--forest));transition:width .2s}
+.lessonRow{border-top:1px solid var(--line)}
+.lessonHead{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:0;padding:10px 14px;cursor:pointer;min-height:56px}
+.lessonHead:hover{background:var(--soft)}
+.lnum{width:32px;height:32px;border-radius:50%;background:var(--sc,var(--forest));color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;flex:none}
+.lessonRow.taught .lnum{background:var(--ok)}
+.lmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.lt{font-weight:600}
+.lmeta{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.chev{width:9px;height:9px;border-right:2px solid var(--forest);border-bottom:2px solid var(--forest);transform:rotate(45deg);margin:0 4px 4px;flex:none;transition:transform .15s}
+.lessonRow.open>.lessonHead .chev,.unitToggle[aria-expanded=true] .chev{transform:rotate(-135deg);margin:4px 4px 0}
+.lessonPanel{padding:4px 16px 16px 58px;background:#FCFBF7;border-top:1px dashed var(--line)}
+.lessonActions{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.editBadge{display:inline-block;background:var(--butter);color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 12px;margin:12px 0 0}
+.minBox{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}.minBox input{width:64px;padding:6px 8px}
+.stepRow{margin-top:4px}.stepRow input{margin:0}
+.lessonCanva{align-items:flex-end}
+.lessonCanva input{width:100%}
+/* read-only lesson plan */
+.lessonView{padding-top:12px}
+.vHead .vKicker{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sc,var(--forest))}
+.vHead h4{font-size:24px;margin:4px 0 6px;color:var(--ink)}
+.vMeta{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px}
+.vObjective{background:color-mix(in srgb,var(--sc,var(--forest)) 10%,#fff);border-left:4px solid var(--sc,var(--forest));border-radius:var(--radius-xs);padding:10px 14px;margin:12px 0}
+.vObjective p,.vBox p{margin:2px 0 0}
+.vGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.vBox{background:#fff;border:1px solid var(--line);border-radius:var(--radius-xs);padding:10px 14px}
+.vBox ul{margin:4px 0 0;padding-left:18px}
+.vBox.notes{background:var(--warnbg);border-color:#EBD9A0}
+.vocab{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vocabChip{background:var(--sage);color:var(--forest);font-weight:500;padding:3px 11px;border-radius:99px;font-size:15px}
+.vSteps{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.vStep{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-xs);padding:10px 12px}
+.vTime{flex:none;width:54px;border-radius:var(--radius-xs);background:var(--forest);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:6px 0}
+.vTime b{font-size:20px;font-family:var(--display);font-weight:500}.vTime span{font-size:11px;letter-spacing:.06em}
+.vBody{flex:1;min-width:0}.vBody p{margin:4px 0 0}
+.vTitle{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.slideTag{background:var(--butter);color:var(--ink);font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px}
+.vNone{color:var(--muted);font-style:italic}
+.vMat{font-size:14px;color:var(--muted)}
+.vActions{margin-top:14px}
+.todayClass{margin-top:6px}
+.todayLabel{display:inline-block;background:var(--forest);color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:3px 12px}
+.todayClass .lessonView{padding-top:6px}
+@media(max-width:900px){.classLayout{grid-template-columns:minmax(0,1fr)}}
+.classMain,.classSide{min-width:0}
+@media(max-width:640px){.lessonPanel{padding:4px 12px 14px}.vGrid{grid-template-columns:1fr}.vHead h4{font-size:21px}.unitBtns{width:100%}.unitTitle{font-size:19px}.vTime{width:48px}.lessonActions select{max-width:100%}}
+
 @media(max-width:640px){
  .wm2{font-size:16px;letter-spacing:.15em}.wm1{font-size:10px}
  .toprow{padding:12px 14px 8px;gap:10px}
@@ -570,6 +642,19 @@ function defaultReminders(){return REMINDERS.map(r=>({id:r.id,name:r.name,desc:r
 function emptyState(){return {v:2,families:[],students:[],classes:[],units:[],logs:[],attendance:{},payments:{},billing:{currency:'$',dueDay:5,since:monthKey(new Date())},msgLog:[],checks:{},automations:defaultReminders(),reports:{}}}
 
 /* sanitizeDB never drops data it understands: every old field is kept, and old (v1) records are upgraded with safe defaults. */
+function sanitizeClassLessons(oc,src,sidOk,str,url,ds){
+ const mins=n=>{n=Math.round(+n); return isFinite(n)?Math.max(0,Math.min(240,n)):0};
+ const cleanPlan=a=>(Array.isArray(a)?a:[]).filter(s=>s&&typeof s==='object').slice(0,40).map((s,i)=>({id:sidOk(s.id||('p'+(i+1))),title:str(s.title).slice(0,80)||('Step '+(i+1)),text:str(s.text),materials:str(s.materials).slice(0,500),minutes:mins(s.minutes),slides:str(s.slides).slice(0,40)}));
+ const seenU=new Set(), seenL=new Set(); const uniq=(id,seen)=>{ let x=id,k=1; while(seen.has(x)) x=id.slice(0,34)+'-'+(++k); seen.add(x); return x; };
+ if(src.lessonsV===1||Array.isArray(src.units)){
+  oc.units=(Array.isArray(src.units)?src.units:[]).slice(0,60).map(u=>{u=u&&typeof u==='object'?u:{}; return {id:uniq(sidOk(u.id),seenU),title:str(u.title).slice(0,120),ext:str(u.ext).slice(0,80),lessons:(Array.isArray(u.lessons)?u.lessons:[]).slice(0,300).map(l=>{l=l&&typeof l==='object'?l:{}; return {id:uniq(sidOk(l.id),seenL),title:str(l.title).slice(0,160),date:ds(l.date),objective:str(l.objective),vocabulary:str(l.vocabulary),structures:str(l.structures),status:l.status==='taught'?'taught':'planned',materials:str(l.materials).slice(0,500),canva:url(l.canva),slides:str(l.slides).slice(0,40),homework:str(l.homework),notes:str(l.notes),ext:str(l.ext).slice(0,80),plan:cleanPlan(l.plan)}; })}; });
+  oc.lessonsV=1; return;
+ }
+ /* one-time, non-destructive move of the old class-level steps into Unit 1 > Lesson 1 (the old fields stay in the data) */
+ const has=(oc.plan||[]).some(x=>(x.text||'').trim()||(x.materials||'').trim())||(oc.topic||'').trim();
+ oc.units=has?[{id:sidOk('un-'+oc.id),title:'Unit 1',ext:'',lessons:[{id:sidOk('ls-'+oc.id),title:'Lesson 1',date:'',objective:oc.topic||'',vocabulary:'',structures:'',status:'planned',materials:'',canva:'',slides:'',homework:'',notes:'',ext:'',plan:cleanPlan(oc.plan)}]}]:[];
+ oc.lessonsV=1;
+}
 function sanitizeDB(d){
  const daysOk=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
  const BAD=['__proto__','constructor','prototype'];
@@ -591,6 +676,7 @@ function sanitizeDB(d){
    const raw=str(c.steps).trim();
    if(raw){ const lines=raw.split(/\n+/).map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean); return (lines.length?lines:['']).map((tx,i)=>({id:'p'+(i+1),title:titles[i]||('Step '+(i+1)),text:str(tx),materials:''})); }
    return titles.map((ti,i)=>({id:'p'+(i+1),title:ti,text:'',materials:''})); })(c)}});
+ o.classes.forEach((oc,i)=>{ const src=(Array.isArray(d.classes)?d.classes[i]:null); sanitizeClassLessons(oc,(src&&typeof src==='object')?src:{},sidOk,str,url,ds); });
  o.units=(Array.isArray(d.units)?d.units:[]).map(u=>{u=u||{};return {id:sidOk(u.id),title:str(u.title),canva:url(u.canva),lessons:(Array.isArray(u.lessons)?u.lessons:[]).map(l=>{l=l||{};const m={}; if(l.mastery&&typeof l.mastery==='object') Object.keys(l.mastery).forEach(k=>m[sidOk(k)]=num(l.mastery[k])); return {id:sidOk(l.id),title:str(l.title),canva:url(l.canva),mastery:m}})}});
  o.logs=(Array.isArray(d.logs)?d.logs:[]).map(l=>{l=l||{};return {id:sidOk(l.id),studentId:sidOk(l.studentId),date:str(l.date),text:str(l.text)}});
  /* attendance: date -> classId -> studentId -> present|absent|excused */
@@ -617,7 +703,8 @@ function sanitizeDB(d){
 const VIEW_IDS=['today','families','classes','payments','messages','tracker','schedule','mygroup','reminders','settings'];
 const VIEW_ALIAS={reports:'messages',auto:'reminders',curriculum:'today'};
 let UI=(function(){try{const u=JSON.parse(localStorage.getItem(UI_KEY)); return u&&typeof u==='object'?u:{}}catch(e){return {}}})();
-function saveUI(){ try{localStorage.setItem(UI_KEY,JSON.stringify({user:DB.user,userFor:UI.userFor||'',view:DB.view,attDate:UI.attDate||'',payMonth:UI.payMonth||'',famFilter:UI.famFilter||'all',trkStu:UI.trkStu||'',readyFam:UI.readyFam||'',allTeachers:!!UI.allTeachers,onboardDismissed:!!UI.onboardDismissed,onboardDone:Object.assign({family:false,attendance:false,payment:false,report:false},UI.onboardDone||{})}))}catch(e){} }
+['openLessons','editLessons','collapsedUnits'].forEach(k=>{ if(!UI[k]||typeof UI[k]!=='object'||Array.isArray(UI[k])) UI[k]={}; }); if(typeof UI.openClass!=='string') UI.openClass='';
+function saveUI(){ try{localStorage.setItem(UI_KEY,JSON.stringify({user:DB.user,userFor:UI.userFor||'',view:DB.view,attDate:UI.attDate||'',payMonth:UI.payMonth||'',famFilter:UI.famFilter||'all',trkStu:UI.trkStu||'',readyFam:UI.readyFam||'',allTeachers:!!UI.allTeachers,openClass:UI.openClass||'',openLessons:UI.openLessons||{},editLessons:UI.editLessons||{},collapsedUnits:UI.collapsedUnits||{},onboardDismissed:!!UI.onboardDismissed,onboardDone:Object.assign({family:false,attendance:false,payment:false,report:false},UI.onboardDone||{})}))}catch(e){} }
 function full(){ const o=JSON.parse(JSON.stringify(DB)); delete o.user; delete o.view; return o; }   /* everything, owner's own backup only */
 function shared(){ const o=purgeLegacySeed(full()); delete o.payments; delete o.billing; (o.families||[]).forEach(f=>{ delete f.fee; }); o.msgLog=(o.msgLog||[]).filter(m=>m.type!=='payment'); return o; }   /* what goes to the shared Supabase row and the shared local copy: never any payment data, and never the v1 example seed */
 
@@ -659,6 +746,7 @@ function flushOpenEditors(){
    c.plan=planFromEl(root); c.steps=stepsFromPlan(c.plan);
  });
  document.querySelectorAll('input[data-class-materials]').forEach(el=>{ const c=DB.classes.find(x=>x.id===el.getAttribute('data-class-materials')); if(c) c.materials=el.value; });
+ flushLessonEditors();
 }
 function save(){
  flushOpenEditors();
@@ -799,7 +887,7 @@ function toast(m){const el=document.getElementById('toast'); el.textContent=m; e
 function openDlg(html){document.getElementById('dlgContent').innerHTML=html; const d=document.getElementById('dlg'); if(!d.open) d.showModal()}
 function closeDlg(){const d=document.getElementById('dlg'); if(d.open) d.close()}
 function setUser(u){ if(!isOwner()) return; DB.user=u; UI.userFor=SESSION&&SESSION.user?SESSION.user.email:''; saveUI(); render()}   /* local only: never saved to the shared row */
-function go(v){ if(v==='payments'&&!isOwner()) v='today'; if(v==='curriculum') v='today'; DB.view=v; saveUI(); render(); window.scrollTo({top:0})}
+function go(v){ if(v==='payments'&&!isOwner()) v='today'; if(v==='curriculum') v='today'; if(v==='classes') UI.openClass=''; DB.view=v; saveUI(); render(); window.scrollTo({top:0})}
 function pickUser(session){ if(String(session&&session.user&&session.user.email||'').trim().toLowerCase()!==OWNER_EMAIL) return 'Ricardo'; const em=session&&session.user?session.user.email:''; if(UI.userFor===em&&(UI.user==='Samantha'||UI.user==='Ricardo')) return UI.user; return nameFromSession(session); }
 function isExampleItem(kind,item){ const m=LEGACY_DEMO[kind]; if(!m) return false; return Array.isArray(m)?m.includes(item.id):(item.id in m && m[item.id]===(item.name!==undefined?item.name:item.title)); }
 function hasExampleData(){return DB.families.some(f=>isExampleItem('families',f))||DB.students.some(s=>isExampleItem('students',s))||DB.classes.some(c=>isExampleItem('classes',c))||DB.units.some(u=>isExampleItem('units',u))}
@@ -898,7 +986,7 @@ function markAllPresent(date,cid){
 }
 function attendanceBlock(c,date){
  const kids=c.studentIds.map(stu).filter(Boolean);
- if(!kids.length) return `<div class="att" data-att-class="${c.id}"><div class="attHead"><strong>Attendance</strong></div><p class="help">No children are on this class roster yet. Tick names under Roster above.</p></div>`;
+ if(!kids.length) return `<div class="att" data-att-class="${c.id}"><div class="attHead"><strong>Attendance</strong></div><p class="help">No children are on this class roster yet. Add them in the class page (Roster), or drag them onto the class.</p></div>`;
  return `<div class="att" data-att-class="${c.id}"><div class="attHead"><strong>Attendance</strong><button class="btn small ghost" onclick="markAllPresent('${date}','${c.id}')">Mark all present</button></div>`+
   kids.map(k=>{const v=attGet(date,c.id,k.id); const b=(val,cls,label)=>`<button class="${cls}" data-att="${k.id}:${val}" aria-pressed="${v===val}" onclick="setAtt('${date}','${c.id}','${k.id}','${val}')">${label}</button>`;
    return `<div class="attRow"><span class="nm">${esc(k.name)}</span><span class="seg" role="group" aria-label="Attendance for ${esc(k.name)}">${b('present','p','Present')}${b('absent','a','Absent')}${b('excused','e','Excused')}</span></div>`}).join('')+`</div>`;
@@ -1123,8 +1211,7 @@ function editClass(id){
  const existing=id?DB.classes.find(x=>x.id===id):null;
  if(id&&!existing){ toast('That class could not be found.'); return; }
  if(existing&&!canMutateClass(existing)){ toast('You can only edit your own classes.'); return; }
- const c=existing||{title:'',subject:'Spanish',teacher:DB.user,days:[],time:'',studentIds:[],topic:'',materials:'',canva:'',steps:'',plan:emptyPlan()};
- const plan=classPlan(c);
+ const c=existing||{title:'',subject:'Spanish',teacher:DB.user,days:[],time:'',studentIds:[],topic:'',materials:'',canva:'',steps:'',plan:emptyPlan(),units:[],lessonsV:1};
  const teacherSel=isOwner()?`<select id="f-teacher"><option ${c.teacher==='Samantha'?'selected':''}>Samantha</option><option ${c.teacher==='Ricardo'?'selected':''}>Ricardo</option></select>`:`<select id="f-teacher" disabled><option selected>${esc(DB.user)}</option></select>`;
  const subVal=subjectSelectValue(c); const subOther=subjectOtherValue(c);
  const subSel=`<select id="f-subject" onchange="toggleSubjectOther(this)">${SUBJECTS.map(s=>`<option value="${s.id}" ${subVal===s.id?'selected':''}>${esc(s.label)}</option>`).join('')}</select>`;
@@ -1134,8 +1221,8 @@ function editClass(id){
  <label for="f-time">Time</label><input id="f-time" value="${esc(c.time)}" placeholder="1:00 PM">
  <label>Days</label><div class="btns">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<label class="chk" style="margin:4px 12px 4px 0"><input type="checkbox" class="f-day" value="${d}" ${c.days.includes(d)?'checked':''}> ${d}</label>`).join('')}</div>
  <label>Children in this class (roster)</label>${rosterKids.length?rosterKids.map(s=>`<label class="chk"><input type="checkbox" class="f-stu" value="${s.id}" ${(c.studentIds||[]).includes(s.id)?'checked':''}> ${esc(s.name)} <span class="help" style="margin:0">— ${esc(fam(s.familyId).name)}</span></label>`).join(''):'<p class="help">Add a family with children first (Families tab).</p>'}
- <label for="f-topic">Topic — what to teach</label><input id="f-topic" value="${esc(c.topic)}"><label for="f-materials">Materials for the class</label><input id="f-materials" value="${esc(c.materials)}"><label for="f-canva">Canva link</label><input id="f-canva" value="${esc(c.canva)}" placeholder="https://www.canva.com/design/…">
- <div class="plan" style="border-top:0;padding-top:0;margin-top:8px"><div class="planHead"><strong>Steps of the class</strong></div><p class="help">Warm-up, presentation, practice and wrap-up. You can also edit these on Today and Classes, next to the Canva lesson.</p><div id="dlgPlan">${planListHtml(plan,id||'new',true)}</div><div class="btns" style="margin-top:4px"><button type="button" class="btn small ghost" onclick="addDlgPlanStep()">+ Add a step</button></div></div>
+ <label for="f-topic">Topic — what the class is about</label><input id="f-topic" value="${esc(c.topic)}"><label for="f-materials">Materials for the class</label><input id="f-materials" value="${esc(c.materials)}"><label for="f-canva">Canva link</label><input id="f-canva" value="${esc(c.canva)}" placeholder="https://www.canva.com/design/…">
+ <p class="help" style="margin-top:12px">The lessons — with their steps, vocabulary, Canva deck and homework — are planned inside the class page: tap <b>Open class</b>.</p>
  <div id="clsErr" class="statusBox err formErr" style="display:none" role="alert"></div>
  <div class="btns" style="margin-top:16px"><button class="btn" onclick="saveClass('${id||''}')">Save class</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`);
 }
@@ -1144,11 +1231,10 @@ function saveClass(id){
  if(id&&!existing){ toast('That class could not be found.'); return; }
  if(existing&&!canMutateClass(existing)){ toast('You can only edit your own classes.'); return; }
  const v=x=>document.getElementById(x).value; if(!v('f-title').trim()){const b=document.getElementById('clsErr'); b.textContent='Please give the class a title.'; b.style.display='block'; return}
- const root=document.querySelector('#dlgPlan [data-plan]'); const plan=root?planFromEl(root):emptyPlan();
  const shown=new Set([...document.querySelectorAll('.f-stu')].map(x=>x.value));
  const kept=((existing&&existing.studentIds)||[]).filter(sid=>!shown.has(sid));
  const teacher=isOwner()?(document.getElementById('f-teacher')?v('f-teacher'):DB.user):DB.user;
- const o={id:id||uid('c'),title:v('f-title').trim(),subject:readSubjectFromForm(),teacher:teacher,time:v('f-time').trim(),days:[...document.querySelectorAll('.f-day:checked')].map(x=>x.value),studentIds:[...document.querySelectorAll('.f-stu:checked')].map(x=>x.value).concat(kept),topic:v('f-topic'),materials:v('f-materials'),canva:v('f-canva').trim(),plan:plan,steps:stepsFromPlan(plan)};
+ const o={id:id||uid('c'),title:v('f-title').trim(),subject:readSubjectFromForm(),teacher:teacher,time:v('f-time').trim(),days:[...document.querySelectorAll('.f-day:checked')].map(x=>x.value),studentIds:[...document.querySelectorAll('.f-stu:checked')].map(x=>x.value).concat(kept),topic:v('f-topic'),materials:v('f-materials'),canva:v('f-canva').trim(),plan:existing?existing.plan:emptyPlan(),steps:existing?existing.steps:'',units:existing?classUnits(existing):[],lessonsV:1};
  if(o.canva&&!/^https:\/\//i.test(o.canva)) o.canva='';
  if(id){DB.classes=DB.classes.map(c=>c.id===id?o:c)} else DB.classes.push(o);
  save(); closeDlg(); render();
@@ -1225,7 +1311,7 @@ function classPlan(c){
  return emptyPlan();
 }
 function stepsFromPlan(plan){ return (plan||[]).filter(s=>(s.text||'').trim()||(s.title||'').trim()).map((s,i)=>(i+1)+'. '+(s.title?s.title+(s.text?': ':"")+'' :'')+(s.text||'').trim()).join('\n'); }
-function planFromEl(root){ return [...root.querySelectorAll('.planStep')].map((li,i)=>({id:li.dataset.step||('p'+(i+1)),title:(li.querySelector('.plan-title')||{}).value||'',text:(li.querySelector('.plan-text')||{}).value||'',materials:(li.querySelector('.plan-mat')||{}).value||''})); }
+function planFromEl(root){ return [...root.querySelectorAll('.planStep')].map((li,i)=>({id:li.dataset.step||('p'+(i+1)),title:(li.querySelector('.plan-title')||{}).value||'',text:(li.querySelector('.plan-text')||{}).value||'',materials:(li.querySelector('.plan-mat')||{}).value||'',minutes:Math.max(0,Math.min(240,Math.round(+(li.querySelector('.plan-min')||{}).value)||0)),slides:(li.querySelector('.plan-slides')||{}).value||''})); }
 function planStepHtml(s,i,cid,inDlg){
  const rm=inDlg?`removeDlgPlanStep(this)`:`removePlanStep('${esc(cid)}','${esc(s.id)}')`;
  return `<li class="planStep" data-step="${esc(s.id)}"><div class="planTop"><span class="planNum" aria-hidden="true">${i+1}</span><input class="plan-title" value="${esc(s.title)}" aria-label="Step ${i+1} name" placeholder="Step name, e.g. Warm-up"><button type="button" class="btn small danger" onclick="${rm}" aria-label="Remove this step">Remove</button></div><textarea class="plan-text" rows="2" placeholder="What you will do in this step" aria-label="What you will do in ${esc(s.title||('step '+(i+1)))}">${esc(s.text)}</textarea><input class="plan-mat" value="${esc(s.materials)}" placeholder="Materials for this step" aria-label="Materials for ${esc(s.title||('step '+(i+1)))}"></li>`;
@@ -1383,18 +1469,221 @@ function canvaBlock(c){
  if(c.canva) return `<div class="canvaRow"><a class="btn gold" href="${esc(c.canva)}" target="_blank" rel="noopener" data-canva="${c.id}">Open in Canva</a><input id="canva-${c.id}" value="${esc(c.canva)}" placeholder="https://www.canva.com/design/…" aria-label="Canva link for ${esc(c.title)}"><button type="button" class="btn small ghost" onclick="saveCanvaLink('${c.id}')">Save link</button></div>`;
  return `<div class="canvaRow"><input id="canva-${c.id}" value="" placeholder="Paste a Canva link (https://…)" aria-label="Canva link for ${esc(c.title)}"><button type="button" class="btn small" onclick="saveCanvaLink('${c.id}')">Save Canva link</button></div>`;
 }
-function classCard(c,date,withAtt,withEdit){
- const g=classSubject(c); const plan=classPlan(c);
- const meets=date&&c.days.includes(DAYS[parseYmd(date).getDay()]);
- return `<article class="card classCard" data-class="${c.id}" data-drop-class="${c.id}" data-subject="${g.id}" style="${classVars(c)}">${classBannerHtml(c,'With '+esc(c.teacher)+' · '+esc(g.label))}<div class="body">`+
-  (c.topic?`<p><strong>Teach today:</strong> ${esc(c.topic)}</p>`:'')+
-  `<label for="mat-${c.id}">Materials for the class</label><input id="mat-${c.id}" data-class-materials="${c.id}" value="${esc(c.materials)}" placeholder="Slides, flashcards, notebook…" onchange="savePlanFields('${c.id}')">`+
-  canvaBlock(c)+
-  `<div class="plan"><div class="planHead"><strong>Steps of the class</strong></div><p class="help">Warm-up, presentation, practice and wrap-up — edit freely, add more steps, and note the materials for each one. Everything saves automatically.</p>${planListHtml(plan,c.id)}<div class="btns" style="margin-top:4px"><button type="button" class="btn small ghost" onclick="addPlanStep('${c.id}')">+ Add a step</button></div></div>`+
-  rosterBlock(c)+
-  (withAtt?(meets?'':`<p class="help">This class is not on the schedule for ${esc(fmtDay(date))}. You can still take attendance if you held it.</p>`)+attendanceBlock(c,date):'')+
-  (withEdit?`<div class="btns" style="margin-top:14px"><button class="btn small ghost" onclick="editClass('${c.id}')">Edit class</button><button class="btn small danger" onclick="delClass('${c.id}')">Delete</button></div>`:'')+
-  `</div></article>`;
+/* ---------- units & lessons inside each class ----------
+   class.units = [{id,title,ext,lessons:[{id,title,date,objective,vocabulary,structures,status,materials,canva,slides,homework,notes,ext,
+                   plan:[{id,title,text,materials,minutes,slides}]}]}]
+   "ext" is the id of the same unit/lesson in Canva, so a later Canva import can fill these fields (see importCanvaUnits). */
+const LESSON_STEP_DEFAULTS=[['Warm-up',5],['Presentation',10],['Practice',15],['Wrap-up',5]];
+function newLessonPlan(){ return LESSON_STEP_DEFAULTS.map((x,i)=>({id:'p'+(i+1),title:x[0],text:'',materials:'',minutes:x[1],slides:''})); }
+function blankLesson(){ return {id:uid('ls'),title:'',date:'',objective:'',vocabulary:'',structures:'',status:'planned',materials:'',canva:'',slides:'',homework:'',notes:'',ext:'',plan:newLessonPlan()}; }
+function classUnits(c){ if(!Array.isArray(c.units)) c.units=[]; return c.units; }
+function allLessons(c){ let n=0; const out=[]; classUnits(c).forEach(u=>(u.lessons||[]).forEach(l=>{ n++; out.push({u:u,l:l,n:n}); })); return out; }
+function findLessonById(lid){ for(const c of (DB.classes||[])){ for(const u of classUnits(c)){ const i=(u.lessons||[]).findIndex(l=>l.id===lid); if(i>=0) return {c:c,u:u,l:u.lessons[i],i:i}; } } return null; }
+function lessonMinutes(l){ return ((l&&l.plan)||[]).reduce((a,s)=>a+(+s.minutes||0),0); }
+function nextLessonOf(c,date){ const all=allLessons(c); return (date&&all.find(x=>x.l.date===date))||all.find(x=>x.l.status!=='taught')||null; }
+function listItems(s,splitCommas){ return String(s||'').split(splitCommas===false?/\n+/:/[\n,;]+/).map(x=>x.trim()).filter(Boolean); }
+function nl2br(s){ return esc(s).replace(/\n/g,'<br>'); }
+function lessonMetaText(l){ return [l.date?fmtDate(l.date):'No date', lessonMinutes(l)?lessonMinutes(l)+' min':'', l.objective||''].filter(Boolean).join(' · '); }
+let PENDING={};
+function applyPending(){ const p=PENDING; PENDING={}; if(p.scroll){ const el=document.getElementById(p.scroll); if(el) el.scrollIntoView({block:'start'}); } if(p.focus){ const el=document.getElementById(p.focus); if(el) el.focus({preventScroll:!!p.scroll}); } }
+function commitLessons(){ flushLock=true; save(); render(); flushLock=false; }
+function classCtx(cid){ flushOpenEditors(); const c=DB.classes.find(x=>x.id===cid); if(!c||!canMutateClass(c)){ toast('You can only change your own classes.'); return null; } return c; }
+function lessonCtx(lid){ flushOpenEditors(); const f=findLessonById(lid); if(!f||!canMutateClass(f.c)){ toast('You can only change your own classes.'); return null; } return f; }
+function openClass(cid,lid,edit){
+ const c=DB.classes.find(x=>x.id===cid); if(!c||!classIsVisible(c)) return;
+ flushOpenEditors(); UI.openClass=cid;
+ if(lid){ UI.openLessons[lid]=1; if(edit) UI.editLessons[lid]=1; const f=findLessonById(lid); if(f) delete UI.collapsedUnits[f.u.id]; PENDING={scroll:'lrow-'+lid}; }
+ DB.view='classes'; saveUI(); flushLock=true; render(); flushLock=false; if(!lid) window.scrollTo({top:0});
+}
+function closeClass(){ flushOpenEditors(); UI.openClass=''; saveUI(); flushLock=true; render(); flushLock=false; window.scrollTo({top:0}); }
+function toggleLesson(lid){ flushOpenEditors(); if(UI.openLessons[lid]){ delete UI.openLessons[lid]; delete UI.editLessons[lid]; } else UI.openLessons[lid]=1; saveUI(); flushLock=true; render(); flushLock=false; }
+function editLesson(lid,on){ flushOpenEditors(); if(on){ UI.openLessons[lid]=1; UI.editLessons[lid]=1; PENDING={focus:'lt-'+lid}; } else delete UI.editLessons[lid]; saveUI(); flushLock=true; render(); flushLock=false; }
+function collapseAllLessons(){ flushOpenEditors(); UI.openLessons={}; UI.editLessons={}; saveUI(); flushLock=true; render(); flushLock=false; }
+function toggleUnit(uidv){ flushOpenEditors(); if(UI.collapsedUnits[uidv]) delete UI.collapsedUnits[uidv]; else UI.collapsedUnits[uidv]=1; saveUI(); flushLock=true; render(); flushLock=false; }
+function addUnit(cid){ const c=classCtx(cid); if(!c) return; const us=classUnits(c); const u={id:uid('un'),title:'Unit '+(us.length+1),ext:'',lessons:[]}; us.push(u); PENDING={scroll:'unit-'+u.id,focus:'ut-'+u.id}; commitLessons(); }
+function addLesson(cid,unitId){ const c=classCtx(cid); if(!c) return; const us=classUnits(c);
+ if(!us.length) us.push({id:uid('un'),title:'Unit 1',ext:'',lessons:[]});
+ const u=(unitId&&us.find(x=>x.id===unitId))||us[us.length-1]; const l=blankLesson(); u.lessons.push(l);
+ UI.openLessons[l.id]=1; UI.editLessons[l.id]=1; delete UI.collapsedUnits[u.id]; saveUI(); PENDING={scroll:'lrow-'+l.id,focus:'lt-'+l.id}; commitLessons(); }
+function duplicateLesson(lid){ const f=lessonCtx(lid); if(!f) return; const cp=JSON.parse(JSON.stringify(f.l)); cp.id=uid('ls'); cp.title=(cp.title||'Untitled lesson')+' (copy)'; cp.date=''; cp.status='planned'; cp.ext='';
+ f.u.lessons.splice(f.i+1,0,cp); UI.openLessons[cp.id]=1; saveUI(); PENDING={scroll:'lrow-'+cp.id}; commitLessons(); toast('Lesson duplicated ✓'); }
+function moveLessonToUnit(lid,unitId){ const f=lessonCtx(lid); if(!f) return; const t=classUnits(f.c).find(x=>x.id===unitId); if(!t||t===f.u) return; f.u.lessons.splice(f.i,1); t.lessons.push(f.l); delete UI.collapsedUnits[t.id]; saveUI(); PENDING={scroll:'lrow-'+lid}; commitLessons(); toast('Moved to “'+(t.title||'Untitled unit')+'” ✓'); }
+function moveLesson(lid,dir){ const f=lessonCtx(lid); if(!f) return; const us=classUnits(f.c), ui=us.indexOf(f.u), arr=f.u.lessons, j=f.i+dir;
+ if(j>=0&&j<arr.length){ const t=arr[f.i]; arr[f.i]=arr[j]; arr[j]=t; }
+ else { const tu=us[ui+dir]; if(!tu) return; arr.splice(f.i,1); if(dir<0) tu.lessons.push(f.l); else tu.lessons.unshift(f.l); delete UI.collapsedUnits[tu.id]; saveUI(); }
+ PENDING={scroll:'lrow-'+lid}; commitLessons(); }
+function confirmDeleteLesson(lid){ const f=lessonCtx(lid); if(!f) return; openDlg(`<h2>Delete this lesson?</h2><p>“${esc(f.l.title||'Untitled lesson')}” and its steps, vocabulary, homework and notes will be removed. This cannot be undone.</p><div class="btns" style="margin-top:14px"><button class="btn dangerSolid" id="yesDelLesson" onclick="doDeleteLesson('${f.l.id}')">Yes, delete</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`); }
+function doDeleteLesson(lid){ const f=lessonCtx(lid); if(!f) return; f.u.lessons.splice(f.i,1); delete UI.openLessons[lid]; delete UI.editLessons[lid]; saveUI(); closeDlg(); commitLessons(); toast('Lesson deleted.'); }
+function moveUnit(cid,unitId,dir){ const c=classCtx(cid); if(!c) return; const us=classUnits(c), i=us.findIndex(x=>x.id===unitId), j=i+dir; if(i<0||j<0||j>=us.length) return; const t=us[i]; us[i]=us[j]; us[j]=t; PENDING={scroll:'unit-'+unitId}; commitLessons(); }
+function confirmDeleteUnit(cid,unitId){ const c=classCtx(cid); if(!c) return; const u=classUnits(c).find(x=>x.id===unitId); if(!u) return; const n=u.lessons.length;
+ openDlg(`<h2>Delete this unit?</h2><p>“${esc(u.title||'Untitled unit')}”${n?` and its ${n} lesson${n>1?'s':''} will be removed`:' will be removed'}. This cannot be undone.</p><div class="btns" style="margin-top:14px"><button class="btn dangerSolid" id="yesDelUnit" onclick="doDeleteUnit('${esc(cid)}','${esc(unitId)}')">Yes, delete</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`); }
+function doDeleteUnit(cid,unitId){ const c=classCtx(cid); if(!c) return; const u=classUnits(c).find(x=>x.id===unitId); if(u) (u.lessons||[]).forEach(l=>{ delete UI.openLessons[l.id]; delete UI.editLessons[l.id]; }); c.units=classUnits(c).filter(x=>x.id!==unitId); saveUI(); closeDlg(); commitLessons(); toast('Unit deleted.'); }
+function setLessonStatus(lid,val){ const f=lessonCtx(lid); if(!f) return; f.l.status=val==='taught'?'taught':'planned'; commitLessons(); toast(f.l.status==='taught'?'Marked as taught ✓':'Marked as planned.'); }
+function addLessonStep(lid){ const f=lessonCtx(lid); if(!f) return; const s={id:uid('p'),title:'',text:'',materials:'',minutes:0,slides:''}; f.l.plan=(f.l.plan||[]).concat([s]); PENDING={focus:'st-'+s.id}; commitLessons(); }
+function removeLessonStep(lid,sid){ const f=lessonCtx(lid); if(!f) return; f.l.plan=(f.l.plan||[]).filter(s=>s.id!==sid); commitLessons(); }
+function flushLessonEditors(){
+ document.querySelectorAll('.lessonBody[data-l]').forEach(box=>{ const f=findLessonById(box.getAttribute('data-l')); if(!f) return; const l=f.l;
+  box.querySelectorAll('[data-lf]').forEach(el=>{ const k=el.getAttribute('data-lf'); let v=el.value;
+   if(k==='date') v=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:''; else if(k==='status') v=v==='taught'?'taught':'planned';
+   else if(k==='canva'){ v=v.trim(); if(v&&!/^https:\/\//i.test(v)) v=l.canva||''; }
+   l[k]=v; });
+  const root=box.querySelector('[data-lplan]'); if(root) l.plan=planFromEl(root); });
+ document.querySelectorAll('input[data-uf="title"]').forEach(el=>{ const c=DB.classes.find(x=>x.id===el.getAttribute('data-c')); const u=c&&classUnits(c).find(x=>x.id===el.getAttribute('data-u')); if(u) u.title=el.value; });
+}
+let lessonSaveT=0;
+function onLessonField(ev,final){ const t=ev.target; if(!t||!t.matches) return;
+ if(!t.matches('.lessonBody [data-lf], .lessonBody .plan-title, .lessonBody .plan-text, .lessonBody .plan-mat, .lessonBody .plan-min, .lessonBody .plan-slides, input[data-uf]')) return;
+ const box=t.closest('.lessonBody'); const lid=box&&box.getAttribute('data-l');
+ if(t.matches('.plan-min')&&box){ const sum=[...box.querySelectorAll('.plan-min')].reduce((a,e)=>a+(Math.max(0,Math.min(240,Math.round(+e.value)||0))),0); const tot=box.querySelector('[data-total-min]'); if(tot) tot.textContent=sum?sum+' min in total':'No times set yet'; }
+ if(!final){ clearTimeout(lessonSaveT); lessonSaveT=setTimeout(()=>{ flushOpenEditors(); save(); },900); return; }
+ clearTimeout(lessonSaveT);
+ if(t.getAttribute('data-lf')==='canva'&&t.value.trim()&&!/^https:\/\//i.test(t.value.trim())){ toast('The Canva link should start with https://'); return; }
+ flushOpenEditors(); save();
+ const f=lid&&findLessonById(lid);
+ if(f&&t.getAttribute('data-lf')==='title'){ const row=document.querySelector('#lrow-'+lid+' .lt'); if(row) row.textContent=f.l.title||'Untitled lesson'; }
+ if(f&&(t.getAttribute('data-lf')==='status')) commitLessons();
+}
+function bindLessonEditors(){ if(bindLessonEditors.done) return; bindLessonEditors.done=true;
+ document.addEventListener('input',e=>onLessonField(e,false)); document.addEventListener('change',e=>onLessonField(e,true)); }
+bindLessonEditors();
+
+/* ----- read-only lesson plan (the class for that day, easy to follow while teaching) ----- */
+function lessonViewHtml(c,u,l,n,where){
+ const mins=lessonMinutes(l); const taught=l.status==='taught';
+ const voc=listItems(l.vocabulary), structs=listItems(l.structures,false);
+ const empty=!l.objective&&!voc.length&&!structs.length&&!(l.plan||[]).some(s=>s.text||s.materials)&&!l.homework&&!l.notes&&!l.canva;
+ const steps=(l.plan||[]).map((s,i)=>`<li class="vStep"><div class="vTime">${s.minutes?`<b>${s.minutes}</b><span>min</span>`:'<span>—</span>'}</div><div class="vBody"><div class="vTitle"><strong>${esc(s.title||('Step '+(i+1)))}</strong>${s.slides?`<span class="slideTag">Slides ${esc(s.slides)}</span>`:''}</div>${s.text?`<p>${nl2br(s.text)}</p>`:'<p class="vNone">Nothing written for this step yet.</p>'}${s.materials?`<p class="vMat"><b>Materials:</b> ${esc(s.materials)}</p>`:''}</div></li>`).join('');
+ const canva=l.canva?`<a class="btn gold" href="${esc(l.canva)}" target="_blank" rel="noopener" data-canva-lesson="${l.id}">Open the deck in Canva${l.slides?' · slides '+esc(l.slides):''}</a>`:'';
+ const actions= where==='today'
+  ? `<div class="btns vActions">${canva}<button type="button" class="btn small" onclick="setLessonStatus('${l.id}','${taught?'planned':'taught'}')" data-mark-taught="${l.id}">${taught?'Taught ✓ — mark as planned':'Mark as taught'}</button><button type="button" class="btn small ghost" onclick="openClass('${c.id}','${l.id}')">Open in the class page</button><button type="button" class="btn small ghost" onclick="openClass('${c.id}','${l.id}',true)">Edit lesson</button></div>`
+  : `<div class="btns vActions">${canva}<button type="button" class="btn small" onclick="editLesson('${l.id}',true)" data-edit-lesson="${l.id}">Edit lesson</button><button type="button" class="btn small ghost" onclick="setLessonStatus('${l.id}','${taught?'planned':'taught'}')" data-mark-taught="${l.id}">${taught?'Taught ✓ — mark as planned':'Mark as taught'}</button></div>`+lessonToolsHtml(c,u,l);
+ return `<div class="lessonView" data-lview="${l.id}">
+  <div class="vHead"><div class="vKicker">Lesson ${n} · ${esc(u.title||'Untitled unit')}</div><h4>${esc(l.title||'Untitled lesson')}</h4><div class="vMeta"><span>${l.date?esc(fmtDay(l.date)):'No date yet'}</span><span>${mins?mins+' min in total':'No times set yet'}</span><span class="pill ${taught?'ok':'info'}">${taught?'Taught':'Planned'}</span></div></div>
+  ${l.objective?`<div class="vObjective"><b>Objective</b><p>${nl2br(l.objective)}</p></div>`:''}
+  ${(voc.length||structs.length)?`<div class="vGrid">${voc.length?`<div class="vBox"><b>Vocabulary</b><div class="vocab">${voc.map(w=>`<span class="vocabChip">${esc(w)}</span>`).join('')}</div></div>`:''}${structs.length?`<div class="vBox"><b>Key structures</b><ul>${structs.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}</div>`:''}
+  ${steps?`<ol class="vSteps" aria-label="Steps of the class">${steps}</ol>`:''}
+  ${l.materials?`<p class="vMat"><b>Materials for the lesson:</b> ${esc(l.materials)}</p>`:''}
+  ${(l.homework||l.notes)?`<div class="vGrid">${l.homework?`<div class="vBox"><b>Homework</b><p>${nl2br(l.homework)}</p></div>`:''}${l.notes?`<div class="vBox notes"><b>Teacher notes</b><p>${nl2br(l.notes)}</p></div>`:''}</div>`:''}
+  ${empty?`<p class="help">This lesson is still empty. Tap <b>Edit lesson</b> to add the objective, vocabulary, steps and the Canva deck.</p>`:''}
+  ${actions}</div>`;
+}
+function lessonToolsHtml(c,u,l){
+ const us=classUnits(c); const others=us.filter(x=>x.id!==u.id);
+ const first=us[0]===u&&u.lessons[0]===l, last=us[us.length-1]===u&&u.lessons[u.lessons.length-1]===l;
+ return `<div class="lessonActions" aria-label="Lesson tools"><button type="button" class="btn small ghost" onclick="duplicateLesson('${l.id}')" data-dup-lesson="${l.id}">Duplicate</button>${others.length?`<label class="sr" for="mv-${l.id}">Move this lesson to another unit</label><select id="mv-${l.id}" data-move-lesson="${l.id}" onchange="if(this.value)moveLessonToUnit('${l.id}',this.value)" style="width:auto;max-width:230px"><option value="">Move to unit…</option>${others.map(x=>`<option value="${x.id}">${esc(x.title||'Untitled unit')}</option>`).join('')}</select>`:''}<button type="button" class="btn small ghost" onclick="moveLesson('${l.id}',-1)" aria-label="Move lesson up" ${first?'disabled':''}>↑</button><button type="button" class="btn small ghost" onclick="moveLesson('${l.id}',1)" aria-label="Move lesson down" ${last?'disabled':''}>↓</button><button type="button" class="btn small danger" onclick="confirmDeleteLesson('${l.id}')" data-del-lesson="${l.id}">Delete</button></div>`;
+}
+function lessonStepEditHtml(s,i,lid){
+ return `<li class="planStep" data-step="${esc(s.id)}"><div class="planTop"><span class="planNum" aria-hidden="true">${i+1}</span><input class="plan-title" id="st-${esc(s.id)}" value="${esc(s.title)}" aria-label="Step ${i+1} name" placeholder="Step name, e.g. Warm-up"><label class="minBox"><input class="plan-min" type="number" min="0" max="240" step="1" inputmode="numeric" value="${s.minutes||''}" placeholder="0" aria-label="Minutes for step ${i+1}"><span>min</span></label><button type="button" class="btn small danger" onclick="removeLessonStep('${lid}','${esc(s.id)}')" aria-label="Remove step ${i+1}">Remove</button></div><textarea class="plan-text" rows="2" placeholder="What you will do in this step" aria-label="What you will do in step ${i+1}">${esc(s.text)}</textarea><div class="row2 stepRow"><input class="plan-mat" value="${esc(s.materials)}" placeholder="Materials for this step" aria-label="Materials for step ${i+1}"><input class="plan-slides" value="${esc(s.slides||'')}" placeholder="Canva slides, e.g. 3–6" aria-label="Canva slides for step ${i+1}"></div></li>`;
+}
+function lessonEditHtml(c,u,l,n){
+ const us=classUnits(c);
+ const unitSel=us.length>1?`<div><label for="lu-${l.id}">Unit</label><select id="lu-${l.id}" onchange="if(this.value!=='${u.id}')moveLessonToUnit('${l.id}',this.value)">${us.map(x=>`<option value="${x.id}" ${x.id===u.id?'selected':''}>${esc(x.title||'Untitled unit')}</option>`).join('')}</select></div>`:'';
+ const mins=lessonMinutes(l);
+ return `<div class="lessonBody" data-c="${c.id}" data-l="${l.id}">
+  <p class="editBadge">Editing lesson ${n} · ${esc(u.title||'Untitled unit')}</p>
+  <div class="row2"><div><label for="lt-${l.id}">Lesson title</label><input id="lt-${l.id}" data-lf="title" value="${esc(l.title)}" placeholder="e.g. Greetings and numbers"></div><div><label for="ld-${l.id}">Date (optional)</label><input id="ld-${l.id}" type="date" data-lf="date" value="${esc(l.date)}"></div></div>
+  <div class="row2">${unitSel}<div><label for="ls-${l.id}">Status</label><select id="ls-${l.id}" data-lf="status"><option value="planned" ${l.status!=='taught'?'selected':''}>Planned</option><option value="taught" ${l.status==='taught'?'selected':''}>Taught</option></select></div></div>
+  <label for="lo-${l.id}">Objective — what the children will be able to do</label><textarea id="lo-${l.id}" data-lf="objective" rows="2" placeholder="By the end of the class the children can…">${esc(l.objective)}</textarea>
+  <div class="row2"><div><label for="lv-${l.id}">Vocabulary (one word per line, or separated by commas)</label><textarea id="lv-${l.id}" data-lf="vocabulary" rows="3" placeholder="hola, adiós, uno, dos…">${esc(l.vocabulary)}</textarea></div><div><label for="lk-${l.id}">Key structures (one per line)</label><textarea id="lk-${l.id}" data-lf="structures" rows="3" placeholder="Me llamo… / ¿Cómo te llamas?">${esc(l.structures)}</textarea></div></div>
+  <div class="plan lessonPlan"><div class="planHead"><strong>Steps of the class</strong><span class="help" data-total-min style="margin:0">${mins?mins+' min in total':'No times set yet'}</span></div><p class="help">Warm-up, presentation, practice and wrap-up. Give each step its time, the materials and (if you know them) the Canva slides.</p><ol class="planList" data-lplan="${l.id}">${(l.plan||[]).map((s,i)=>lessonStepEditHtml(s,i,l.id)).join('')}</ol><div class="btns" style="margin-top:4px"><button type="button" class="btn small ghost" onclick="addLessonStep('${l.id}')" data-add-step="${l.id}">+ Add a step</button></div></div>
+  <div class="canvaRow lessonCanva"><div style="flex:2;min-width:220px"><label for="lc-${l.id}">Canva deck for this lesson</label><input id="lc-${l.id}" data-lf="canva" value="${esc(l.canva)}" placeholder="https://www.canva.com/design/…"></div><div style="flex:1;min-width:130px"><label for="lsl-${l.id}">Slides</label><input id="lsl-${l.id}" data-lf="slides" value="${esc(l.slides)}" placeholder="e.g. 1–14"></div>${l.canva?`<a class="btn gold" href="${esc(l.canva)}" target="_blank" rel="noopener" data-canva-lesson="${l.id}">Open in Canva</a>`:''}</div>
+  <label for="lm-${l.id}">Materials for the lesson</label><input id="lm-${l.id}" data-lf="materials" value="${esc(l.materials)}" placeholder="Flashcards, puppet, markers…">
+  <div class="row2"><div><label for="lh-${l.id}">Homework</label><textarea id="lh-${l.id}" data-lf="homework" rows="2" placeholder="What the children do at home">${esc(l.homework)}</textarea></div><div><label for="ln-${l.id}">Teacher notes</label><textarea id="ln-${l.id}" data-lf="notes" rows="2" placeholder="Reminders for you, what to change next time">${esc(l.notes)}</textarea></div></div>
+  <div class="btns" style="margin-top:12px"><button type="button" class="btn" onclick="editLesson('${l.id}',false)" data-done-lesson="${l.id}">Done — see the class view</button></div>
+  ${lessonToolsHtml(c,u,l)}</div>`;
+}
+function lessonRowHtml(c,u,l,n){
+ const open=!!UI.openLessons[l.id], editing=open&&!!UI.editLessons[l.id], taught=l.status==='taught';
+ return `<div class="lessonRow ${open?'open':''} ${taught?'taught':''}" id="lrow-${l.id}" data-lesson-row="${l.id}">
+  <button type="button" class="lessonHead" aria-expanded="${open}" aria-controls="lbody-${l.id}" onclick="toggleLesson('${l.id}')"><span class="lnum" aria-hidden="true">${n}</span><span class="lmain"><strong class="lt">${esc(l.title||'Untitled lesson')}</strong><span class="lmeta">${esc(lessonMetaText(l))}</span></span><span class="pill ${taught?'ok':'info'}">${taught?'Taught':'Planned'}</span><span class="chev" aria-hidden="true"></span></button>
+  ${open?`<div id="lbody-${l.id}" class="lessonPanel">${editing?lessonEditHtml(c,u,l,n):lessonViewHtml(c,u,l,n,'class')}</div>`:''}</div>`;
+}
+function unitHtml(c,u,idx,startN){
+ const us=classUnits(c); const collapsed=!!UI.collapsedUnits[u.id]; const total=u.lessons.length, done=u.lessons.filter(l=>l.status==='taught').length;
+ return `<section class="unit" id="unit-${u.id}" data-unit="${u.id}" aria-label="Unit ${idx+1}">
+  <div class="unitHead"><button type="button" class="unitToggle" aria-expanded="${!collapsed}" aria-label="${collapsed?'Expand':'Collapse'} ${esc(u.title||'unit')}" onclick="toggleUnit('${u.id}')"><span class="chev" aria-hidden="true"></span></button><input class="unitTitle" id="ut-${u.id}" data-uf="title" data-c="${c.id}" data-u="${u.id}" value="${esc(u.title)}" placeholder="Unit name" aria-label="Unit ${idx+1} name"><span class="unitProg">${total?done+' of '+total+' taught':'No lessons yet'}</span>
+   <span class="unitBtns"><button type="button" class="btn small" onclick="addLesson('${c.id}','${u.id}')" data-add-lesson="${u.id}">+ Lesson</button><button type="button" class="btn small ghost" onclick="moveUnit('${c.id}','${u.id}',-1)" aria-label="Move unit up" ${idx===0?'disabled':''}>↑</button><button type="button" class="btn small ghost" onclick="moveUnit('${c.id}','${u.id}',1)" aria-label="Move unit down" ${idx===us.length-1?'disabled':''}>↓</button><button type="button" class="btn small danger" onclick="confirmDeleteUnit('${c.id}','${u.id}')" data-del-unit="${u.id}">Delete</button></span></div>
+  <div class="unitBar" aria-hidden="true"><i style="width:${total?Math.round(done*100/total):0}%"></i></div>
+  ${collapsed?'':`<div class="unitBody">${u.lessons.map((l,i)=>lessonRowHtml(c,u,l,startN+i)).join('')||'<p class="help" style="padding:12px 16px;margin:0">No lessons in this unit yet. Tap <b>+ Lesson</b>.</p>'}</div>`}</section>`;
+}
+function unitsSectionHtml(c){
+ const us=classUnits(c); let n=1; const body=us.map((u,i)=>{ const h=unitHtml(c,u,i,n); n+=u.lessons.length; return h; }).join('');
+ const anyOpen=Object.keys(UI.openLessons||{}).length>0;
+ return `<div class="sectionHead" style="margin-top:0"><h2>Units &amp; lessons</h2><div class="btns"><button type="button" class="btn" onclick="addLesson('${c.id}')" data-add-lesson-class="${c.id}">+ Add lesson</button><button type="button" class="btn ghost" onclick="addUnit('${c.id}')" data-add-unit="${c.id}">+ Add unit</button>${anyOpen?`<button type="button" class="btn small ghost" onclick="collapseAllLessons()">Collapse all lessons</button>`:''}</div></div>
+ <p class="help" style="margin-top:4px">Organize the class in units, and each unit in lessons. Open a lesson to see that day’s class; tap <b>Edit lesson</b> to change it. Everything saves automatically.</p>`+
+ (us.length?`<div class="units">${body}</div>`:`<div class="empty"><h3>No lessons yet</h3><p>Start with the first lesson. It will go into “Unit 1”, and you can add more units later.</p><div class="btns" style="margin-top:14px;justify-content:center"><button type="button" class="btn" onclick="addLesson('${c.id}')">+ Add the first lesson</button></div></div>`);
+}
+
+/* ----- Classes tab: compact class cards ----- */
+function classListCard(c){
+ const g=classSubject(c); const all=allLessons(c); const taught=all.filter(x=>x.l.status==='taught').length; const nx=nextLessonOf(c,todayStr());
+ const kids=(c.studentIds||[]).map(stu).filter(Boolean).length;
+ return `<article class="card classCard classTile" data-class="${c.id}" data-drop-class="${c.id}" data-subject="${g.id}" style="${classVars(c)}">${classBannerHtml(c,'With '+esc(c.teacher)+' · '+esc(g.label))}<div class="body">
+  <div class="tileStats"><span class="pill">${classUnits(c).length} unit${classUnits(c).length===1?'':'s'}</span><span class="pill">${all.length} lesson${all.length===1?'':'s'}</span>${all.length?`<span class="pill ok">${taught} taught</span>`:''}<span class="pill mute">${kids} child${kids===1?'':'ren'}</span></div>
+  ${nx?`<div class="nextLesson"><span class="k">${nx.l.date===todayStr()?'Today’s lesson':'Next lesson'}</span><strong>Lesson ${nx.n} · ${esc(nx.l.title||'Untitled lesson')}</strong><span class="lmeta">${esc(lessonMetaText(nx.l))}</span></div>`:`<div class="nextLesson none"><span class="k">Lessons</span><span>${all.length?'All lessons taught.':'No lessons yet — open the class to add the first one.'}</span></div>`}
+  ${rosterChipsHtml(c)}
+  <div class="btns" style="margin-top:14px"><button class="btn" onclick="openClass('${c.id}')" data-open-class="${c.id}">Open class</button><button class="btn small ghost" onclick="editClass('${c.id}')">Edit class</button><button class="btn small danger" onclick="delClass('${c.id}')">Delete</button></div></div></article>`;
+}
+
+/* ----- Class page (inside a class) ----- */
+function viewClassDetail(c){
+ const date=UI.attDate&&/^\d{4}-\d{2}-\d{2}$/.test(UI.attDate)?UI.attDate:todayStr();
+ const g=classSubject(c); const all=allLessons(c); const taught=all.filter(x=>x.l.status==='taught').length; const nx=nextLessonOf(c,todayStr());
+ const meets=c.days.includes(DAYS[parseYmd(date).getDay()]);
+ return `<div class="classPage" data-class="${c.id}" data-class-page="${c.id}" data-subject="${g.id}" style="${classVars(c)}"><div class="sectionHead first"><button type="button" class="btn small ghost" onclick="closeClass()" data-back-classes>← All classes</button><div class="btns"><button class="btn small ghost" onclick="editClass('${c.id}')">Edit class</button><button class="btn small danger" onclick="delClass('${c.id}')">Delete class</button></div></div>
+ <article class="card classCard classHero" style="${classVars(c)}">${classBannerHtml(c,'With '+esc(c.teacher)+' · '+esc(g.label))}<div class="body"><div class="tileStats"><span class="pill">${classUnits(c).length} unit${classUnits(c).length===1?'':'s'}</span><span class="pill">${all.length} lesson${all.length===1?'':'s'}</span><span class="pill ok">${taught} taught</span>${all.length?`<span class="progressWrap" aria-hidden="true"><i style="width:${Math.round(taught*100/all.length)}%"></i></span>`:''}</div>
+  ${nx?`<div class="nextLesson"><span class="k">${nx.l.date===todayStr()?'Today’s lesson':'Next lesson'}</span><strong>Lesson ${nx.n} · ${esc(nx.l.title||'Untitled lesson')}</strong><span class="lmeta">${esc(lessonMetaText(nx.l))}</span><button type="button" class="btn small ghost" onclick="openClass('${c.id}','${nx.l.id}')" data-jump-next>Go to this lesson</button></div>`:''}</div></article>
+ <div class="classLayout"><div class="classMain">${unitsSectionHtml(c)}</div>
+ <aside class="classSide">
+  <div class="panel" data-class-info><h3>Class resources</h3>${c.topic?`<p><strong>Topic:</strong> ${esc(c.topic)}</p>`:''}<label for="mat-${c.id}">Materials for the class</label><input id="mat-${c.id}" data-class-materials="${c.id}" value="${esc(c.materials)}" placeholder="Slides, flashcards, notebook…" onchange="save()"><label style="margin-top:10px">Canva link for the whole class</label>${canvaBlock(c)}</div>
+  <div class="panel">${rosterBlock(c).replace('<div class="roster" ','<div class="roster" style="border-top:0;margin-top:0;padding-top:0" ')}</div>
+  <div class="panel"><div class="attHead" style="margin-bottom:2px"><h3>Attendance</h3></div><div class="btns" style="margin:4px 0 6px"><button class="btn small ghost" onclick="setAttDate('${addDays(date,-1)}')" aria-label="Previous day">‹</button><input type="date" id="attDate" value="${date}" onchange="setAttDate(this.value)" style="width:auto" aria-label="Attendance date"><button class="btn small ghost" onclick="setAttDate('${addDays(date,1)}')" aria-label="Next day">›</button><button class="btn small ghost" onclick="setAttDate('${todayStr()}')">Today</button></div><p class="help" style="margin-top:0">${esc(fmtDay(date))}.${meets?'':' This class is not on the schedule that day; you can still take attendance if you held it.'}</p>${attendanceBlock(c,date)}</div>
+ </aside></div></div>`;
+}
+
+/* ----- Today: the class for the day, read-only ----- */
+function classCard(c,date){
+ const g=classSubject(c); const nx=nextLessonOf(c,date);
+ return `<article class="card classCard" data-class="${c.id}" data-subject="${g.id}" style="${classVars(c)}">${classBannerHtml(c,'With '+esc(c.teacher)+' · '+esc(g.label))}<div class="body">
+  ${nx?`<div class="todayClass" data-today-class="${c.id}"><div class="todayLabel">${nx.l.date===date?'Today’s class':'Next lesson to teach'}</div>${lessonViewHtml(c,nx.u,nx.l,nx.n,'today')}</div>`
+   :`<div class="nextLesson none"><span class="k">Lessons</span><span>${allLessons(c).length?'All lessons are marked as taught.':'No lessons planned yet.'}</span><button type="button" class="btn small" onclick="openClass('${c.id}')">Open the class page</button></div>`}
+  ${c.materials?`<p class="vMat"><b>Materials for the class:</b> ${esc(c.materials)}</p>`:''}
+  ${c.canva?`<div class="canvaRow"><a class="btn ghost" href="${esc(c.canva)}" target="_blank" rel="noopener" data-canva="${c.id}">Class folder in Canva</a></div>`:''}
+  <p class="help" style="margin-top:12px">${c.days.includes(DAYS[parseYmd(date).getDay()])?'':'This class is not on the schedule for '+esc(fmtDay(date))+'. You can still take attendance if you held it. '}Roster and lessons live in the <a href="#" onclick="openClass('${c.id}');return false">class page</a>.</p>
+  ${attendanceBlock(c,date)}</div></article>`;
+}
+function viewClasses(){
+ const vClasses=visibleClasses(), vKids=visibleKidsForTray(), rosterKids=visibleRosterStudents();
+ if(UI.openClass){ const oc=DB.classes.find(x=>x.id===UI.openClass); if(oc&&classIsVisible(oc)) return viewClassDetail(oc); UI.openClass=''; }
+ let h=`<div class="sectionHead first"><h2>Classes</h2><div class="btns"><button class="btn" onclick="editClass()">+ New class</button><button class="btn ghost" onclick="editStudent()">+ New child</button></div></div>
+ <p class="lede">Each class has its own page with its units and lessons. Open a class to plan the lessons, see the class for each day, choose the roster and take attendance. Drag a child onto a class to add them to the roster.${isOwner()?'':' You only see your own classes here.'}</p>
+ ${vKids.length||vClasses.length?kidsTrayHtml(vKids):''}`;
+ if(vClasses.length) h+=subjectLegendHtml();
+ if(!vClasses.length) h+=`<div class="empty"><h3>No classes yet</h3><p>${DB.classes.length?(isOwner()&&!showAllGroups()?'You have no classes of your own yet. Add one, or turn on <b>Show all groups</b> to see the other teacher’s classes.':'You have no classes of your own yet. Add a class, pick its days and time, then open it to plan the lessons.'):'Add a class, pick its days and time, then open it to plan the lessons and choose the roster.'}</p></div>`;
+ else h+=`<div class="classTiles">${vClasses.map(classListCard).join('')}</div>`;
+ if(rosterKids.length){ const to=todayStr(), from=addDays(to,-29);
+  h+=`<div class="sectionHead"><h2>Last 30 days</h2></div><div class="listRow" style="padding-top:6px;padding-bottom:6px">${rosterKids.slice().sort(sortPeople).map(s=>{const c=attCounts(s.id,from,to); return `<div class="sumRow"><span><strong>${esc(s.name)}</strong> <span style="color:var(--muted)">· ${esc(fam(s.familyId).name)}</span></span><span><span class="pill ok">${c.p} present</span><span class="pill err">${c.a} absent</span><span class="pill mute">${c.e} excused</span></span></div>`}).join('')}</div>`; }
+ if(vKids.length){ h+=`<div class="sectionHead"><h2>Children</h2></div>${vKids.slice().sort(sortPeople).map(s=>`<div class="listRow" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><div style="flex:1;min-width:180px"><strong>${esc(s.name)}</strong>${s.age?', '+s.age:''}${s.grade?' · '+esc(s.grade):''} — ${esc(fam(s.familyId).name)}<br><span style="color:var(--muted)">${esc(s.needs)}</span></div>${readyBadge(s.id)}<button class="btn small ghost" onclick="editStudent('${s.id}')">Edit</button><button class="btn small danger" onclick="delStudent('${s.id}')">Delete</button></div>`).join('')}`; }
+ return h;
+}
+
+/* ----- Canva import (later): fills the same fields. Units/lessons are matched by "ext" (their Canva id), so importing twice never duplicates.
+   payload = {units:[{ext,title,lessons:[{ext,title,objective,vocabulary:[..],structures:[..],canva,slides,homework,notes,date,
+              steps:[{title,minutes,text,materials,slides}]}]}]}.  Existing text written by the teacher is never overwritten; only empty fields are filled. */
+function importCanvaUnits(cid,payload){
+ const c=DB.classes.find(x=>x.id===cid); if(!c||!canMutateClass(c)||!payload||!Array.isArray(payload.units)) return {units:0,lessons:0};
+ const j=v=>Array.isArray(v)?v.join(v.some(x=>/,/.test(x))?'\n':', '):String(v==null?'':v);
+ const us=classUnits(c); let nu=0,nl=0;
+ payload.units.forEach(pu=>{ if(!pu||typeof pu!=='object') return; let u=pu.ext?us.find(x=>x.ext===String(pu.ext)):null;
+  if(!u){ u={id:uid('un'),title:String(pu.title||('Unit '+(us.length+1))),ext:String(pu.ext||''),lessons:[]}; us.push(u); nu++; } else if(!u.title&&pu.title) u.title=String(pu.title);
+  (Array.isArray(pu.lessons)?pu.lessons:[]).forEach(pl=>{ if(!pl||typeof pl!=='object') return;
+   let l=null; if(pl.ext) us.forEach(x=>x.lessons.forEach(y=>{ if(y.ext===String(pl.ext)) l=y; }));
+   const isNew=!l; if(isNew){ l=blankLesson(); l.plan=[]; l.ext=String(pl.ext||''); u.lessons.push(l); nl++; }
+   const fill=(k,v)=>{ if(v!=null&&String(v)!==''&&!String(l[k]||'').trim()) l[k]=j(v); };
+   ['title','objective','vocabulary','structures','materials','canva','slides','homework','notes','date'].forEach(k=>fill(k,pl[k]));
+   if(Array.isArray(pl.steps)&&!(l.plan||[]).some(s=>(s.text||'').trim()||(s.materials||'').trim())) l.plan=pl.steps.filter(s=>s&&typeof s==='object').map((s,i)=>({id:'p'+(i+1),title:String(s.title||('Step '+(i+1))),text:String(s.text||''),materials:String(s.materials||''),minutes:+s.minutes||0,slides:String(s.slides||'')}));
+   else if(isNew&&!l.plan.length) l.plan=newLessonPlan(); }); });
+ c.units=sanitizeDB({classes:[Object.assign({},c,{units:us,lessonsV:1})]}).classes[0].units; flushLock=true; save(); render(); flushLock=false; return {units:nu,lessons:nl};
 }
 
 const START_STEPS=[
@@ -1404,9 +1693,9 @@ const START_STEPS=[
  {id:'report',title:'Send your first weekly report',hint:'Open Messages, edit the text, then send it yourself in WhatsApp or email.',go:'report'}
 ];
 const HELP={
- today:{title:'Today',body:'<p>This is your home page for the day. You see the classes you teach. If you are Samantha, turn on <b>Show all groups</b> in the header to see every teacher’s classes. Each class on Today (and on Classes) has its Canva lesson, the steps of the class, attendance, and the roster.</p><ol><li>Tap <b>Open in Canva</b> to open the lesson, or paste a Canva link and tap <b>Save Canva link</b>.</li><li>Write the steps of the class (warm-up, presentation, practice, wrap-up) and the materials for each one. Tap <b>+ Add a step</b> if you need more.</li><li>Under <b>Roster</b>, tick the children who come to this class.</li><li>Use the buttons under <b>Attendance</b> to mark each child <b>Present</b>, <b>Absent</b> or <b>Excused</b>.</li><li>Yellow notes appear if a payment is late or a weekly report is still to send. They only remind you — nothing is sent by itself.</li><li>A message near the top, sometimes with a yellow button, means your work is saving automatically. You do not need to do anything.</li></ol>'},
+ today:{title:'Today',body:'<p>This is your home page for the day. You see the classes you teach. If you are Samantha, turn on <b>Show all groups</b> in the header to see every teacher’s classes. Each class on Today shows <b>the class for the day</b> as a clear lesson plan to follow while you teach, with its Canva deck, and the attendance.</p><ol><li>The lesson plan shows the objective, vocabulary, the <b>steps of the class</b> with the minutes for each, the materials, homework and your notes. It is read-only here.</li><li>Tap <b>Open the deck in Canva</b> to open the slides.</li><li>Tap <b>Edit lesson</b> to change the lesson, or <b>Mark as taught</b> when you finish. Lessons with today’s date show first; otherwise Today shows the next lesson that is still planned.</li><li>Use the buttons under <b>Attendance</b> to mark each child <b>Present</b>, <b>Absent</b> or <b>Excused</b>. The <b>roster</b> is in the class page.</li><li>Yellow notes appear if a payment is late or a weekly report is still to send. They only remind you — nothing is sent by itself.</li><li>A message near the top, sometimes with a yellow button, means your work is saving automatically. You do not need to do anything.</li></ol>'},
  families:{title:'Families',body:'<p>This is your list of families. You see families whose children are on your class rosters, and families not yet added to a class. If you are Samantha, turn on <b>Show all groups</b> to see every family.</p><ol><li>Tap <b>+ New family</b>.</li><li>Fill in the family name, the parents, a phone number that starts with <b>+</b> and the country code (for example +1 for the United States), an email, an optional <b>Messenger</b> username or m.me link, and the children.</li><li>Tick the boxes if the parents are happy to get WhatsApp or email.</li><li>Tap <b>Save family</b>. Each child appears as a card. Drag the card onto a class (or use <b>Add to class</b>) to put them on that roster. Tap × on a name, or drag it back, to remove them.</li></ol>'},
- classes:{title:'Classes',body:'<p>This is where you add a class, and also where you run it — the same tools as on Today, for any day you pick at the top. You see your own classes unless Samantha turns on <b>Show all groups</b>.</p><ol><li>Tap <b>+ New class</b> to set the name, <b>subject</b>, days, time and teacher. The color of the class card follows the subject.</li><li>Drag a child from the cards at the top onto a class (or use <b>Add to class</b>) to put them on the roster. Tap × on a name, or drag it back, to remove them. You can still tick names under <b>Roster</b>.</li><li>On the class card, paste the <b>Canva</b> link, write the <b>steps of the class</b>, and take <b>attendance</b>.</li><li>Tap <b>Edit class</b> if you want to change the name, days or time.</li></ol>'},
+ classes:{title:'Classes',body:'<p>Each class has its own page with its <b>units</b> and <b>lessons</b>. You see your own classes unless Samantha turns on <b>Show all groups</b>.</p><ol><li>Tap <b>+ New class</b> to set the name, <b>subject</b>, days, time and teacher. The color of the class card follows the subject.</li><li>Drag a child from the cards at the top onto a class (or use <b>Add to class</b>) to put them on the <b>roster</b>. Tap × on a name, or drag it back, to remove them.</li><li>Tap <b>Open class</b>. There, tap <b>+ Add lesson</b> (or <b>+ Add unit</b> first). Open a lesson to see the class for that day; tap <b>Edit lesson</b> to write the date, objective, vocabulary, the <b>steps</b> with minutes and materials, the <b>Canva</b> deck and slides, homework and notes.</li><li>You can duplicate a lesson, move it to another unit, reorder it, or delete it. Mark a lesson <b>Taught</b> when you have given it.</li><li>The class page also has the class materials, the Canva link for the whole class, the roster and <b>attendance</b>.</li></ol>'},
  payments:{title:'Payments',body:'<p>Each active family has a monthly fee.</p><ol><li>When the money arrives, tap <b>Mark paid</b>.</li><li>If a payment is late, it is marked Overdue.</li><li>Tap <b>Remind</b> if you want to draft a message — you still send it yourself in WhatsApp or email.</li></ol><p>Use <b>Track payments from</b> so months before you started with this app are not marked late.</p>'},
  messages:{title:'Messages',body:'<p>This is where you write to parents. The list only includes families with children in the classes you can see.</p><ol><li>Under <b>Ready this week</b>, choose a family from the list (the children’s names are there too). A <b>✓</b> means that weekly report is already marked as sent. The count, for example <b>1 of 3 sent</b>, stays visible at the top.</li><li>Tap <b>Prepare report</b> to open their weekly report, or choose the family and the kind of message below (weekly report, class reminder, or payment reminder).</li><li>Edit the words if you like.</li><li>Tap <b>Open WhatsApp</b>, <b>Open email</b>, or <b>Open Messenger</b>.</li><li><b>Open Messenger</b> copies the message so you can paste it, then opens the m.me link. The message is <b>not sent</b> until you press Send in WhatsApp, your mail app, or Messenger.</li><li>Come back and tap <b>Mark as sent</b> so you remember it is done.</li></ol>'},
  tracker:{title:'Student Tracker',body:'<p>This page lists the children on the class rosters you can see, one at a time.</p><ol><li>Choose a student from the list at the top. The default is <b>Choose a student…</b>, so the page starts empty.</li><li>You will see that child’s <b>attendance</b>: totals, recent sessions (Present, Absent or Excused for each class date), and — if they have a class today — buttons to mark today’s attendance, the same record as on Today and Classes.</li><li>Write a short note about what they did, and what they need next. Tap <b>Save notes</b> when you are done — the student you chose stays on the screen.</li></ol><p>These notes are used when you prepare the weekly report, so a few sentences here save time later.</p>'},
@@ -1469,7 +1758,7 @@ function openHelp(){
 function viewToday(){
  const today=todayStr(), day=DAYS[new Date().getDay()];
  const empty=!DB.families.length&&!DB.students.length&&!DB.classes.length;
- let h=`<div class="sectionHead first"><h2>Today — ${esc(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</h2></div><p class="lede">On Today and on Classes, each class shows its Canva lesson, the steps of the class, attendance, and the roster.${isOwner()?' Use <b>Show all groups</b> in the header to see every teacher’s classes.':''}</p>`;
+ let h=`<div class="sectionHead first"><h2>Today — ${esc(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</h2></div><p class="lede">Each class shows the class for the day — objective, vocabulary, timed steps and the Canva deck — and attendance. Plan the lessons in <a href="#" onclick="go('classes');return false">Classes</a>.${isOwner()?' Use <b>Show all groups</b> in the header to see every teacher’s classes.':''}</p>`;
  if(empty){
   return h+startCardHtml()+`<div class="empty"><h3>Welcome — your house is ready to fill</h3><p>Everything starts empty so only your real families appear here. Everything you type saves automatically.</p><div class="btns" style="margin-top:16px"><button class="btn" onclick="editFamily()">Add the first family</button><button class="btn ghost" onclick="loadExample()">Load example data (optional)</button></div></div>`;
  }
@@ -1481,7 +1770,7 @@ function viewToday(){
  if(remOn('a3')){ const un=list.filter(c=>c.studentIds.some(sid=>stu(sid)&&!attGet(today,c.id,sid))).length; if(un>0) notes.push(`<div class="notice green">Attendance is not marked yet for <b>${un}</b> class${un>1?'es':''} today.</div>`); }
  h+=startCardHtml();
  h+=notes.join('');
- h+= list.length?`<div class="lessonGrid">${list.map(c=>classCard(c,today,true)).join('')}</div>`
+ h+= list.length?`<div class="lessonGrid">${list.map(c=>classCard(c,today)).join('')}</div>`
    :`<div class="empty"><h3>No classes today</h3><p>${visibleClasses().length?`${esc(DB.user)} has no class scheduled for ${esc(DAY_NAMES[day]||day)}. See the whole week in <a href="#" onclick="go('schedule');return false">Schedule</a>${isOwner()&&!showAllGroups()?' or turn on <b>Show all groups</b> to see every teacher’s classes.':'.'}`:DB.classes.length?`${esc(DB.user)} has no classes yet. Add one in <a href="#" onclick="go('classes');return false">Classes</a>${isOwner()&&!showAllGroups()?', or turn on <b>Show all groups</b> to see the other teacher’s classes.':'.'}`:'You have not added any classes yet.'}</p>${visibleClasses().length?'':'<div class="btns" style="margin-top:12px"><button class="btn" onclick="editClass()">+ New class</button></div>'}</div>`;
  return h;
 }
@@ -1504,23 +1793,6 @@ function viewFamilies(){
  if(visibleKidsForTray().length || visibleClasses().length) h+=assignBoardHtml();
  return h;
 }
-function viewClasses(){
- const date=UI.attDate&&/^\d{4}-\d{2}-\d{2}$/.test(UI.attDate)?UI.attDate:todayStr();
- const vClasses=visibleClasses(), vKids=visibleKidsForTray(), rosterKids=visibleRosterStudents();
- let h=`<div class="sectionHead first"><h2>Classes</h2><div class="btns"><button class="btn" onclick="editClass()">+ New class</button><button class="btn ghost" onclick="editStudent()">+ New child</button></div></div>
- <p class="lede">This is where you add a class, and also where you open the Canva lesson, write the steps, take attendance and choose the roster — the same tools as on Today, for any day you pick. Drag a child onto a class to add them to the roster.${isOwner()?'':' You only see your own classes here.'}</p>
- ${vKids.length||vClasses.length?kidsTrayHtml(vKids):''}
- <div class="sectionHead"><h2>Lesson for</h2><div class="btns"><button class="btn small ghost" onclick="setAttDate('${addDays(date,-1)}')" aria-label="Previous day">‹</button><input type="date" id="attDate" value="${date}" onchange="setAttDate(this.value)" style="width:auto" aria-label="Class date"><button class="btn small ghost" onclick="setAttDate('${addDays(date,1)}')" aria-label="Next day">›</button><button class="btn small ghost" onclick="setAttDate('${todayStr()}')">Today</button></div></div>
- <p class="help" style="margin-top:0">${esc(fmtDay(date))}. Attendance you mark below is for this date.</p>`;
- if(vClasses.length) h+=subjectLegendHtml()+'<p class="help" style="margin-top:8px">Each class card is colored by subject. Choose the subject when you add or edit a class; if it is empty, the color is taken from the class name.</p>';
- if(!vClasses.length) h+=`<div class="empty"><h3>No classes yet</h3><p>${DB.classes.length?(isOwner()&&!showAllGroups()?'You have no classes of your own yet. Add one, or turn on <b>Show all groups</b> to see the other teacher’s classes.':'You have no classes of your own yet. Add a class, pick its days and time, paste a Canva link, write the steps, and choose which children are on the roster.'):'Add a class, pick its days and time, paste a Canva link, write the steps, and choose which children are on the roster.'}</p></div>`;
- else h+=`<div class="lessonGrid">${vClasses.map(c=>classCard(c,date,true,true)).join('')}</div>`;
- if(rosterKids.length){ const to=todayStr(), from=addDays(to,-29);
-  h+=`<div class="sectionHead"><h2>Last 30 days</h2></div><div class="listRow" style="padding-top:6px;padding-bottom:6px">${rosterKids.slice().sort(sortPeople).map(s=>{const c=attCounts(s.id,from,to); return `<div class="sumRow"><span><strong>${esc(s.name)}</strong> <span style="color:var(--muted)">· ${esc(fam(s.familyId).name)}</span></span><span><span class="pill ok">${c.p} present</span><span class="pill err">${c.a} absent</span><span class="pill mute">${c.e} excused</span></span></div>`}).join('')}</div>`; }
- if(vKids.length){ h+=`<div class="sectionHead"><h2>Children</h2></div>${vKids.slice().sort(sortPeople).map(s=>`<div class="listRow" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><div style="flex:1;min-width:180px"><strong>${esc(s.name)}</strong>${s.age?', '+s.age:''}${s.grade?' · '+esc(s.grade):''} — ${esc(fam(s.familyId).name)}<br><span style="color:var(--muted)">${esc(s.needs)}</span></div>${readyBadge(s.id)}<button class="btn small ghost" onclick="editStudent('${s.id}')">Edit</button><button class="btn small danger" onclick="delStudent('${s.id}')">Delete</button></div>`).join('')}`; }
- return h;
-}
-
 function viewPayments(){
  const mk=curPayMonth(), rows=payRows(mk), t=payTotals(mk), early=overdueEarlier();
  let h=`<div class="sectionHead first"><h2>Payments</h2><div class="monthNav"><button class="btn small ghost" onclick="setPayMonth('${shiftMonth(mk,-1)}')" aria-label="Previous month">‹</button><b>${esc(monthLabel(mk))}</b><button class="btn small ghost" onclick="setPayMonth('${shiftMonth(mk,1)}')" aria-label="Next month">›</button></div></div>
@@ -1666,6 +1938,7 @@ function render(){
  renderSyncBar();
  const el=document.getElementById('view'); const fn={today:viewToday,families:viewFamilies,classes:viewClasses,payments:(isOwner()?viewPayments:viewToday),messages:viewMessages,tracker:viewTracker,schedule:viewSchedule,mygroup:viewMyGroup,reminders:viewReminders,settings:viewSettings}[DB.view]||viewToday;
  el.innerHTML=fn();
+ applyPending();
 }
 
 /* ---------- sign-in (Supabase Auth) ---------- */
