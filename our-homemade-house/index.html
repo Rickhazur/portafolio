@@ -370,6 +370,47 @@ body.dnd-on *{cursor:grabbing!important}
  .seg button{padding:6px 11px}
  .tabs button{padding:10px 11px;font-size:15px}
 }
+/* ----- auto dates ----- */
+.noDays{background:var(--warnbg);border:1px solid #E7D49A;color:var(--warn);border-radius:var(--radius-sm);padding:10px 14px;margin:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.schList{list-style:none;margin:6px 0 0;padding:0;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:var(--radius-xs)}
+.schList li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #F0EDE4;font-size:15px}
+.schList li:last-child{border-bottom:0}.schList .t{flex:1;min-width:0;overflow-wrap:anywhere}.schList .d{white-space:nowrap;color:var(--muted)}.schList .d b{color:var(--ink)}.schList s{opacity:.6}
+.btn.startBtn{background:var(--butter);border-color:var(--butter);color:var(--ink);font-weight:600}.btn.startBtn:hover{background:#E8B73F}
+/* ----- weekly family report ----- */
+.weekNav{display:flex;align-items:center;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+.weekNav .wk{display:flex;flex-direction:column;min-width:150px;text-align:center;line-height:1.25}.weekNav .wk span{font-size:14px;color:var(--muted)}
+.sentBar.okBar{background:var(--okbg);border-color:#B9D6C3;color:var(--ok);margin:8px 0}
+/* ----- phone class mode ----- */
+body.cmOpen{overflow:hidden}
+.cm{position:fixed;inset:0;z-index:400;background:var(--cream);display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:var(--body);color:var(--ink);--cmpad:max(16px,env(safe-area-inset-left))}
+.cmTop{display:flex;align-items:center;gap:12px;padding:10px var(--cmpad);padding-top:max(10px,env(safe-area-inset-top));background:var(--sc,var(--forest));color:#fff}
+.cmClose{border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;width:44px;height:44px;border-radius:50%;cursor:pointer;flex:none}
+.cmCrumb{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.2}.cmCrumb span{font-size:13px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cmCrumb b{font-size:18px;font-family:var(--display)}
+.cmDots{display:flex;gap:5px;flex:none}.cmDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}.cmDots i.done{background:rgba(255,255,255,.75)}.cmDots i.on{background:var(--butter);transform:scale(1.35)}
+.cmBody{flex:1;overflow-y:auto;overflow-x:hidden;padding:18px var(--cmpad) 24px;max-width:760px;width:100%;margin:0 auto;outline:0;-webkit-overflow-scrolling:touch}
+.cmKicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cmTitle{font-family:var(--display);font-size:clamp(28px,8vw,40px);line-height:1.15;margin:4px 0 8px;overflow-wrap:anywhere}
+.cmMeta{color:var(--muted);font-size:16px;margin:0 0 12px}
+.cmText{font-size:clamp(20px,5.6vw,26px);line-height:1.5;margin:14px 0;overflow-wrap:anywhere}
+.cmCard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sc,var(--forest));border-radius:var(--radius-sm);padding:12px 14px;margin:12px 0;font-size:17px;overflow-wrap:anywhere}
+.cmCard>b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}.cmCard p{margin:0}.cmCard ul{margin:4px 0 0 18px;padding:0}
+.cmCard.notes{background:var(--warnbg);border-left-color:var(--butter2)}
+.cmVocab{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.cmVocab .vocabChip{font-size:18px;padding:5px 14px}
+.cmDeck{display:flex;justify-content:center;margin:12px 0;min-height:52px;font-size:18px;text-align:center}
+.cmTimer{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:14px;text-align:center;margin:10px 0}
+.cmTimer.run{border-color:var(--sc,var(--forest))}.cmTimer.done{border-color:#B42318;background:var(--errbg)}
+.cmClock{font-family:var(--display);font-variant-numeric:tabular-nums;font-size:clamp(56px,20vw,84px);line-height:1}
+.cmUp{font-weight:600;color:#B42318;font-size:20px;margin-top:2px}
+.cmTimerBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.btn.cmBig{min-height:56px;font-size:19px;padding:12px 26px}
+.cmAttHead .btn{min-height:44px;font-size:16px}
+.cmAttHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.cmAttHead b{margin:0}
+.cmAttRow{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #F0EDE4}.cmAttRow:last-child{border-bottom:0}
+.cmAttRow .nm{font-weight:500;font-size:18px}.cmAttRow .seg button{min-height:46px;padding:8px 12px;font-size:15px}
+.cmNav{display:flex;gap:10px;padding:10px var(--cmpad);padding-bottom:max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.cmNav .btn{flex:1;min-height:56px;font-size:19px;justify-content:center}.cmNav .cmBack{flex:0 0 34%}
+@media(max-width:380px){.cmDots{display:none}.cmCrumb b{font-size:17px}}
+@media(min-width:900px){.cmBody{padding-top:28px}.cmNav{justify-content:center}.cmNav .btn{max-width:320px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -647,12 +688,12 @@ function sanitizeClassLessons(oc,src,sidOk,str,url,ds){
  const cleanPlan=a=>(Array.isArray(a)?a:[]).filter(s=>s&&typeof s==='object').slice(0,40).map((s,i)=>({id:sidOk(s.id||('p'+(i+1))),title:str(s.title).slice(0,80)||('Step '+(i+1)),text:str(s.text),materials:str(s.materials).slice(0,500),minutes:mins(s.minutes),slides:str(s.slides).slice(0,40)}));
  const seenU=new Set(), seenL=new Set(); const uniq=(id,seen)=>{ let x=id,k=1; while(seen.has(x)) x=id.slice(0,34)+'-'+(++k); seen.add(x); return x; };
  if(src.lessonsV===1||Array.isArray(src.units)){
-  oc.units=(Array.isArray(src.units)?src.units:[]).slice(0,60).map(u=>{u=u&&typeof u==='object'?u:{}; return {id:uniq(sidOk(u.id),seenU),title:str(u.title).slice(0,120),ext:str(u.ext).slice(0,80),lessons:(Array.isArray(u.lessons)?u.lessons:[]).slice(0,300).map(l=>{l=l&&typeof l==='object'?l:{}; return {id:uniq(sidOk(l.id),seenL),title:str(l.title).slice(0,160),date:ds(l.date),objective:str(l.objective),vocabulary:str(l.vocabulary),structures:str(l.structures),status:l.status==='taught'?'taught':'planned',materials:str(l.materials).slice(0,500),canva:url(l.canva),slides:str(l.slides).slice(0,40),homework:str(l.homework),notes:str(l.notes),ext:str(l.ext).slice(0,80),plan:cleanPlan(l.plan)}; })}; });
+  oc.units=(Array.isArray(src.units)?src.units:[]).slice(0,60).map(u=>{u=u&&typeof u==='object'?u:{}; return {id:uniq(sidOk(u.id),seenU),title:str(u.title).slice(0,120),ext:str(u.ext).slice(0,80),lessons:(Array.isArray(u.lessons)?u.lessons:[]).slice(0,300).map(l=>{l=l&&typeof l==='object'?l:{}; return {id:uniq(sidOk(l.id),seenL),title:str(l.title).slice(0,160),date:ds(l.date),objective:str(l.objective),vocabulary:str(l.vocabulary),structures:str(l.structures),status:l.status==='taught'?'taught':'planned',taughtOn:l.status==='taught'?ds(l.taughtOn):'',materials:str(l.materials).slice(0,500),canva:url(l.canva),slides:str(l.slides).slice(0,40),homework:str(l.homework),notes:str(l.notes),ext:str(l.ext).slice(0,80),plan:cleanPlan(l.plan)}; })}; });
   oc.lessonsV=1; return;
  }
  /* one-time, non-destructive move of the old class-level steps into Unit 1 > Lesson 1 (the old fields stay in the data) */
  const has=(oc.plan||[]).some(x=>(x.text||'').trim()||(x.materials||'').trim())||(oc.topic||'').trim();
- oc.units=has?[{id:sidOk('un-'+oc.id),title:'Unit 1',ext:'',lessons:[{id:sidOk('ls-'+oc.id),title:'Lesson 1',date:'',objective:oc.topic||'',vocabulary:'',structures:'',status:'planned',materials:'',canva:'',slides:'',homework:'',notes:'',ext:'',plan:cleanPlan(oc.plan)}]}]:[];
+ oc.units=has?[{id:sidOk('un-'+oc.id),title:'Unit 1',ext:'',lessons:[{id:sidOk('ls-'+oc.id),title:'Lesson 1',date:'',objective:oc.topic||'',vocabulary:'',structures:'',status:'planned',taughtOn:'',materials:'',canva:'',slides:'',homework:'',notes:'',ext:'',plan:cleanPlan(oc.plan)}]}]:[];
  oc.lessonsV=1;
 }
 function sanitizeDB(d){
@@ -690,7 +731,7 @@ function sanitizeDB(d){
    Object.keys(byF).forEach(fid=>{const r=byF[fid]; if(!r||typeof r!=='object') return; if(r.status!=='paid'&&r.status!=='waived') return;
      o.payments[mk]=o.payments[mk]||{}; o.payments[mk][sidOk(fid)]={status:r.status,amount:amt(r.amount),paidOn:ds(r.paidOn),note:str(r.note).slice(0,300)};});});
  if(d.billing&&typeof d.billing==='object'){ o.billing.currency=str(d.billing.currency).trim().slice(0,4)||'$'; const dd=Math.round(+d.billing.dueDay); o.billing.dueDay=(dd>=1&&dd<=28)?dd:5; o.billing.since=ms(d.billing.since)||o.billing.since; }
- o.msgLog=(Array.isArray(d.msgLog)?d.msgLog:[]).filter(m=>m&&typeof m==='object'&&['report','reminder','payment'].includes(m.type)&&['whatsapp','email','messenger'].includes(m.channel)).map(m=>({id:sidOk(m.id),familyId:sidOk(m.familyId),type:m.type,channel:m.channel,at:str(m.at).slice(0,40),week:ds(m.week),month:ms(m.month)})).slice(-3000);
+ o.msgLog=(Array.isArray(d.msgLog)?d.msgLog:[]).filter(m=>m&&typeof m==='object'&&['report','reminder','payment'].includes(m.type)&&['whatsapp','email','messenger','manual'].includes(m.channel)).map(m=>({id:sidOk(m.id),familyId:sidOk(m.familyId),type:m.type,channel:m.channel,at:str(m.at).slice(0,40),week:ds(m.week),month:ms(m.month)})).slice(-3000);
  if(d.checks&&typeof d.checks==='object') Object.keys(d.checks).filter(ds).sort().slice(-12).forEach(w=>{const c=d.checks[w]; if(!c||typeof c!=='object')return; o.checks[w]={}; CHECKLIST.forEach(k=>{ if(c[k[0]]===true) o.checks[w][k[0]]=true; });});
  /* the old "automations" switches did nothing; they become honest reminders and keep their on/off choice */
  const oldA=Array.isArray(d.automations)?d.automations:[];
@@ -942,7 +983,7 @@ function messengerInfo(raw){
  return {ok:true,url:'https://m.me/'+user,user:user,msg:''};
 }
 function messengerUrl(raw){ return messengerInfo(raw).url; }
-function channelLabel(ch){ return ch==='whatsapp'?'WhatsApp':ch==='messenger'?'Messenger':'email'; }
+function channelLabel(ch){ return ch==='whatsapp'?'WhatsApp':ch==='messenger'?'Messenger':ch==='manual'?'copy & paste':'email'; }
 function channelOpenedLabel(ch){ return ch==='whatsapp'?'WhatsApp':ch==='messenger'?'Messenger':'Your email app'; }
 function copyText(text){
  const done=typeof text==='string'?text:'';
@@ -1070,19 +1111,43 @@ function savePayDialog(mk,fid){
 function saveBilling(){ const c=document.getElementById('bill-cur').value.trim().slice(0,4)||'$'; let d=Math.round(+document.getElementById('bill-due').value); if(!(d>=1&&d<=28)) d=5; const sv=document.getElementById('bill-since').value.trim(); DB.billing.currency=c; DB.billing.dueDay=d; if(/^\d{4}-\d{2}$/.test(sv)) DB.billing.since=sv; save(); render(); toast('Billing settings saved'); }
 
 /* ---------- messages: templates ---------- */
-const MSG={open:'',type:'report',month:'',text:{},subj:{},opened:null};
-function msgKey(fid,type){return fid+':'+type+(type==='payment'?':'+(MSG.month||curPayMonth()):'')}
-function weekLabel(){const d=parseYmd(weekStartStr(new Date())); return d.toLocaleDateString('en-US',{month:'long',day:'numeric'})}
+const MSG={open:'',type:'report',month:'',week:'',text:{},subj:{},opened:null};
+function reportWeekStart(){ return MSG.week&&parseYmd(MSG.week)?MSG.week:weekStartStr(new Date()); }
+function reportBounds(){ const s=reportWeekStart(); return [s,addDays(s,6)]; }
+function msgKey(fid,type){return fid+':'+type+(type==='payment'?':'+(MSG.month||curPayMonth()):type==='report'?':'+reportWeekStart():'')}
+function weekLabel(w){const d=parseYmd(w||reportWeekStart()); return d.toLocaleDateString('en-US',{month:'long',day:'numeric'})}
+function weekRangeLabel(){ const b=reportBounds(), o={month:'short',day:'numeric'}; return parseYmd(b[0]).toLocaleDateString('en-US',o)+' – '+parseYmd(b[1]).toLocaleDateString('en-US',o); }
 function lessonLines(k){ const out=[]; (DB.units||[]).forEach(u=>(u.lessons||[]).forEach(l=>{ if(l.mastery&&k.id in l.mastery&&l.mastery[k.id]>0) out.push('   - '+l.title+': '+l.mastery[k.id]+'%'); })); return out; }
+/* lessons the teacher marked as taught in the chosen week, for the classes this child attends (only classes this user can see) */
+function weekLessonsFor(k,b){
+ const out=[]; visibleClasses().filter(c=>(c.studentIds||[]).includes(k.id)).forEach(c=>allLessons(c).forEach(x=>{
+  if(x.l.status!=='taught') return; const d=x.l.taughtOn||x.l.date||''; if(d&&d>=b[0]&&d<=b[1]) out.push({c:c,u:x.u,l:x.l,n:x.n,d:d}); }));
+ return out.sort((a,z)=>a.d.localeCompare(z.d)||a.n-z.n);
+}
+function weekLessonCount(f,b){ const ids=new Set(); kidsOf(f.id).forEach(k=>weekLessonsFor(k,b).forEach(x=>ids.add(x.l.id))); return ids.size; }
+function oneLine(s){ return String(s||'').replace(/\s*\n+\s*/g,' ').trim(); }
 function buildReport(f){
- const kids=kidsOf(f.id), wb=weekBounds();
- const L=['Hi '+(f.parents||f.name)+',','','Here is the weekly update for the week of '+new Date(wb[0]+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})+'.',''];
+ const kids=kidsOf(f.id), wb=reportBounds();
+ const L=['Hi '+(f.parents||f.name)+',','','I hope you are doing well! Here is the weekly update for the week of '+weekLabel()+'.',''];
  if(!kids.length) L.push('(No children are linked to this family yet.)','');
  kids.forEach(k=>{
+   const first=(k.name||'').split(/\s+/)[0]||'your child', ls=weekLessonsFor(k,wb);
    L.push(k.name+(k.age||k.grade?' ('+[k.age?'age '+k.age:'',k.grade].filter(Boolean).join(', ')+')':''));
    const c=attCounts(k.id,wb[0],wb[1]); if(c.p+c.a+c.e) L.push(' - Attendance this week: '+c.p+' present'+(c.a?', '+c.a+' absent':'')+(c.e?', '+c.e+' excused':''));
-   L.push(' - What we worked on: '+(k.did||'—'));
-   L.push(' - Next steps: '+(k.needs||'—'));
+   const by=[]; ls.forEach(x=>{ let g=by.find(y=>y.c.id===x.c.id); if(!g){ g={c:x.c,items:[]}; by.push(g); } g.items.push(x); });
+   by.forEach(g=>{
+     L.push(' - This week in '+g.c.title+':');
+     g.items.forEach(x=>{ const l=x.l, voc=listItems(l.vocabulary), st=listItems(l.structures,false), dow=parseYmd(x.d).toLocaleDateString('en-US',{weekday:'long'});
+       L.push('   • Lesson '+x.n+' — '+(l.title||'Untitled lesson')+' ('+dow+')');
+       if(oneLine(l.objective)) L.push('     We worked on: '+oneLine(l.objective));
+       if(voc.length) L.push('     New words: '+voc.join(', '));
+       if(st.length) L.push('     Key phrases: '+st.join('; '));
+       if(oneLine(l.homework)) L.push('     At home: '+oneLine(l.homework));
+       if(attGet(x.d,x.c.id,k.id)==='absent') L.push('     '+first+' was away that day, so a quick look at this lesson together at home would be great.');
+     });
+   });
+   if(!ls.length||(k.did||'').trim()) L.push(' - What we worked on: '+(k.did||'—'));
+   if(!ls.length||(k.needs||'').trim()) L.push(' - Next steps: '+(k.needs||'—'));
    const ll=lessonLines(k); if(ll.length){L.push(' - Lesson progress:'); ll.forEach(x=>L.push(x));}
    L.push('');
  });
@@ -1105,13 +1170,14 @@ function buildPayment(f,mk){
  return L.join('\n');
 }
 function buildText(f,type){ return type==='report'?buildReport(f):type==='reminder'?buildReminder(f):buildPayment(f,MSG.month||curPayMonth()); }
-function buildSubject(f,type){ const mk=MSG.month||curPayMonth(); return type==='report'?'Weekly update — '+f.name+' — week of '+weekLabel():type==='reminder'?'Class reminder — '+f.name:'Payment reminder — '+monthLabel(mk)+' — '+f.name; }
+function buildSubject(f,type){ const mk=MSG.month||curPayMonth(); return type==='report'?'Weekly update — '+f.name+' — week of '+weekLabel(reportWeekStart()):type==='reminder'?'Class reminder — '+f.name:'Payment reminder — '+monthLabel(mk)+' — '+f.name; }
 const TYPE_LABEL={report:'Weekly report',reminder:'Class reminder',payment:'Payment reminder'};
-function sentThisWeek(fid,type){const w=weekStartStr(new Date()); return DB.msgLog.filter(m=>m.familyId===fid&&m.type===type&&m.week===w).slice(-1)[0]||null}
+function sentForWeek(fid,type,w){return DB.msgLog.filter(m=>m.familyId===fid&&m.type===type&&m.week===w).slice(-1)[0]||null}
+function sentThisWeek(fid,type){ return sentForWeek(fid,type,weekStartStr(new Date())); }
 function reportTargets(){ return visibleReportFamilies().filter(f=>f.status==='active'&&kidsOf(f.id).length>0); }
 function reportsDue(){ return reportTargets().filter(f=>!sentThisWeek(f.id,'report')).length; }
 function readFromDom(){ if(!MSG.open) return; const t=document.getElementById('msg-text'), s=document.getElementById('msg-subj'); const k=msgKey(MSG.open,MSG.type); if(t) MSG.text[k]=t.value; if(s) MSG.subj[k]=s.value; }
-function prepare(fid,type){ readFromDom(); MSG.open=fid; MSG.type=(type==='payment'&&!isOwner())?'report':(type||'report'); MSG.opened=null; if(DB.view!=='messages'){DB.view='messages';saveUI();} render(); const el=document.getElementById('composer'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+function prepare(fid,type){ readFromDom(); MSG.open=fid; MSG.type=(type==='payment'&&!isOwner())?'report':(type||'report'); MSG.opened=null; if(type==='report') MSG.week=''; if(DB.view!=='messages'){DB.view='messages';saveUI();} render(); const el=document.getElementById('composer'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
 function pickMsgFamily(fid){ readFromDom(); MSG.open=fid; MSG.opened=null; render(); }
 function pickMsgType(type){ readFromDom(); if(type==='payment'&&!isOwner()) type='report'; MSG.type=type; MSG.opened=null; render(); }
 function pickMsgMonth(mk){ readFromDom(); MSG.month=mk; render(); }
@@ -1123,24 +1189,27 @@ function openMsg(fid,channel){
  if(channel==='messenger'){
    const url=messengerUrl(f.messenger); if(!url){ toast(chk.reason); return; }
    Promise.resolve(copyText(text)).then(ok=>{
-     MSG.opened={fid:fid,type:MSG.type,channel:'messenger',month:MSG.type==='payment'?(MSG.month||curPayMonth()):''};
+     MSG.opened={fid:fid,type:MSG.type,channel:'messenger',week:MSG.type==='report'?reportWeekStart():'',month:MSG.type==='payment'?(MSG.month||curPayMonth()):''};
      toast(ok?'Report copied, paste it in Messenger and send':'Could not copy the text — copy it yourself, then send it in Messenger.');
      launch(url); render();
    });
    return;
  }
  const url=channel==='whatsapp'?waUrl(f.phone,text):mailtoUrl(f.email,subj,text);
- MSG.opened={fid:fid,type:MSG.type,channel:channel,month:MSG.type==='payment'?(MSG.month||curPayMonth()):''};
+ MSG.opened={fid:fid,type:MSG.type,channel:channel,week:MSG.type==='report'?reportWeekStart():'',month:MSG.type==='payment'?(MSG.month||curPayMonth()):''};
  launch(url); render();
 }
 function copyMsg(){ readFromDom(); const t=document.getElementById('msg-text'); if(!t) return; const done=()=>toast('Text copied'); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(done).catch(()=>{t.select();document.execCommand('copy');done()}); else {t.select();document.execCommand('copy');done()} }
 function markSent(){
  const o=MSG.opened; if(!o) return;
- DB.msgLog.push({id:uid('m'),familyId:o.fid,type:o.type,channel:o.channel,at:new Date().toISOString(),week:weekStartStr(new Date()),month:o.month||''});
+ DB.msgLog.push({id:uid('m'),familyId:o.fid,type:o.type,channel:o.channel,at:new Date().toISOString(),week:o.week||weekStartStr(new Date()),month:o.month||''});
  if(DB.msgLog.length>3000) DB.msgLog=DB.msgLog.slice(-3000);
  MSG.opened=null; save(); render(); toast('Marked as sent ✓');
 }
 function dismissOpened(){MSG.opened=null; render()}
+function pickMsgWeek(d){ readFromDom(); const cur=weekStartStr(new Date()); let w=addDays(reportWeekStart(),7*d); if(w>cur) w=cur; MSG.week=w===cur?'':w; MSG.opened=null; render(); }
+function pickMsgWeekThis(){ readFromDom(); MSG.week=''; MSG.opened=null; render(); }
+function markSentManual(){ readFromDom(); if(!MSG.open) return; MSG.opened={fid:MSG.open,type:'report',channel:'manual',week:reportWeekStart(),month:''}; markSent(); }
 function undoSent(id){ DB.msgLog=DB.msgLog.filter(m=>m.id!==id); save(); render(); }
 function logLine(m){ const f=famById(m.familyId); const d=new Date(m.at); return `${esc(f?f.name:'(deleted family)')} — ${TYPE_LABEL[m.type]}${m.month?' ('+esc(monthName(m.month))+')':''} via ${channelLabel(m.channel)}, ${isNaN(d)?'':d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`; }
 
@@ -1475,7 +1544,7 @@ function canvaBlock(c){
    "ext" is the id of the same unit/lesson in Canva, so a later Canva import can fill these fields (see importCanvaUnits). */
 const LESSON_STEP_DEFAULTS=[['Warm-up',5],['Presentation',10],['Practice',15],['Wrap-up',5]];
 function newLessonPlan(){ return LESSON_STEP_DEFAULTS.map((x,i)=>({id:'p'+(i+1),title:x[0],text:'',materials:'',minutes:x[1],slides:''})); }
-function blankLesson(){ return {id:uid('ls'),title:'',date:'',objective:'',vocabulary:'',structures:'',status:'planned',materials:'',canva:'',slides:'',homework:'',notes:'',ext:'',plan:newLessonPlan()}; }
+function blankLesson(){ return {id:uid('ls'),title:'',date:'',objective:'',vocabulary:'',structures:'',status:'planned',taughtOn:'',materials:'',canva:'',slides:'',homework:'',notes:'',ext:'',plan:newLessonPlan()}; }
 function classUnits(c){ if(!Array.isArray(c.units)) c.units=[]; return c.units; }
 function allLessons(c){ let n=0; const out=[]; classUnits(c).forEach(u=>(u.lessons||[]).forEach(l=>{ n++; out.push({u:u,l:l,n:n}); })); return out; }
 function findLessonById(lid){ for(const c of (DB.classes||[])){ for(const u of classUnits(c)){ const i=(u.lessons||[]).findIndex(l=>l.id===lid); if(i>=0) return {c:c,u:u,l:u.lessons[i],i:i}; } } return null; }
@@ -1483,7 +1552,7 @@ function lessonMinutes(l){ return ((l&&l.plan)||[]).reduce((a,s)=>a+(+s.minutes|
 function nextLessonOf(c,date){ const all=allLessons(c); return (date&&all.find(x=>x.l.date===date))||all.find(x=>x.l.status!=='taught')||null; }
 function listItems(s,splitCommas){ return String(s||'').split(splitCommas===false?/\n+/:/[\n,;]+/).map(x=>x.trim()).filter(Boolean); }
 function nl2br(s){ return esc(s).replace(/\n/g,'<br>'); }
-function lessonMetaText(l){ return [l.date?fmtDate(l.date):'No date', lessonMinutes(l)?lessonMinutes(l)+' min':'', l.objective||''].filter(Boolean).join(' · '); }
+function lessonMetaText(l){ return [l.date?fmtDow(l.date):'No date', lessonMinutes(l)?lessonMinutes(l)+' min':'', l.objective||''].filter(Boolean).join(' · '); }
 let PENDING={};
 function applyPending(){ const p=PENDING; PENDING={}; if(p.scroll){ const el=document.getElementById(p.scroll); if(el) el.scrollIntoView({block:'start'}); } if(p.focus){ const el=document.getElementById(p.focus); if(el) el.focus({preventScroll:!!p.scroll}); } }
 function commitLessons(){ flushLock=true; save(); render(); flushLock=false; }
@@ -1503,9 +1572,10 @@ function toggleUnit(uidv){ flushOpenEditors(); if(UI.collapsedUnits[uidv]) delet
 function addUnit(cid){ const c=classCtx(cid); if(!c) return; const us=classUnits(c); const u={id:uid('un'),title:'Unit '+(us.length+1),ext:'',lessons:[]}; us.push(u); PENDING={scroll:'unit-'+u.id,focus:'ut-'+u.id}; commitLessons(); }
 function addLesson(cid,unitId){ const c=classCtx(cid); if(!c) return; const us=classUnits(c);
  if(!us.length) us.push({id:uid('un'),title:'Unit 1',ext:'',lessons:[]});
- const u=(unitId&&us.find(x=>x.id===unitId))||us[us.length-1]; const l=blankLesson(); u.lessons.push(l);
+ const u=(unitId&&us.find(x=>x.id===unitId))||us[us.length-1]; const l=blankLesson(); l.date=suggestNewLessonDate(c); u.lessons.push(l);
+ if(!classHasDays(c)) setTimeout(()=>toast('Tip: set the class days (Edit class) and new lessons get their date automatically.'),50);
  UI.openLessons[l.id]=1; UI.editLessons[l.id]=1; delete UI.collapsedUnits[u.id]; saveUI(); PENDING={scroll:'lrow-'+l.id,focus:'lt-'+l.id}; commitLessons(); }
-function duplicateLesson(lid){ const f=lessonCtx(lid); if(!f) return; const cp=JSON.parse(JSON.stringify(f.l)); cp.id=uid('ls'); cp.title=(cp.title||'Untitled lesson')+' (copy)'; cp.date=''; cp.status='planned'; cp.ext='';
+function duplicateLesson(lid){ const f=lessonCtx(lid); if(!f) return; const cp=JSON.parse(JSON.stringify(f.l)); cp.id=uid('ls'); cp.title=(cp.title||'Untitled lesson')+' (copy)'; cp.status='planned'; cp.taughtOn=''; cp.ext=''; cp.date=suggestNewLessonDate(f.c,f.l.date||'');
  f.u.lessons.splice(f.i+1,0,cp); UI.openLessons[cp.id]=1; saveUI(); PENDING={scroll:'lrow-'+cp.id}; commitLessons(); toast('Lesson duplicated ✓'); }
 function moveLessonToUnit(lid,unitId){ const f=lessonCtx(lid); if(!f) return; const t=classUnits(f.c).find(x=>x.id===unitId); if(!t||t===f.u) return; f.u.lessons.splice(f.i,1); t.lessons.push(f.l); delete UI.collapsedUnits[t.id]; saveUI(); PENDING={scroll:'lrow-'+lid}; commitLessons(); toast('Moved to “'+(t.title||'Untitled unit')+'” ✓'); }
 function moveLesson(lid,dir){ const f=lessonCtx(lid); if(!f) return; const us=classUnits(f.c), ui=us.indexOf(f.u), arr=f.u.lessons, j=f.i+dir;
@@ -1518,15 +1588,16 @@ function moveUnit(cid,unitId,dir){ const c=classCtx(cid); if(!c) return; const u
 function confirmDeleteUnit(cid,unitId){ const c=classCtx(cid); if(!c) return; const u=classUnits(c).find(x=>x.id===unitId); if(!u) return; const n=u.lessons.length;
  openDlg(`<h2>Delete this unit?</h2><p>“${esc(u.title||'Untitled unit')}”${n?` and its ${n} lesson${n>1?'s':''} will be removed`:' will be removed'}. This cannot be undone.</p><div class="btns" style="margin-top:14px"><button class="btn dangerSolid" id="yesDelUnit" onclick="doDeleteUnit('${esc(cid)}','${esc(unitId)}')">Yes, delete</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`); }
 function doDeleteUnit(cid,unitId){ const c=classCtx(cid); if(!c) return; const u=classUnits(c).find(x=>x.id===unitId); if(u) (u.lessons||[]).forEach(l=>{ delete UI.openLessons[l.id]; delete UI.editLessons[l.id]; }); c.units=classUnits(c).filter(x=>x.id!==unitId); saveUI(); closeDlg(); commitLessons(); toast('Unit deleted.'); }
-function setLessonStatus(lid,val){ const f=lessonCtx(lid); if(!f) return; f.l.status=val==='taught'?'taught':'planned'; commitLessons(); toast(f.l.status==='taught'?'Marked as taught ✓':'Marked as planned.'); }
+function setLessonStatus(lid,val){ const f=lessonCtx(lid); if(!f) return; f.l.status=val==='taught'?'taught':'planned'; f.l.taughtOn=f.l.status==='taught'?todayStr():''; commitLessons(); toast(f.l.status==='taught'?'Marked as taught ✓':'Marked as planned.'); }
 function addLessonStep(lid){ const f=lessonCtx(lid); if(!f) return; const s={id:uid('p'),title:'',text:'',materials:'',minutes:0,slides:''}; f.l.plan=(f.l.plan||[]).concat([s]); PENDING={focus:'st-'+s.id}; commitLessons(); }
 function removeLessonStep(lid,sid){ const f=lessonCtx(lid); if(!f) return; f.l.plan=(f.l.plan||[]).filter(s=>s.id!==sid); commitLessons(); }
 function flushLessonEditors(){
  document.querySelectorAll('.lessonBody[data-l]').forEach(box=>{ const f=findLessonById(box.getAttribute('data-l')); if(!f) return; const l=f.l;
   box.querySelectorAll('[data-lf]').forEach(el=>{ const k=el.getAttribute('data-lf'); let v=el.value;
-   if(k==='date') v=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:''; else if(k==='status') v=v==='taught'?'taught':'planned';
+   if(k==='date'||k==='taughtOn') v=/^\d{4}-\d{2}-\d{2}$/.test(v)?v:''; else if(k==='status') v=v==='taught'?'taught':'planned';
    else if(k==='canva'){ v=v.trim(); if(v&&!/^https:\/\//i.test(v)) v=l.canva||''; }
    l[k]=v; });
+  if(l.status==='taught'){ if(!l.taughtOn) l.taughtOn=todayStr(); } else l.taughtOn='';
   const root=box.querySelector('[data-lplan]'); if(root) l.plan=planFromEl(root); });
  document.querySelectorAll('input[data-uf="title"]').forEach(el=>{ const c=DB.classes.find(x=>x.id===el.getAttribute('data-c')); const u=c&&classUnits(c).find(x=>x.id===el.getAttribute('data-u')); if(u) u.title=el.value; });
 }
@@ -1554,11 +1625,12 @@ function lessonViewHtml(c,u,l,n,where){
  const empty=!l.objective&&!voc.length&&!structs.length&&!(l.plan||[]).some(s=>s.text||s.materials)&&!l.homework&&!l.notes&&!l.canva;
  const steps=(l.plan||[]).map((s,i)=>`<li class="vStep"><div class="vTime">${s.minutes?`<b>${s.minutes}</b><span>min</span>`:'<span>—</span>'}</div><div class="vBody"><div class="vTitle"><strong>${esc(s.title||('Step '+(i+1)))}</strong>${s.slides?`<span class="slideTag">Slides ${esc(s.slides)}</span>`:''}</div>${s.text?`<p>${nl2br(s.text)}</p>`:'<p class="vNone">Nothing written for this step yet.</p>'}${s.materials?`<p class="vMat"><b>Materials:</b> ${esc(s.materials)}</p>`:''}</div></li>`).join('');
  const canva=l.canva?`<a class="btn gold" href="${esc(l.canva)}" target="_blank" rel="noopener" data-canva-lesson="${l.id}">Open the deck in Canva${l.slides?' · slides '+esc(l.slides):''}</a>`:'';
+ const startBtn=`<button type="button" class="btn small startBtn" onclick="startClass('${c.id}','${l.id}')" data-start-class="${l.id}">▶ Start class</button>`;
  const actions= where==='today'
-  ? `<div class="btns vActions">${canva}<button type="button" class="btn small" onclick="setLessonStatus('${l.id}','${taught?'planned':'taught'}')" data-mark-taught="${l.id}">${taught?'Taught ✓ — mark as planned':'Mark as taught'}</button><button type="button" class="btn small ghost" onclick="openClass('${c.id}','${l.id}')">Open in the class page</button><button type="button" class="btn small ghost" onclick="openClass('${c.id}','${l.id}',true)">Edit lesson</button></div>`
-  : `<div class="btns vActions">${canva}<button type="button" class="btn small" onclick="editLesson('${l.id}',true)" data-edit-lesson="${l.id}">Edit lesson</button><button type="button" class="btn small ghost" onclick="setLessonStatus('${l.id}','${taught?'planned':'taught'}')" data-mark-taught="${l.id}">${taught?'Taught ✓ — mark as planned':'Mark as taught'}</button></div>`+lessonToolsHtml(c,u,l);
+  ? `<div class="btns vActions">${startBtn}${canva}<button type="button" class="btn small" onclick="setLessonStatus('${l.id}','${taught?'planned':'taught'}')" data-mark-taught="${l.id}">${taught?'Taught ✓ — mark as planned':'Mark as taught'}</button><button type="button" class="btn small ghost" onclick="openClass('${c.id}','${l.id}')">Open in the class page</button><button type="button" class="btn small ghost" onclick="openClass('${c.id}','${l.id}',true)">Edit lesson</button></div>`
+  : `<div class="btns vActions">${startBtn}${canva}<button type="button" class="btn small ghost" onclick="editLesson('${l.id}',true)" data-edit-lesson="${l.id}">Edit lesson</button><button type="button" class="btn small ghost" onclick="setLessonStatus('${l.id}','${taught?'planned':'taught'}')" data-mark-taught="${l.id}">${taught?'Taught ✓ — mark as planned':'Mark as taught'}</button></div>`+lessonToolsHtml(c,u,l);
  return `<div class="lessonView" data-lview="${l.id}">
-  <div class="vHead"><div class="vKicker">Lesson ${n} · ${esc(u.title||'Untitled unit')}</div><h4>${esc(l.title||'Untitled lesson')}</h4><div class="vMeta"><span>${l.date?esc(fmtDay(l.date)):'No date yet'}</span><span>${mins?mins+' min in total':'No times set yet'}</span><span class="pill ${taught?'ok':'info'}">${taught?'Taught':'Planned'}</span></div></div>
+  <div class="vHead"><div class="vKicker">Lesson ${n} · ${esc(u.title||'Untitled unit')}</div><h4>${esc(l.title||'Untitled lesson')}</h4><div class="vMeta"><span>${l.date?esc(fmtDay(l.date))+(c.time&&isClassDay(c,l.date)?' · '+esc(c.time):''):'No date yet'}</span>${taught&&l.taughtOn&&l.taughtOn!==l.date?`<span>Taught ${esc(fmtDow(l.taughtOn))}</span>`:''}<span>${mins?mins+' min in total':'No times set yet'}</span><span class="pill ${taught?'ok':'info'}">${taught?'Taught':'Planned'}</span></div></div>
   ${l.objective?`<div class="vObjective"><b>Objective</b><p>${nl2br(l.objective)}</p></div>`:''}
   ${(voc.length||structs.length)?`<div class="vGrid">${voc.length?`<div class="vBox"><b>Vocabulary</b><div class="vocab">${voc.map(w=>`<span class="vocabChip">${esc(w)}</span>`).join('')}</div></div>`:''}${structs.length?`<div class="vBox"><b>Key structures</b><ul>${structs.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}</div>`:''}
   ${steps?`<ol class="vSteps" aria-label="Steps of the class">${steps}</ol>`:''}
@@ -1581,8 +1653,8 @@ function lessonEditHtml(c,u,l,n){
  const mins=lessonMinutes(l);
  return `<div class="lessonBody" data-c="${c.id}" data-l="${l.id}">
   <p class="editBadge">Editing lesson ${n} · ${esc(u.title||'Untitled unit')}</p>
-  <div class="row2"><div><label for="lt-${l.id}">Lesson title</label><input id="lt-${l.id}" data-lf="title" value="${esc(l.title)}" placeholder="e.g. Greetings and numbers"></div><div><label for="ld-${l.id}">Date (optional)</label><input id="ld-${l.id}" type="date" data-lf="date" value="${esc(l.date)}"></div></div>
-  <div class="row2">${unitSel}<div><label for="ls-${l.id}">Status</label><select id="ls-${l.id}" data-lf="status"><option value="planned" ${l.status!=='taught'?'selected':''}>Planned</option><option value="taught" ${l.status==='taught'?'selected':''}>Taught</option></select></div></div>
+  <div class="row2"><div><label for="lt-${l.id}">Lesson title</label><input id="lt-${l.id}" data-lf="title" value="${esc(l.title)}" placeholder="e.g. Greetings and numbers"></div><div><label for="ld-${l.id}">Date (optional)</label><input id="ld-${l.id}" type="date" data-lf="date" value="${esc(l.date)}"><p class="help" style="margin:4px 0 0" data-date-hint>${classHasDays(c)?'Class days: '+esc(c.days.join(', '))+(c.time?' · '+esc(c.time):'')+'. New lessons get the next one automatically.':'Set the class days (Edit class) to fill dates automatically.'}</p></div></div>
+  <div class="row2">${unitSel}<div><label for="ls-${l.id}">Status</label><select id="ls-${l.id}" data-lf="status"><option value="planned" ${l.status!=='taught'?'selected':''}>Planned</option><option value="taught" ${l.status==='taught'?'selected':''}>Taught</option></select>${l.status==='taught'?`<p class="help" style="margin:4px 0 0">Taught on <input type="date" data-lf="taughtOn" value="${esc(l.taughtOn)}" aria-label="Date taught" style="width:auto;min-height:34px;padding:4px 8px"> — it goes into that week’s family report.</p>`:''}</div></div>
   <label for="lo-${l.id}">Objective — what the children will be able to do</label><textarea id="lo-${l.id}" data-lf="objective" rows="2" placeholder="By the end of the class the children can…">${esc(l.objective)}</textarea>
   <div class="row2"><div><label for="lv-${l.id}">Vocabulary (one word per line, or separated by commas)</label><textarea id="lv-${l.id}" data-lf="vocabulary" rows="3" placeholder="hola, adiós, uno, dos…">${esc(l.vocabulary)}</textarea></div><div><label for="lk-${l.id}">Key structures (one per line)</label><textarea id="lk-${l.id}" data-lf="structures" rows="3" placeholder="Me llamo… / ¿Cómo te llamas?">${esc(l.structures)}</textarea></div></div>
   <div class="plan lessonPlan"><div class="planHead"><strong>Steps of the class</strong><span class="help" data-total-min style="margin:0">${mins?mins+' min in total':'No times set yet'}</span></div><p class="help">Warm-up, presentation, practice and wrap-up. Give each step its time, the materials and (if you know them) the Canva slides.</p><ol class="planList" data-lplan="${l.id}">${(l.plan||[]).map((s,i)=>lessonStepEditHtml(s,i,l.id)).join('')}</ol><div class="btns" style="margin-top:4px"><button type="button" class="btn small ghost" onclick="addLessonStep('${l.id}')" data-add-step="${l.id}">+ Add a step</button></div></div>
@@ -1602,14 +1674,15 @@ function unitHtml(c,u,idx,startN){
  const us=classUnits(c); const collapsed=!!UI.collapsedUnits[u.id]; const total=u.lessons.length, done=u.lessons.filter(l=>l.status==='taught').length;
  return `<section class="unit" id="unit-${u.id}" data-unit="${u.id}" aria-label="Unit ${idx+1}">
   <div class="unitHead"><button type="button" class="unitToggle" aria-expanded="${!collapsed}" aria-label="${collapsed?'Expand':'Collapse'} ${esc(u.title||'unit')}" onclick="toggleUnit('${u.id}')"><span class="chev" aria-hidden="true"></span></button><input class="unitTitle" id="ut-${u.id}" data-uf="title" data-c="${c.id}" data-u="${u.id}" value="${esc(u.title)}" placeholder="Unit name" aria-label="Unit ${idx+1} name"><span class="unitProg">${total?done+' of '+total+' taught':'No lessons yet'}</span>
-   <span class="unitBtns"><button type="button" class="btn small" onclick="addLesson('${c.id}','${u.id}')" data-add-lesson="${u.id}">+ Lesson</button><button type="button" class="btn small ghost" onclick="moveUnit('${c.id}','${u.id}',-1)" aria-label="Move unit up" ${idx===0?'disabled':''}>↑</button><button type="button" class="btn small ghost" onclick="moveUnit('${c.id}','${u.id}',1)" aria-label="Move unit down" ${idx===us.length-1?'disabled':''}>↓</button><button type="button" class="btn small danger" onclick="confirmDeleteUnit('${c.id}','${u.id}')" data-del-unit="${u.id}">Delete</button></span></div>
+   <span class="unitBtns"><button type="button" class="btn small" onclick="addLesson('${c.id}','${u.id}')" data-add-lesson="${u.id}">+ Lesson</button><button type="button" class="btn small ghost" onclick="openScheduleDialog('${c.id}','${u.id}')" data-schedule-unit="${u.id}">Dates</button><button type="button" class="btn small ghost" onclick="moveUnit('${c.id}','${u.id}',-1)" aria-label="Move unit up" ${idx===0?'disabled':''}>↑</button><button type="button" class="btn small ghost" onclick="moveUnit('${c.id}','${u.id}',1)" aria-label="Move unit down" ${idx===us.length-1?'disabled':''}>↓</button><button type="button" class="btn small danger" onclick="confirmDeleteUnit('${c.id}','${u.id}')" data-del-unit="${u.id}">Delete</button></span></div>
   <div class="unitBar" aria-hidden="true"><i style="width:${total?Math.round(done*100/total):0}%"></i></div>
   ${collapsed?'':`<div class="unitBody">${u.lessons.map((l,i)=>lessonRowHtml(c,u,l,startN+i)).join('')||'<p class="help" style="padding:12px 16px;margin:0">No lessons in this unit yet. Tap <b>+ Lesson</b>.</p>'}</div>`}</section>`;
 }
 function unitsSectionHtml(c){
  const us=classUnits(c); let n=1; const body=us.map((u,i)=>{ const h=unitHtml(c,u,i,n); n+=u.lessons.length; return h; }).join('');
  const anyOpen=Object.keys(UI.openLessons||{}).length>0;
- return `<div class="sectionHead" style="margin-top:0"><h2>Units &amp; lessons</h2><div class="btns"><button type="button" class="btn" onclick="addLesson('${c.id}')" data-add-lesson-class="${c.id}">+ Add lesson</button><button type="button" class="btn ghost" onclick="addUnit('${c.id}')" data-add-unit="${c.id}">+ Add unit</button>${anyOpen?`<button type="button" class="btn small ghost" onclick="collapseAllLessons()">Collapse all lessons</button>`:''}</div></div>
+ return `<div class="sectionHead" style="margin-top:0"><h2>Units &amp; lessons</h2><div class="btns"><button type="button" class="btn" onclick="addLesson('${c.id}')" data-add-lesson-class="${c.id}">+ Add lesson</button><button type="button" class="btn ghost" onclick="addUnit('${c.id}')" data-add-unit="${c.id}">+ Add unit</button><button type="button" class="btn ghost" onclick="openScheduleDialog('${c.id}')" data-schedule-class="${c.id}">Schedule dates</button>${anyOpen?`<button type="button" class="btn small ghost" onclick="collapseAllLessons()">Collapse all lessons</button>`:''}</div></div>
+ ${classHasDays(c)?'':`<div class="noDays" data-no-days><b>This class has no class days yet.</b> Choose its days and time, and lesson dates will fill in automatically. <button type="button" class="btn small" onclick="editClass('${c.id}')">Set the class days</button></div>`}
  <p class="help" style="margin-top:4px">Organize the class in units, and each unit in lessons. Open a lesson to see that day’s class; tap <b>Edit lesson</b> to change it. Everything saves automatically.</p>`+
  (us.length?`<div class="units">${body}</div>`:`<div class="empty"><h3>No lessons yet</h3><p>Start with the first lesson. It will go into “Unit 1”, and you can add more units later.</p><div class="btns" style="margin-top:14px;justify-content:center"><button type="button" class="btn" onclick="addLesson('${c.id}')">+ Add the first lesson</button></div></div>`);
 }
@@ -1670,6 +1743,132 @@ function viewClasses(){
 /* ----- Canva import (later): fills the same fields. Units/lessons are matched by "ext" (their Canva id), so importing twice never duplicates.
    payload = {units:[{ext,title,lessons:[{ext,title,objective,vocabulary:[..],structures:[..],canva,slides,homework,notes,date,
               steps:[{title,minutes,text,materials,slides}]}]}]}.  Existing text written by the teacher is never overwritten; only empty fields are filled. */
+/* ---------- auto dates from the class schedule ---------- */
+function classHasDays(c){ return !!(c&&Array.isArray(c.days)&&c.days.length); }
+function isClassDay(c,ds){ const d=parseYmd(ds); return !!d&&(c.days||[]).includes(DAYS[d.getDay()]); }
+function nextClassDateFrom(c,fromDs,skip){ if(!classHasDays(c)||!parseYmd(fromDs)) return ''; let d=fromDs; for(let i=0;i<800;i++){ if(isClassDay(c,d)&&!(skip&&skip.has(d))) return d; d=addDays(d,1); } return ''; }
+function takenDates(c,exceptId){ return new Set(allLessons(c).filter(x=>x.l.date&&x.l.id!==exceptId).map(x=>x.l.date)); }
+function suggestNewLessonDate(c,afterDs){
+ if(!classHasDays(c)) return '';
+ const all=allLessons(c); let base=todayStr();
+ if(afterDs){ const nx=addDays(afterDs,1); if(nx>base) base=nx; }
+ else for(let i=all.length-1;i>=0;i--){ const d=all[i].l.date; if(d){ const nx=addDays(d,1); if(nx>base) base=nx; break; } }
+ return nextClassDateFrom(c,base,takenDates(c));
+}
+function fmtDow(s){ const d=parseYmd(s); return d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):''; }
+function planSchedule(c,unitId,startDs,reschedule){
+ const all=allLessons(c), today=todayStr(); let start=parseYmd(startDs)?startDs:today; if(start<today) start=today;
+ const eligible=x=>(!unitId||x.u.id===unitId)&&x.l.status!=='taught'&&(reschedule||!x.l.date);
+ const taken=new Set(all.filter(x=>!eligible(x)&&x.l.date).map(x=>x.l.date));
+ let cursor=start; const out=[];
+ all.forEach(x=>{
+  if(!eligible(x)){ if(x.l.date&&addDays(x.l.date,1)>cursor) cursor=addDays(x.l.date,1); return; }
+  const d=nextClassDateFrom(c,cursor,taken); if(!d) return; taken.add(d); out.push({lid:x.l.id,n:x.n,title:x.l.title,from:x.l.date,to:d}); cursor=addDays(d,1);
+ });
+ return out;
+}
+const SCH={cid:'',unitId:''};
+function openScheduleDialog(cid,unitId){
+ const c=classCtx(cid); if(!c) return; SCH.cid=cid; SCH.unitId=unitId||'';
+ const u=unitId?classUnits(c).find(x=>x.id===unitId):null; const scope=u?(u.title||'Untitled unit'):'the whole class';
+ if(!classHasDays(c)){ openDlg(`<h2>Schedule dates</h2><p data-no-days-dlg>“${esc(c.title)}” has no class days yet, so dates cannot be filled in automatically.</p><p class="help">Choose the days (and time) of the class first. Then every new lesson gets the next class date, and you can schedule all the lessons in order.</p><div class="btns" style="margin-top:14px"><button class="btn" onclick="closeDlg();editClass('${esc(cid)}')">Set the class days</button><button class="btn ghost" onclick="closeDlg()">Not now</button></div>`); return; }
+ const first=nextClassDateFrom(c,todayStr());
+ openDlg(`<h2>Schedule dates</h2><p>Assigns the next class dates, in order, to the lessons of <b>${esc(scope)}</b> that have no date. Class days: <b>${esc((c.days||[]).join(', '))}</b>${c.time?' · '+esc(c.time):''}. Taught lessons and dates you wrote yourself are left alone.</p>
+ <label for="sch-start">Start from</label><input id="sch-start" type="date" value="${first}" oninput="refreshSchedulePreview()" onchange="refreshSchedulePreview()">
+ <label class="chk" style="margin-top:12px"><input type="checkbox" id="sch-resched" onchange="refreshSchedulePreview()"> Reschedule lessons that already have a date (replaces their dates)</label>
+ <div id="schPreview" aria-live="polite"></div><div class="btns" style="margin-top:14px"><button class="btn" id="schApply" onclick="applySchedule()">Schedule dates</button><button class="btn ghost" onclick="closeDlg()">Cancel</button></div>`);
+ refreshSchedulePreview();
+}
+function schedulePlanFromDialog(){ const c=DB.classes.find(x=>x.id===SCH.cid); if(!c) return null; const st=document.getElementById('sch-start'), rs=document.getElementById('sch-resched'); return {c:c,plan:planSchedule(c,SCH.unitId,st?st.value:'',!!(rs&&rs.checked)),resched:!!(rs&&rs.checked)}; }
+function refreshSchedulePreview(){
+ const p=schedulePlanFromDialog(), box=document.getElementById('schPreview'), btn=document.getElementById('schApply'); if(!p||!box) return;
+ const changes=p.plan.filter(x=>x.from!==x.to), replaced=changes.filter(x=>x.from).length;
+ box.innerHTML=changes.length?`<p class="help" style="margin-top:12px">${changes.length} lesson${changes.length>1?'s':''} will get a date${replaced?` — <b>${replaced} existing date${replaced>1?'s':''} will be replaced</b>`:''}:</p><ul class="schList">${changes.map(x=>`<li data-sch-row="${esc(x.lid)}"><span class="lnum" style="width:26px;height:26px;font-size:12px">${x.n}</span><span class="t">${esc(x.title||'Untitled lesson')}</span><span class="d">${x.from?`<s>${esc(fmtDow(x.from))}</s> → `:''}<b>${esc(fmtDow(x.to))}</b></span></li>`).join('')}</ul>`:`<p class="help" style="margin-top:12px">Nothing to schedule: every planned lesson here already has a date.${p.resched?'':' Tick “Reschedule” to replace them.'}</p>`;
+ if(btn){ btn.disabled=!changes.length; btn.textContent=p.resched&&replaced?'Reschedule '+changes.length+' lesson'+(changes.length>1?'s':''):'Schedule dates'; }
+}
+function applySchedule(){
+ const c=classCtx(SCH.cid); if(!c) return; const p=schedulePlanFromDialog(); if(!p) return;
+ const changes=p.plan.filter(x=>x.from!==x.to); if(!changes.length){ closeDlg(); return; }
+ changes.forEach(x=>{ const f=findLessonById(x.lid); if(f) f.l.date=x.to; });
+ closeDlg(); commitLessons(); toast('Dates set for '+changes.length+' lesson'+(changes.length>1?'s':'')+' ✓');
+}
+
+/* ---------- phone class mode: one step at a time ---------- */
+const CM={open:false,cid:'',lid:'',i:0,timers:{},iv:0,wake:null};
+function cmLesson(){ const f=CM.open?findLessonById(CM.lid):null; return f&&classIsVisible(f.c)?f:null; }
+function cmTimer(s){ let t=CM.timers[s.id]; const tot=Math.max(0,(+s.minutes||0))*60000; if(!t||t.total!==tot&&!t.running&&t.left===t.total){ t=CM.timers[s.id]={total:tot,left:tot,running:false,endsAt:0,done:false}; } return t; }
+function fmtClock(ms){ const s=Math.max(0,Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+function startClass(cid,lid){
+ const f=findLessonById(lid); if(!f||!classIsVisible(f.c)||f.c.id!==cid) return; flushOpenEditors();
+ CM.open=true; CM.cid=cid; CM.lid=lid; CM.i=0; CM.timers={};
+ let el=document.getElementById('classMode'); if(!el){ el=document.createElement('div'); el.id='classMode'; document.body.appendChild(el); }
+ document.body.classList.add('cmOpen'); try{ history.pushState({cm:1},''); }catch(e){}
+ try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(w=>{CM.wake=w}).catch(()=>{}); }catch(e){}
+ clearInterval(CM.iv); CM.iv=setInterval(cmTick,250); renderClassMode();
+}
+function closeClassMode(fromPop){
+ if(!CM.open) return; clearInterval(CM.iv); CM.open=false; try{ if(CM.wake) CM.wake.release(); }catch(e){} CM.wake=null;
+ const el=document.getElementById('classMode'); if(el) el.remove(); document.body.classList.remove('cmOpen');
+ if(!fromPop){ try{ if(history.state&&history.state.cm) history.back(); }catch(e){} }
+ render();
+}
+window.addEventListener('popstate',()=>{ if(CM.open) closeClassMode(true); });
+document.addEventListener('keydown',e=>{ if(!CM.open) return; if(e.key==='Escape') closeClassMode(); else if(e.key==='ArrowRight'&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')) cmGo(CM.i+1); else if(e.key==='ArrowLeft'&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')) cmGo(CM.i-1); });
+function cmBeep(){ try{ if(navigator.vibrate) navigator.vibrate([300,150,300]); const A=window.AudioContext||window.webkitAudioContext; if(!A) return; const a=new A(), o=a.createOscillator(), g=a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value=880; g.gain.value=.15; o.start(); setTimeout(()=>{o.stop(); a.close();},500); }catch(e){} }
+function cmTick(){
+ if(!CM.open) return; const f=cmLesson(); if(!f){ closeClassMode(); return; } let fin=false, run=false;
+ (f.l.plan||[]).forEach(s=>{ const t=CM.timers[s.id]; if(!t||!t.running) return; t.left=t.endsAt-Date.now(); if(t.left<=0){ t.left=0; t.running=false; t.done=true; fin=true; } else run=true; });
+ if(fin){ cmBeep(); renderClassMode(); return; }
+ const s=(f.l.plan||[])[CM.i-1]; const t=s&&CM.timers[s.id]; const el=document.getElementById('cmClock'); if(el&&t) el.textContent=fmtClock(t.left);
+}
+function cmPauseAll(){ const now=Date.now(); Object.keys(CM.timers).forEach(k=>{ const t=CM.timers[k]; if(t.running){ t.left=Math.max(0,t.endsAt-now); t.running=false; } }); }
+function cmGo(n){ const f=cmLesson(); if(!f) return; const max=(f.l.plan||[]).length+1; n=Math.max(0,Math.min(max,n)); if(n===CM.i) return; cmPauseAll(); CM.i=n; renderClassMode(); const b=document.querySelector('#classMode .cmBody'); if(b){ b.scrollTop=0; b.focus({preventScroll:true}); } }
+function cmToggleTimer(){ const f=cmLesson(); if(!f) return; const s=(f.l.plan||[])[CM.i-1]; if(!s) return; const t=cmTimer(s); if(!t.total) return;
+ if(t.running){ t.left=Math.max(0,t.endsAt-Date.now()); t.running=false; } else { if(t.left<=0){ t.left=t.total; t.done=false; } t.endsAt=Date.now()+t.left; t.running=true; t.done=false; }
+ renderClassMode(); }
+function cmResetTimer(){ const f=cmLesson(); if(!f) return; const s=(f.l.plan||[])[CM.i-1]; if(!s) return; const t=cmTimer(s); t.running=false; t.done=false; t.left=t.total; renderClassMode(); }
+function cmAddMinute(){ const f=cmLesson(); if(!f) return; const s=(f.l.plan||[])[CM.i-1]; if(!s) return; const t=cmTimer(s); if(!t.total) return; if(t.running) t.endsAt+=60000; else { t.left+=60000; t.done=false; } renderClassMode(); }
+function cmMarkTaught(on){ const f=cmLesson(); if(!f||!canMutateClass(f.c)) return; f.l.status=on?'taught':'planned'; f.l.taughtOn=on?todayStr():''; flushLock=true; save(); render(); flushLock=false; renderClassMode(); toast(on?'Marked as taught ✓':'Marked as planned.'); }
+function cmAtt(sid,val){ const f=cmLesson(); if(!f) return; setAtt(todayStr(),f.c.id,sid,val); renderClassMode(); }
+function cmAllPresent(){ const f=cmLesson(); if(!f) return; markAllPresent(todayStr(),f.c.id); renderClassMode(); }
+function renderClassMode(){
+ const el=document.getElementById('classMode'); if(!el) return; const f=cmLesson(); if(!f){ closeClassMode(); return; }
+ const c=f.c,u=f.u,l=f.l, plan=l.plan||[], n=allLessons(c).find(x=>x.l.id===l.id).n, last=plan.length+1, i=Math.min(CM.i,last);
+ const voc=listItems(l.vocabulary), structs=listItems(l.structures,false); const deck=l.canva||c.canva||'';
+ const crumb=i===0?'Overview':i===last?'Finish':'Step '+i+' of '+plan.length;
+ const vocabRow=voc.length?`<div class="cmVocab" aria-label="Vocabulary">${voc.map(w=>`<span class="vocabChip">${esc(w)}</span>`).join('')}</div>`:'';
+ let body='';
+ if(i===0){
+  const mins=lessonMinutes(l);
+  body=`<div class="cmKicker">Lesson ${n} · ${esc(u.title||'Untitled unit')}</div><h2 class="cmTitle">${esc(l.title||'Untitled lesson')}</h2><p class="cmMeta">${l.date?esc(fmtDow(l.date))+' · ':''}${mins?mins+' min in total':'No times set yet'} · ${plan.length} step${plan.length===1?'':'s'}</p>
+  ${l.objective?`<div class="cmCard obj"><b>Objective</b><p>${nl2br(l.objective)}</p></div>`:''}
+  ${voc.length?`<div class="cmCard"><b>Vocabulary</b><div class="vocab">${voc.map(w=>`<span class="vocabChip">${esc(w)}</span>`).join('')}</div></div>`:''}
+  ${structs.length?`<div class="cmCard"><b>Key structures</b><ul>${structs.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
+  ${l.materials?`<div class="cmCard"><b>Materials for the lesson</b><p>${esc(l.materials)}</p></div>`:''}
+  ${l.notes?`<div class="cmCard notes"><b>Notes for me</b><p>${nl2br(l.notes)}</p></div>`:''}
+  ${deck?`<a class="btn gold cmDeck" href="${esc(deck)}" target="_blank" rel="noopener" data-cm-deck>Open the Canva deck${l.slides?' · slides '+esc(l.slides):''}</a>`:''}`;
+ } else if(i===last){
+  const kids=(c.studentIds||[]).map(stu).filter(Boolean), today=todayStr(), taught=l.status==='taught';
+  body=`<div class="cmKicker">Lesson ${n} · ${esc(l.title||'Untitled lesson')}</div><h2 class="cmTitle">Great class!</h2>
+  ${l.homework?`<div class="cmCard"><b>Homework to give</b><p>${nl2br(l.homework)}</p></div>`:''}
+  <button type="button" class="btn cmBig ${taught?'ghost':''}" data-cm-taught onclick="cmMarkTaught(${!taught})">${taught?'Taught ✓ — tap to undo':'Mark as taught'}</button>
+  <div class="cmCard"><div class="cmAttHead"><b>Quick attendance · today</b>${kids.length?`<button type="button" class="btn small ghost" onclick="cmAllPresent()" data-cm-allpresent>Mark all present</button>`:''}</div>${kids.length?kids.map(k=>{ const v=attGet(today,c.id,k.id); const b=(val,cls,lab)=>`<button type="button" class="${cls}" data-cm-att="${k.id}:${val}" aria-pressed="${v===val}" onclick="cmAtt('${k.id}','${val}')">${lab}</button>`; return `<div class="cmAttRow"><span class="nm">${esc(k.name)}</span><span class="seg" role="group" aria-label="Attendance for ${esc(k.name)}">${b('present','p','Present')}${b('absent','a','Absent')}${b('excused','e','Excused')}</span></div>`; }).join(''):'<p class="help">No children on this roster yet.</p>'}</div>
+  <p class="help">Lessons you mark as taught go into this week’s family report.</p>`;
+ } else {
+  const s=plan[i-1], t=cmTimer(s), has=t.total>0;
+  const slides=s.slides||l.slides||'';
+  body=`<div class="cmKicker">Step ${i} of ${plan.length}${s.minutes?' · '+s.minutes+' min':''}</div><h2 class="cmTitle">${esc(s.title||('Step '+i))}</h2>
+  ${has?`<div class="cmTimer ${t.running?'run':''} ${t.done?'done':''}" data-cm-timer><div class="cmClock" id="cmClock" role="timer" aria-label="Time left">${fmtClock(t.left)}</div>${t.done?'<div class="cmUp">Time’s up!</div>':''}<div class="cmTimerBtns"><button type="button" class="btn cmBig" data-cm-toggle onclick="cmToggleTimer()">${t.running?'Pause':(t.left<t.total&&t.left>0?'Resume':'Start timer')}</button><button type="button" class="btn ghost" onclick="cmAddMinute()" aria-label="Add one minute">+1 min</button><button type="button" class="btn ghost" onclick="cmResetTimer()" aria-label="Reset the timer">Reset</button></div></div>`:`<p class="cmMeta">No time set for this step. Add minutes in the lesson to get a timer.</p>`}
+  <div class="cmText">${s.text?nl2br(s.text):'<span class="vNone">Nothing written for this step yet.</span>'}</div>
+  ${s.materials?`<div class="cmCard"><b>Materials</b><p>${esc(s.materials)}</p></div>`:''}
+  ${deck?`<a class="btn gold cmDeck" href="${esc(deck)}" target="_blank" rel="noopener" data-cm-deck>Open Canva deck${slides?' · slides '+esc(slides):''}</a>`:''}
+  ${vocabRow?`<div class="cmCard"><b>Vocabulary</b>${vocabRow}</div>`:''}`;
+ }
+ const dots=Array.from({length:last+1},(_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('');
+ el.className='cm'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','Class mode: '+(l.title||'Lesson')); el.style.cssText=classVars(c);
+ el.innerHTML=`<div class="cmTop"><button type="button" class="cmClose" onclick="closeClassMode()" aria-label="Close class mode" data-cm-close>✕</button><div class="cmCrumb"><span>${esc(c.title)}</span><b>${esc(crumb)}</b></div><div class="cmDots" aria-hidden="true">${dots}</div></div><div class="cmBody" tabindex="-1">${body}</div><div class="cmNav"><button type="button" class="btn ghost cmBack" data-cm-back onclick="cmGo(${i-1})" ${i===0?'disabled':''}>← Back</button>${i===last?`<button type="button" class="btn cmNext" data-cm-done onclick="closeClassMode()">Done</button>`:`<button type="button" class="btn cmNext" data-cm-next onclick="cmGo(${i+1})">${i===0?'Start class':i===last-1?'Finish →':'Next →'}</button>`}</div>`;
+}
+
 function importCanvaUnits(cid,payload){
  const c=DB.classes.find(x=>x.id===cid); if(!c||!canMutateClass(c)||!payload||!Array.isArray(payload.units)) return {units:0,lessons:0};
  const j=v=>Array.isArray(v)?v.join(v.some(x=>/,/.test(x))?'\n':', '):String(v==null?'':v);
@@ -1693,11 +1892,11 @@ const START_STEPS=[
  {id:'report',title:'Send your first weekly report',hint:'Open Messages, edit the text, then send it yourself in WhatsApp or email.',go:'report'}
 ];
 const HELP={
- today:{title:'Today',body:'<p>This is your home page for the day. You see the classes you teach. If you are Samantha, turn on <b>Show all groups</b> in the header to see every teacher’s classes. Each class on Today shows <b>the class for the day</b> as a clear lesson plan to follow while you teach, with its Canva deck, and the attendance.</p><ol><li>The lesson plan shows the objective, vocabulary, the <b>steps of the class</b> with the minutes for each, the materials, homework and your notes. It is read-only here.</li><li>Tap <b>Open the deck in Canva</b> to open the slides.</li><li>Tap <b>Edit lesson</b> to change the lesson, or <b>Mark as taught</b> when you finish. Lessons with today’s date show first; otherwise Today shows the next lesson that is still planned.</li><li>Use the buttons under <b>Attendance</b> to mark each child <b>Present</b>, <b>Absent</b> or <b>Excused</b>. The <b>roster</b> is in the class page.</li><li>Yellow notes appear if a payment is late or a weekly report is still to send. They only remind you — nothing is sent by itself.</li><li>A message near the top, sometimes with a yellow button, means your work is saving automatically. You do not need to do anything.</li></ol>'},
+ today:{title:'Today',body:'<p>This is your home page for the day. You see the classes you teach. If you are Samantha, turn on <b>Show all groups</b> in the header to see every teacher’s classes. Each class on Today shows <b>the class for the day</b> as a clear lesson plan to follow while you teach, with its Canva deck, and the attendance.</p><ol><li>The lesson plan shows the objective, vocabulary, the <b>steps of the class</b> with the minutes for each, the materials, homework and your notes. It is read-only here.</li><li>Tap <b>Open the deck in Canva</b> to open the slides.</li><li>Tap <b>Edit lesson</b> to change the lesson, or <b>Mark as taught</b> when you finish. Lessons with today’s date show first; otherwise Today shows the next lesson that is still planned.</li><li>Use the buttons under <b>Attendance</b> to mark each child <b>Present</b>, <b>Absent</b> or <b>Excused</b>. The <b>roster</b> is in the class page.</li><li>Yellow notes appear if a payment is late or a weekly report is still to send. They only remind you — nothing is sent by itself.</li><li>A message near the top, sometimes with a yellow button, means your work is saving automatically. You do not need to do anything.</li></ol><p><b>Start class</b> opens a full-screen view made for your phone: one step at a time with big text, a timer for each step, the vocabulary and the Canva button. At the end, tap <b>Mark as taught</b> and take attendance.</p>'},
  families:{title:'Families',body:'<p>This is your list of families. You see families whose children are on your class rosters, and families not yet added to a class. If you are Samantha, turn on <b>Show all groups</b> to see every family.</p><ol><li>Tap <b>+ New family</b>.</li><li>Fill in the family name, the parents, a phone number that starts with <b>+</b> and the country code (for example +1 for the United States), an email, an optional <b>Messenger</b> username or m.me link, and the children.</li><li>Tick the boxes if the parents are happy to get WhatsApp or email.</li><li>Tap <b>Save family</b>. Each child appears as a card. Drag the card onto a class (or use <b>Add to class</b>) to put them on that roster. Tap × on a name, or drag it back, to remove them.</li></ol>'},
- classes:{title:'Classes',body:'<p>Each class has its own page with its <b>units</b> and <b>lessons</b>. You see your own classes unless Samantha turns on <b>Show all groups</b>.</p><ol><li>Tap <b>+ New class</b> to set the name, <b>subject</b>, days, time and teacher. The color of the class card follows the subject.</li><li>Drag a child from the cards at the top onto a class (or use <b>Add to class</b>) to put them on the <b>roster</b>. Tap × on a name, or drag it back, to remove them.</li><li>Tap <b>Open class</b>. There, tap <b>+ Add lesson</b> (or <b>+ Add unit</b> first). Open a lesson to see the class for that day; tap <b>Edit lesson</b> to write the date, objective, vocabulary, the <b>steps</b> with minutes and materials, the <b>Canva</b> deck and slides, homework and notes.</li><li>You can duplicate a lesson, move it to another unit, reorder it, or delete it. Mark a lesson <b>Taught</b> when you have given it.</li><li>The class page also has the class materials, the Canva link for the whole class, the roster and <b>attendance</b>.</li></ol>'},
+ classes:{title:'Classes',body:'<p>Each class has its own page with its <b>units</b> and <b>lessons</b>. You see your own classes unless Samantha turns on <b>Show all groups</b>.</p><ol><li>Tap <b>+ New class</b> to set the name, <b>subject</b>, days, time and teacher. The color of the class card follows the subject.</li><li>Drag a child from the cards at the top onto a class (or use <b>Add to class</b>) to put them on the <b>roster</b>. Tap × on a name, or drag it back, to remove them.</li><li>Tap <b>Open class</b>. There, tap <b>+ Add lesson</b> (or <b>+ Add unit</b> first). Open a lesson to see the class for that day; tap <b>Edit lesson</b> to write the date, objective, vocabulary, the <b>steps</b> with minutes and materials, the <b>Canva</b> deck and slides, homework and notes.</li><li>You can duplicate a lesson, move it to another unit, reorder it, or delete it. Mark a lesson <b>Taught</b> when you have given it.</li><li>The class page also has the class materials, the Canva link for the whole class, the roster and <b>attendance</b>.</li></ol><p><b>Dates fill in by themselves.</b> A new lesson gets the next day the class meets (from the class days you set). Tap <b>Schedule dates</b> (or <b>Dates</b> on a unit) to give dates, in order, to the lessons that have none. Dates you typed are never changed unless you tick <b>Reschedule</b>. If a class has no days yet, tap <b>Set the class days</b> first. Tap <b>▶ Start class</b> on a lesson to teach it from your phone.</p>'},
  payments:{title:'Payments',body:'<p>Each active family has a monthly fee.</p><ol><li>When the money arrives, tap <b>Mark paid</b>.</li><li>If a payment is late, it is marked Overdue.</li><li>Tap <b>Remind</b> if you want to draft a message — you still send it yourself in WhatsApp or email.</li></ol><p>Use <b>Track payments from</b> so months before you started with this app are not marked late.</p>'},
- messages:{title:'Messages',body:'<p>This is where you write to parents. The list only includes families with children in the classes you can see.</p><ol><li>Under <b>Ready this week</b>, choose a family from the list (the children’s names are there too). A <b>✓</b> means that weekly report is already marked as sent. The count, for example <b>1 of 3 sent</b>, stays visible at the top.</li><li>Tap <b>Prepare report</b> to open their weekly report, or choose the family and the kind of message below (weekly report, class reminder, or payment reminder).</li><li>Edit the words if you like.</li><li>Tap <b>Open WhatsApp</b>, <b>Open email</b>, or <b>Open Messenger</b>.</li><li><b>Open Messenger</b> copies the message so you can paste it, then opens the m.me link. The message is <b>not sent</b> until you press Send in WhatsApp, your mail app, or Messenger.</li><li>Come back and tap <b>Mark as sent</b> so you remember it is done.</li></ol>'},
+ messages:{title:'Messages',body:'<p>This is where you write to parents. The list only includes families with children in the classes you can see.</p><ol><li>Under <b>Ready this week</b>, choose a family from the list (the children’s names are there too). A <b>✓</b> means that weekly report is already marked as sent. The count, for example <b>1 of 3 sent</b>, stays visible at the top.</li><li>Tap <b>Prepare report</b> to open their weekly report, or choose the family and the kind of message below (weekly report, class reminder, or payment reminder).</li><li>Edit the words if you like.</li><li>Tap <b>Open WhatsApp</b>, <b>Open email</b>, or <b>Open Messenger</b>.</li><li><b>Open Messenger</b> copies the message so you can paste it, then opens the m.me link. The message is <b>not sent</b> until you press Send in WhatsApp, your mail app, or Messenger.</li><li>Come back and tap <b>Mark as sent</b> so you remember it is done.</li></ol><p><b>Weekly report:</b> the draft is written for you from the lessons you marked as taught that week (title, objective, new words, homework) and from attendance. Use the arrows to see another week, change any words, then <b>Copy text</b>, <b>Open Messenger</b> (or WhatsApp / email) and finally <b>Mark as sent</b>. Nothing is sent by the app.</p>'},
  tracker:{title:'Student Tracker',body:'<p>This page lists the children on the class rosters you can see, one at a time.</p><ol><li>Choose a student from the list at the top. The default is <b>Choose a student…</b>, so the page starts empty.</li><li>You will see that child’s <b>attendance</b>: totals, recent sessions (Present, Absent or Excused for each class date), and — if they have a class today — buttons to mark today’s attendance, the same record as on Today and Classes.</li><li>Write a short note about what they did, and what they need next. Tap <b>Save notes</b> when you are done — the student you chose stays on the screen.</li></ol><p>These notes are used when you prepare the weekly report, so a few sentences here save time later.</p>'},
  schedule:{title:'Schedule',body:'<p>The week at a glance: which of your classes happens on which day. If you are Samantha, turn on <b>Show all groups</b> to see every class.</p>'},
  mygroup:{title:'My Group',body:'<p>This page lists <b>your classes</b> — the ones you teach — with the children on each roster.</p><ol><li>Each card is one of your classes, with the days, the time, and who is on the roster.</li><li>You will also see this week’s attendance for each child.</li></ol><p>If you are Samantha, use <b>Show all groups</b> to see every class, or <b>View as</b> to look at Ricardo’s classes, then switch back.</p>'},
@@ -1806,8 +2005,8 @@ function viewPayments(){
  return h;
 }
 function viewMessages(){
- const wk=weekLabel(); const targets=reportTargets(); const sent=targets.filter(f=>sentThisWeek(f.id,'report')).length;
- let h=`<div class="sectionHead first"><h2>Messages</h2></div><p class="lede">Each button opens WhatsApp or your email app with the message already written and the parent’s number or address filled in. You read it, change it if you like, and press Send yourself. <b>Nothing is sent automatically.</b>${isOwner()?'':' You only see families with children in your classes.'}</p>`;
+ const wk=weekLabel(weekStartStr(new Date())); const targets=reportTargets(); const sent=targets.filter(f=>sentThisWeek(f.id,'report')).length;
+ let h=`<div class="sectionHead first"><h2>Messages</h2></div><p class="lede">Each button opens WhatsApp or your email app with the message already written and the parent’s number or address filled in. You read it, change it if you like, and press Send yourself. <b>Nothing is sent automatically.</b> The weekly report is drafted from the lessons you marked as taught that week and from attendance, and you can edit it freely.${isOwner()?'':' You only see families with children in your classes.'}</p>`;
  /* ready this week */
  h+=`<div class="listRow" id="ready"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3>Ready this week</h3><span class="help" style="margin:0">Week of ${esc(wk)} · <b>${sent} of ${targets.length}</b> weekly reports sent</span></div>`;
  if(!targets.length) h+=`<p class="help" style="padding:10px 0">No active family with children yet. Add one in Families.</p>`;
@@ -1816,16 +2015,16 @@ function viewMessages(){
   const pick=list.some(f=>f.id===UI.readyFam)?UI.readyFam:'';
   h+=`<div class="picker"><label for="ready-fam">Family</label><select id="ready-fam" onchange="setReadyFam(this.value)" aria-label="Choose a family for this week’s report"><option value="">Choose a family…</option>${list.map(f=>{const kids=kidsOf(f.id).map(k=>k.name).filter(Boolean).join(', '); const mark=sentThisWeek(f.id,'report')?'✓ ':''; return `<option value="${esc(f.id)}" ${f.id===pick?'selected':''}>${esc(mark+f.name+(kids?' — '+kids:''))}</option>`;}).join('')}</select></div>`;
   if(!pick) h+=`<div class="empty" id="readyHint"><p>Pick a family from the list above to see their weekly report and prepare it. A ✓ next to a name means that report is already marked as sent.</p></div>`;
-  else { const f=famById(pick); const s=sentThisWeek(f.id,'report'); const wa=canMsg(f,'whatsapp'), em=canMsg(f,'email'); const kids=kidsOf(f.id); const blank=!kids.some(k=>(k.did||'').trim()||(k.needs||'').trim());
+  else { const f=famById(pick); const s=sentThisWeek(f.id,'report'); const wa=canMsg(f,'whatsapp'), em=canMsg(f,'email'); const kids=kidsOf(f.id); const nLes=weekLessonCount(f,weekBounds()); const blank=!nLes&&!kids.some(k=>(k.did||'').trim()||(k.needs||'').trim());
    let chip, act='';
    if(s){ chip=`<span class="pill ok">Report sent ${esc(new Date(s.at).toLocaleDateString('en-US',{weekday:'short'}))} via ${channelLabel(s.channel)}</span>`; act=`<button class="btn small ghost" onclick="undoSent('${s.id}')">Undo</button>`; }
    else if(!wa.ok&&!em.ok){ chip=`<span class="pill err">Cannot message yet</span>`; act=`<button class="btn small ghost" onclick="editFamily('${f.id}')">Fix contact / consent</button>`; }
-   else { chip=`<span class="pill warn">Needs report</span>${blank?'<span class="pill mute">Tracker notes empty</span>':''}`; act=`<button class="btn small" data-prepare="${f.id}" onclick="prepare('${f.id}','report')">Prepare report</button>`; }
+   else { chip=`<span class="pill warn">Needs report</span>${nLes?`<span class="pill info" data-ready-lessons>${nLes} lesson${nLes>1?'s':''} taught</span>`:''}${blank?'<span class="pill mute">Tracker notes empty</span>':''}`; act=`<button class="btn small" data-prepare="${f.id}" onclick="prepare('${f.id}','report')">Prepare report</button>`; }
    h+=`<div class="readyRow" data-ready="${f.id}"><div class="who2"><strong>${esc(f.name)}</strong><br><span style="color:var(--muted)">${kids.map(k=>esc(k.name)).join(', ')}${!s&&!wa.ok&&!em.ok?' · '+esc(wa.reason.indexOf('consent')>=0&&em.reason.indexOf('consent')>=0?'No consent given yet':(wa.reason)):''}</span></div>${chip}${act}</div>`; }
  }
  h+=`</div>`;
  /* composer */
- const fid=MSG.open&&famById(MSG.open)?MSG.open:''; if(!fid) MSG.open='';
+ let fid=MSG.open&&famById(MSG.open)?MSG.open:''; if(!fid) MSG.open='';
  const msgFams=visibleFamilies();
  if(fid&&!msgFams.some(f=>f.id===fid)){ MSG.open=''; fid=''; }
  h+=`<div class="listRow" id="composer"><h3>Write a message</h3><label for="msg-fam">Family</label><select id="msg-fam" onchange="pickMsgFamily(this.value)"><option value="">Choose a family…</option>${msgFams.map(f=>`<option value="${f.id}" ${f.id===fid?'selected':''}>${esc(f.name)}${f.status!=='active'?' ('+f.status+')':''}</option>`).join('')}</select>`;
@@ -1835,9 +2034,11 @@ function viewMessages(){
   const wa=canMsg(f,'whatsapp'), em=canMsg(f,'email'), ms=canMsg(f,'messenger');
   h+=`<div class="tabs" role="tablist">${['report','reminder'].concat(isOwner()?['payment']:[]).map(t=>`<button role="tab" aria-selected="${type===t}" class="${type===t?'on':''}" data-type="${t}" onclick="pickMsgType('${t}')">${TYPE_LABEL[t]}</button>`).join('')}</div>`;
   if(type==='payment'){ const mk=MSG.month||curPayMonth(); const st=payStatus(f,mk); h+=`<div class="row2"><div><label for="msg-month">Month</label><select id="msg-month" onchange="pickMsgMonth(this.value)">${[0,-1,-2,1].map(i=>shiftMonth(monthKey(new Date()),i)).sort().map(m=>`<option value="${m}" ${m===mk?'selected':''}>${esc(monthLabel(m))}</option>`).join('')}</select></div><div style="display:flex;align-items:flex-end;padding-bottom:8px">${payBadge(st,payRec(mk,f.id))}</div></div>${f.fee>0?'':'<p class="help">No monthly fee is set for this family, so the message does not mention an amount.</p>'}`; }
+  let wkS=null; if(type==='report'){ const cur=reportWeekStart()===weekStartStr(new Date()), nL=weekLessonCount(f,reportBounds()); wkS=sentForWeek(fid,'report',reportWeekStart());
+   h+=`<div class="weekNav" data-week-nav><button type="button" class="btn small ghost" data-week-prev onclick="pickMsgWeek(-1)" aria-label="Previous week">‹</button><div class="wk"><b>Week of ${esc(weekLabel())}</b><span>${esc(weekRangeLabel())}${cur?' · this week':''}</span></div><button type="button" class="btn small ghost" data-week-next onclick="pickMsgWeek(1)" aria-label="Next week" ${cur?'disabled':''}>›</button>${cur?'':'<button type="button" class="btn small ghost" data-week-this onclick="pickMsgWeekThis()">This week</button>'}</div><p class="help" data-report-source>${nL?`Built from <b>${nL} lesson${nL>1?'s':''}</b> marked as taught ${cur?'this week':'that week'} and from attendance. Change any word before you send it.`:`No lessons were marked as taught ${cur?'this week':'that week'}, so the draft only has attendance and your tracker notes. Mark lessons as taught in Classes (or at the end of Class mode) and they appear here. You can still write anything you like.`}</p>${wkS?`<div class="sentBar okBar" data-week-sent>This week’s report is already marked as sent (via ${esc(channelLabel(wkS.channel))}). <button class="btn small ghost" onclick="undoSent('${wkS.id}')">Undo</button></div>`:''}`; }
   h+=`<label for="msg-subj">Email subject</label><input id="msg-subj" value="${esc(subj)}" oninput="readFromDom()">
   <label for="msg-text">Message (edit freely before opening)</label><textarea id="msg-text" class="report" rows="12" oninput="readFromDom()">${esc(text)}</textarea>
-  <div class="btns" style="margin-top:6px"><button class="btn small ghost" onclick="resetMsg()">Reset text</button><button class="btn small ghost" onclick="copyMsg()">Copy text</button></div>
+  <div class="btns" style="margin-top:6px"><button class="btn small ghost" onclick="resetMsg()" data-reset-msg>${type==='report'?'Rebuild from lessons':'Reset text'}</button><button class="btn small ghost" onclick="copyMsg()">Copy text</button>${type==='report'&&!wkS?'<button class="btn small" id="btn-mark-sent" onclick="markSentManual()">Mark as sent</button>':''}</div>
   <div class="btns" style="margin-top:16px;align-items:flex-start">
    <div class="sendCol"><button class="btn" id="btn-wa" ${wa.ok?'':'disabled'} onclick="openMsg('${fid}','whatsapp')">Open WhatsApp</button>${wa.ok?`<p class="help">To ${esc(f.phone)}</p>`:`<p class="why" data-why="whatsapp">${esc(wa.reason)}</p>`}</div>
    <div class="sendCol"><button class="btn ghost" id="btn-em" ${em.ok?'':'disabled'} onclick="openMsg('${fid}','email')">Open email</button>${em.ok?`<p class="help">To ${esc(f.email)}</p>`:`<p class="why" data-why="email">${esc(em.reason)}</p>`}</div>
