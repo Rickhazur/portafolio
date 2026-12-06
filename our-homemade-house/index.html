@@ -142,6 +142,14 @@ textarea{resize:vertical}
 dialog{border:0;border-radius:16px;padding:24px;width:min(600px,94vw);max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(31,42,36,.22);color:var(--ink);background:var(--paper)}
 dialog::backdrop{background:rgba(28,43,36,.5)}
 dialog h2{font-size:26px;margin-bottom:4px}
+/* group email dialog */
+.gmList{margin:8px 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--soft);padding:4px 10px;max-height:220px;overflow:auto}
+.gmRow{display:flex;align-items:flex-start;gap:10px;padding:8px 2px;border-bottom:1px solid #E8E4D8}
+.gmRow:last-child{border-bottom:0}
+.gmRow .meta{color:var(--muted);font-size:14px}
+.gmSkip{margin-top:8px}
+.gmWarn{background:var(--warnbg);color:var(--warn);border-radius:var(--radius-xs);padding:10px 12px;margin:0 0 10px;font-size:15px}
+
 .sectionHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:30px}
 .sectionHead h2{font-size:28px;font-weight:500;color:var(--forest);letter-spacing:-.015em}
 .sectionHead.first{margin-top:10px}
@@ -1011,6 +1019,135 @@ function waUrl(phone,text){const pi=phoneInfo(phone); return 'https://wa.me/'+pi
 function mailtoUrl(email,subject,body){return 'mailto:'+email.trim()+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
 function launch(url){ const a=document.createElement('a'); a.href=url; if(/^https:/.test(url)){a.target='_blank'; a.rel='noopener noreferrer'} document.body.appendChild(a); a.click(); a.remove(); }
 
+/* ---------- group email (Bcc) ---------- */
+const MAILTO_MAX=1800;
+const GROUP_MAIL={cid:'',selected:new Set(),subj:'',body:''};
+
+function familiesOfClass(c){
+ const seen=new Set(), out=[];
+ (c&&c.studentIds||[]).forEach(sid=>{
+  const s=stu(sid); if(!s||!s.familyId||seen.has(s.familyId)) return;
+  const f=famById(s.familyId); if(!f) return;
+  seen.add(s.familyId); out.push(f);
+ });
+ return out.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'en',{sensitivity:'base'}));
+}
+function groupEmailStatus(f){
+ if(!f) return {ok:false,reason:'Pick a family first.',email:''};
+ const em=String(f.email||'').trim();
+ if(!em) return {ok:false,reason:'No email address saved.',email:''};
+ if(!emailOk(em)) return {ok:false,reason:'The email address does not look right.',email:em};
+ if(!f.okEmail) return {ok:false,reason:'No consent for email yet.',email:em};
+ return {ok:true,reason:'',email:em};
+}
+function buildGroupSubject(c){ return 'Update from Our Homemade House — '+(c&&c.title||'class'); }
+function buildGroupBody(c){
+ return ['Hi families,','','A quick note about '+(c&&c.title||'our class')+'.','','','Thank you for learning with us!','',sender(),'Our Homemade House'].join('\n');
+}
+function uniqueEmails(list){
+ const out=[], seen=new Set();
+ (list||[]).forEach(e=>{ const raw=String(e||'').trim(); if(!raw||!emailOk(raw)) return; const k=raw.toLowerCase(); if(seen.has(k)) return; seen.add(k); out.push(raw); });
+ return out;
+}
+function selectedGroupEmails(){
+ const emails=[];
+ const c=DB.classes.find(x=>x.id===GROUP_MAIL.cid);
+ if(!c) return [];
+ familiesOfClass(c).forEach(f=>{ if(!GROUP_MAIL.selected.has(f.id)) return; const st=groupEmailStatus(f); if(st.ok&&st.email) emails.push(st.email); });
+ return uniqueEmails(emails);
+}
+function mailtoBccUrl(emails,subject,body,to){
+ const bcc=uniqueEmails(emails).join(',');
+ let url='mailto:'+(to&&emailOk(to)?String(to).trim():'');
+ const q=[];
+ if(bcc) q.push('bcc='+bcc);
+ if(subject) q.push('subject='+encodeURIComponent(subject));
+ if(body) q.push('body='+encodeURIComponent(body));
+ return q.length?url+'?'+q.join('&'):url;
+}
+function gmailComposeUrl(emails,subject,body,to){
+ const p=['view=cm','fs=1'];
+ if(to&&emailOk(to)) p.push('to='+encodeURIComponent(String(to).trim()));
+ const bcc=uniqueEmails(emails);
+ if(bcc.length) p.push('bcc='+encodeURIComponent(bcc.join(',')));
+ if(subject) p.push('su='+encodeURIComponent(subject));
+ if(body) p.push('body='+encodeURIComponent(body));
+ return 'https://mail.google.com/mail/?'+p.join('&');
+}
+function groupMailReadDom(){
+ const s=document.getElementById('gm-subj'), t=document.getElementById('gm-body');
+ if(s) GROUP_MAIL.subj=s.value; if(t) GROUP_MAIL.body=t.value;
+}
+function groupMailUrls(){
+ groupMailReadDom();
+ const emails=selectedGroupEmails(), to=sessionEmail()||'';
+ return {emails, to, mailto:mailtoBccUrl(emails,GROUP_MAIL.subj,GROUP_MAIL.body,to), gmail:gmailComposeUrl(emails,GROUP_MAIL.subj,GROUP_MAIL.body,to)};
+}
+function refreshGroupMailActions(){
+ const box=document.getElementById('gmActions'); if(!box) return;
+ const u=groupMailUrls(), n=u.emails.length, long=u.mailto.length>MAILTO_MAX, gLong=u.gmail.length>MAILTO_MAX;
+ const warn=long?`<div class="gmWarn" id="gmWarn">This list is long (${u.mailto.length} characters), and some mail apps on a phone will not open it. Use <b>Open in Gmail</b> or <b>Copy all emails</b> and paste them into the Bcc field yourself.</div>`:(gLong?`<div class="gmWarn" id="gmWarn">The Gmail link is also quite long. If it does not open, use <b>Copy all emails</b> and <b>Copy message</b> and paste them into a new email.</div>`:'');
+ box.innerHTML=`${warn}<p class="help" id="gmCount" style="margin:0 0 10px">${n?`<b>${n}</b> famil${n===1?'y':'ies'} will be placed in Bcc, so parents do not see each other’s addresses.`:'Tick at least one family with an email to open a group message.'}</p>
+  <div class="btns" style="align-items:flex-start;flex-wrap:wrap">
+   <button class="btn" id="btn-gm-mail" ${n&&!long?'':'disabled'} onclick="openGroupMailto()">Open email</button>
+   <button class="btn ghost" id="btn-gm-gmail" ${n?'':'disabled'} onclick="openGroupGmail()">Open in Gmail</button>
+   <button class="btn ghost" id="btn-gm-copy-emails" ${n?'':'disabled'} onclick="copyGroupEmails()">Copy all emails</button>
+   <button class="btn ghost" id="btn-gm-copy-msg" onclick="copyGroupMessage()">Copy message</button>
+   <button class="btn ghost" type="button" id="btn-gm-cancel" onclick="closeDlg()">Cancel</button>
+  </div>
+  <p class="help">Nothing is sent automatically. Open email (or Gmail) drafts the message; you press Send in your mail app. <b>Copy message</b> is for pasting the same text into a WhatsApp group.</p>`;
+}
+function toggleGroupFam(fid,on){ if(on) GROUP_MAIL.selected.add(fid); else GROUP_MAIL.selected.delete(fid); refreshGroupMailActions(); }
+function toggleGroupFamAll(on){
+ const c=DB.classes.find(x=>x.id===GROUP_MAIL.cid); if(!c) return;
+ familiesOfClass(c).forEach(f=>{ if(!groupEmailStatus(f).ok) return; if(on) GROUP_MAIL.selected.add(f.id); else GROUP_MAIL.selected.delete(f.id); });
+ document.querySelectorAll('#gmList input[type=checkbox][data-fid]').forEach(cb=>{ cb.checked=GROUP_MAIL.selected.has(cb.getAttribute('data-fid')); });
+ refreshGroupMailActions();
+}
+function openGroupEmail(cid){
+ const c=DB.classes.find(x=>x.id===cid);
+ if(!c||!classIsVisible(c)){ toast('That class is not in your groups.'); return; }
+ GROUP_MAIL.cid=cid; GROUP_MAIL.subj=buildGroupSubject(c); GROUP_MAIL.body=buildGroupBody(c);
+ const fams=familiesOfClass(c);
+ GROUP_MAIL.selected=new Set(fams.filter(f=>groupEmailStatus(f).ok).map(f=>f.id));
+ const ok=fams.filter(f=>groupEmailStatus(f).ok);
+ const skipped=fams.filter(f=>!groupEmailStatus(f).ok);
+ const kidsOfFam=fid=> (c.studentIds||[]).map(stu).filter(s=>s&&s.familyId===fid).map(s=>s.name).filter(Boolean).join(', ');
+ let list='';
+ if(!fams.length) list=`<div class="empty" id="gmEmpty"><p>This class has no families on the roster yet. Add children in the class page first.</p></div>`;
+ else if(!ok.length) list=`<div class="empty" id="gmEmpty"><p>No family in this class has an email and consent yet. Add an email and tick “OK to message by email” on the family profile once the parent agrees.</p></div>`;
+ else list=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:12px 0 4px"><strong>Families to include</strong><span class="btns" style="margin:0"><button type="button" class="btn small ghost" id="gm-all" onclick="toggleGroupFamAll(true)">Select all</button><button type="button" class="btn small ghost" id="gm-none" onclick="toggleGroupFamAll(false)">Select none</button></span></div>
+  <div class="gmList" id="gmList">${ok.map(f=>{ const st=groupEmailStatus(f), kids=kidsOfFam(f.id); return `<label class="gmRow chk" style="display:flex;margin:0"><input type="checkbox" data-fid="${esc(f.id)}" ${GROUP_MAIL.selected.has(f.id)?'checked':''} onchange="toggleGroupFam('${f.id}',this.checked)"><span><b>${esc(f.name)}</b>${f.status!=='active'?' <span class="pill mute">'+esc(f.status)+'</span>':''}<span class="meta" style="display:block">${esc(st.email)}${kids?' · '+esc(kids):''}</span></span></label>`; }).join('')}</div>`;
+ const skipHtml=skipped.length?`<div class="gmSkip" id="gmSkip"><p class="help" style="margin:8px 0 4px"><b>Not included</b> — no email, or the family has not agreed to email yet:</p><ul class="gmSkipList" style="margin:0;padding-left:1.2em;color:var(--muted)">${skipped.map(f=>{ const st=groupEmailStatus(f), kids=kidsOfFam(f.id); return `<li data-skip="${esc(f.id)}"><b>${esc(f.name)}</b>${kids?' ('+esc(kids)+')':''} — ${esc(st.reason)}</li>`; }).join('')}</ul></div>`:'';
+ openDlg(`<h2>Email the group</h2><p class="help" style="margin-top:0">One message to the families in <b>${esc(c.title)}</b>${c.teacher?' <span class="pill mute">'+esc(c.teacher)+'</span>':''}. Addresses go in <b>Bcc</b>, so parents do not see each other’s emails. Edit the words first, then open your mail app. Nothing is sent until you press Send there.</p>
+  <label for="gm-subj">Email subject</label><input id="gm-subj" value="${esc(GROUP_MAIL.subj)}" oninput="refreshGroupMailActions()">
+  <label for="gm-body">Message (edit freely before opening)</label><textarea id="gm-body" class="report" rows="8" oninput="refreshGroupMailActions()">${esc(GROUP_MAIL.body)}</textarea>
+  ${list}${skipHtml}<div id="gmActions" style="margin-top:14px"></div>`);
+ refreshGroupMailActions();
+}
+function openGroupMailto(){
+ const u=groupMailUrls(); if(!u.emails.length){ toast('Pick at least one family with an email.'); return; }
+ if(u.mailto.length>MAILTO_MAX){ toast('This list is too long for some mail apps. Use Open in Gmail or Copy all emails.'); refreshGroupMailActions(); return; }
+ launch(u.mailto);
+}
+function openGroupGmail(){
+ const u=groupMailUrls(); if(!u.emails.length){ toast('Pick at least one family with an email.'); return; }
+ launch(u.gmail);
+}
+function copyGroupEmails(){
+ const u=groupMailUrls(); if(!u.emails.length){ toast('Pick at least one family with an email.'); return; }
+ Promise.resolve(copyText(u.emails.join(', '))).then(ok=>toast(ok?'Email addresses copied — paste them into the Bcc field.':'Could not copy the addresses. Select and copy them yourself.'));
+}
+function copyGroupMessage(){
+ groupMailReadDom();
+ const text=String(GROUP_MAIL.body||'');
+ Promise.resolve(copyText(text)).then(ok=>toast(ok?'Message copied — paste it in your WhatsApp group.':'Could not copy the text. Select it and copy it yourself.'));
+}
+function openGroupEmailFromMessages(){
+ const sel=document.getElementById('gm-class-pick'); const cid=sel&&sel.value; if(!cid){ toast('Choose a class first.'); return; }
+ openGroupEmail(cid);
+}
+
 /* ---------- attendance ---------- */
 function attGet(date,cid,sid){const d=DB.attendance[date]; return d&&d[cid]&&d[cid][sid]||''}
 function setAtt(date,cid,sid,val){
@@ -1695,7 +1832,7 @@ function classListCard(c){
   <div class="tileStats"><span class="pill">${classUnits(c).length} unit${classUnits(c).length===1?'':'s'}</span><span class="pill">${all.length} lesson${all.length===1?'':'s'}</span>${all.length?`<span class="pill ok">${taught} taught</span>`:''}<span class="pill mute">${kids} child${kids===1?'':'ren'}</span></div>
   ${nx?`<div class="nextLesson"><span class="k">${nx.l.date===todayStr()?'Today’s lesson':'Next lesson'}</span><strong>Lesson ${nx.n} · ${esc(nx.l.title||'Untitled lesson')}</strong><span class="lmeta">${esc(lessonMetaText(nx.l))}</span></div>`:`<div class="nextLesson none"><span class="k">Lessons</span><span>${all.length?'All lessons taught.':'No lessons yet — open the class to add the first one.'}</span></div>`}
   ${rosterChipsHtml(c)}
-  <div class="btns" style="margin-top:14px"><button class="btn" onclick="openClass('${c.id}')" data-open-class="${c.id}">Open class</button><button class="btn small ghost" onclick="editClass('${c.id}')">Edit class</button><button class="btn small danger" onclick="delClass('${c.id}')">Delete</button></div></div></article>`;
+  <div class="btns" style="margin-top:14px"><button class="btn" onclick="openClass('${c.id}')" data-open-class="${c.id}">Open class</button><button class="btn small ghost" data-email-group="${c.id}" onclick="openGroupEmail('${c.id}')">Email the group</button><button class="btn small ghost" onclick="editClass('${c.id}')">Edit class</button><button class="btn small danger" onclick="delClass('${c.id}')">Delete</button></div></div></article>`;
 }
 
 /* ----- Class page (inside a class) ----- */
@@ -1703,7 +1840,7 @@ function viewClassDetail(c){
  const date=UI.attDate&&/^\d{4}-\d{2}-\d{2}$/.test(UI.attDate)?UI.attDate:todayStr();
  const g=classSubject(c); const all=allLessons(c); const taught=all.filter(x=>x.l.status==='taught').length; const nx=nextLessonOf(c,todayStr());
  const meets=c.days.includes(DAYS[parseYmd(date).getDay()]);
- return `<div class="classPage" data-class="${c.id}" data-class-page="${c.id}" data-subject="${g.id}" style="${classVars(c)}"><div class="sectionHead first"><button type="button" class="btn small ghost" onclick="closeClass()" data-back-classes>← All classes</button><div class="btns"><button class="btn small ghost" onclick="editClass('${c.id}')">Edit class</button><button class="btn small danger" onclick="delClass('${c.id}')">Delete class</button></div></div>
+ return `<div class="classPage" data-class="${c.id}" data-class-page="${c.id}" data-subject="${g.id}" style="${classVars(c)}"><div class="sectionHead first"><button type="button" class="btn small ghost" onclick="closeClass()" data-back-classes>← All classes</button><div class="btns"><button class="btn small" data-email-group="${c.id}" onclick="openGroupEmail('${c.id}')">Email the group</button><button class="btn small ghost" onclick="editClass('${c.id}')">Edit class</button><button class="btn small danger" onclick="delClass('${c.id}')">Delete class</button></div></div>
  <article class="card classCard classHero" style="${classVars(c)}">${classBannerHtml(c,'With '+esc(c.teacher)+' · '+esc(g.label))}<div class="body"><div class="tileStats"><span class="pill">${classUnits(c).length} unit${classUnits(c).length===1?'':'s'}</span><span class="pill">${all.length} lesson${all.length===1?'':'s'}</span><span class="pill ok">${taught} taught</span>${all.length?`<span class="progressWrap" aria-hidden="true"><i style="width:${Math.round(taught*100/all.length)}%"></i></span>`:''}</div>
   ${nx?`<div class="nextLesson"><span class="k">${nx.l.date===todayStr()?'Today’s lesson':'Next lesson'}</span><strong>Lesson ${nx.n} · ${esc(nx.l.title||'Untitled lesson')}</strong><span class="lmeta">${esc(lessonMetaText(nx.l))}</span><button type="button" class="btn small ghost" onclick="openClass('${c.id}','${nx.l.id}')" data-jump-next>Go to this lesson</button></div>`:''}</div></article>
  <div class="classLayout"><div class="classMain">${unitsSectionHtml(c)}</div>
@@ -1894,12 +2031,12 @@ const START_STEPS=[
 const HELP={
  today:{title:'Today',body:'<p>This is your home page for the day. You see the classes you teach. If you are Samantha, turn on <b>Show all groups</b> in the header to see every teacher’s classes. Each class on Today shows <b>the class for the day</b> as a clear lesson plan to follow while you teach, with its Canva deck, and the attendance.</p><ol><li>The lesson plan shows the objective, vocabulary, the <b>steps of the class</b> with the minutes for each, the materials, homework and your notes. It is read-only here.</li><li>Tap <b>Open the deck in Canva</b> to open the slides.</li><li>Tap <b>Edit lesson</b> to change the lesson, or <b>Mark as taught</b> when you finish. Lessons with today’s date show first; otherwise Today shows the next lesson that is still planned.</li><li>Use the buttons under <b>Attendance</b> to mark each child <b>Present</b>, <b>Absent</b> or <b>Excused</b>. The <b>roster</b> is in the class page.</li><li>Yellow notes appear if a payment is late or a weekly report is still to send. They only remind you — nothing is sent by itself.</li><li>A message near the top, sometimes with a yellow button, means your work is saving automatically. You do not need to do anything.</li></ol><p><b>Start class</b> opens a full-screen view made for your phone: one step at a time with big text, a timer for each step, the vocabulary and the Canva button. At the end, tap <b>Mark as taught</b> and take attendance.</p>'},
  families:{title:'Families',body:'<p>This is your list of families. You see families whose children are on your class rosters, and families not yet added to a class. If you are Samantha, turn on <b>Show all groups</b> to see every family.</p><ol><li>Tap <b>+ New family</b>.</li><li>Fill in the family name, the parents, a phone number that starts with <b>+</b> and the country code (for example +1 for the United States), an email, an optional <b>Messenger</b> username or m.me link, and the children.</li><li>Tick the boxes if the parents are happy to get WhatsApp or email.</li><li>Tap <b>Save family</b>. Each child appears as a card. Drag the card onto a class (or use <b>Add to class</b>) to put them on that roster. Tap × on a name, or drag it back, to remove them.</li></ol>'},
- classes:{title:'Classes',body:'<p>Each class has its own page with its <b>units</b> and <b>lessons</b>. You see your own classes unless Samantha turns on <b>Show all groups</b>.</p><ol><li>Tap <b>+ New class</b> to set the name, <b>subject</b>, days, time and teacher. The color of the class card follows the subject.</li><li>Drag a child from the cards at the top onto a class (or use <b>Add to class</b>) to put them on the <b>roster</b>. Tap × on a name, or drag it back, to remove them.</li><li>Tap <b>Open class</b>. There, tap <b>+ Add lesson</b> (or <b>+ Add unit</b> first). Open a lesson to see the class for that day; tap <b>Edit lesson</b> to write the date, objective, vocabulary, the <b>steps</b> with minutes and materials, the <b>Canva</b> deck and slides, homework and notes.</li><li>You can duplicate a lesson, move it to another unit, reorder it, or delete it. Mark a lesson <b>Taught</b> when you have given it.</li><li>The class page also has the class materials, the Canva link for the whole class, the roster and <b>attendance</b>.</li></ol><p><b>Dates fill in by themselves.</b> A new lesson gets the next day the class meets (from the class days you set). Tap <b>Schedule dates</b> (or <b>Dates</b> on a unit) to give dates, in order, to the lessons that have none. Dates you typed are never changed unless you tick <b>Reschedule</b>. If a class has no days yet, tap <b>Set the class days</b> first. Tap <b>▶ Start class</b> on a lesson to teach it from your phone.</p>'},
+ classes:{title:'Classes',body:'<p>Each class has its own page with its <b>units</b> and <b>lessons</b>. You see your own classes unless Samantha turns on <b>Show all groups</b>.</p><ol><li>Tap <b>+ New class</b> to set the name, <b>subject</b>, days, time and teacher. The color of the class card follows the subject.</li><li>Drag a child from the cards at the top onto a class (or use <b>Add to class</b>) to put them on the <b>roster</b>. Tap × on a name, or drag it back, to remove them.</li><li>Tap <b>Open class</b>. There, tap <b>+ Add lesson</b> (or <b>+ Add unit</b> first). Open a lesson to see the class for that day; tap <b>Edit lesson</b> to write the date, objective, vocabulary, the <b>steps</b> with minutes and materials, the <b>Canva</b> deck and slides, homework and notes.</li><li>You can duplicate a lesson, move it to another unit, reorder it, or delete it. Mark a lesson <b>Taught</b> when you have given it.</li><li>The class page also has the class materials, the Canva link for the whole class, the roster and <b>attendance</b>.</li><li>Tap <b>Email the group</b> to write one email to the families on that roster. You can edit the words and choose which families to include. Their addresses go in <b>Bcc</b>, so parents do not see each other’s emails. Nothing is sent until you press Send in your mail app. Use <b>Copy message</b> if you want to paste the same text into a WhatsApp group.</li></ol><p><b>Dates fill in by themselves.</b> A new lesson gets the next day the class meets (from the class days you set). Tap <b>Schedule dates</b> (or <b>Dates</b> on a unit) to give dates, in order, to the lessons that have none. Dates you typed are never changed unless you tick <b>Reschedule</b>. If a class has no days yet, tap <b>Set the class days</b> first. Tap <b>▶ Start class</b> on a lesson to teach it from your phone.</p>'},
  payments:{title:'Payments',body:'<p>Each active family has a monthly fee.</p><ol><li>When the money arrives, tap <b>Mark paid</b>.</li><li>If a payment is late, it is marked Overdue.</li><li>Tap <b>Remind</b> if you want to draft a message — you still send it yourself in WhatsApp or email.</li></ol><p>Use <b>Track payments from</b> so months before you started with this app are not marked late.</p>'},
- messages:{title:'Messages',body:'<p>This is where you write to parents. The list only includes families with children in the classes you can see.</p><ol><li>Under <b>Ready this week</b>, choose a family from the list (the children’s names are there too). A <b>✓</b> means that weekly report is already marked as sent. The count, for example <b>1 of 3 sent</b>, stays visible at the top.</li><li>Tap <b>Prepare report</b> to open their weekly report, or choose the family and the kind of message below (weekly report, class reminder, or payment reminder).</li><li>Edit the words if you like.</li><li>Tap <b>Open WhatsApp</b>, <b>Open email</b>, or <b>Open Messenger</b>.</li><li><b>Open Messenger</b> copies the message so you can paste it, then opens the m.me link. The message is <b>not sent</b> until you press Send in WhatsApp, your mail app, or Messenger.</li><li>Come back and tap <b>Mark as sent</b> so you remember it is done.</li></ol><p><b>Weekly report:</b> the draft is written for you from the lessons you marked as taught that week (title, objective, new words, homework) and from attendance. Use the arrows to see another week, change any words, then <b>Copy text</b>, <b>Open Messenger</b> (or WhatsApp / email) and finally <b>Mark as sent</b>. Nothing is sent by the app.</p>'},
+ messages:{title:'Messages',body:'<p>This is where you write to parents. The list only includes families with children in the classes you can see.</p><ol><li>Under <b>Ready this week</b>, choose a family from the list (the children’s names are there too). A <b>✓</b> means that weekly report is already marked as sent. The count, for example <b>1 of 3 sent</b>, stays visible at the top.</li><li>Tap <b>Prepare report</b> to open their weekly report, or choose the family and the kind of message below (weekly report, class reminder, or payment reminder).</li><li>Edit the words if you like.</li><li>Tap <b>Open WhatsApp</b>, <b>Open email</b>, or <b>Open Messenger</b>.</li><li><b>Open Messenger</b> copies the message so you can paste it, then opens the m.me link. The message is <b>not sent</b> until you press Send in WhatsApp, your mail app, or Messenger.</li><li>Come back and tap <b>Mark as sent</b> so you remember it is done.</li></ol><p><b>Weekly report:</b> the draft is written for you from the lessons you marked as taught that week (title, objective, new words, homework) and from attendance. Use the arrows to see another week, change any words, then <b>Copy text</b>, <b>Open Messenger</b> (or WhatsApp / email) and finally <b>Mark as sent</b>. Nothing is sent by the app.</p><p><b>Email a class:</b> under <b>Email a class</b> (or from a class page or My Group), tap <b>Email the group</b> to write one shared message. Addresses go in Bcc. Weekly reports stay one family at a time because each one is personal.</p>'},
  tracker:{title:'Student Tracker',body:'<p>This page lists the children on the class rosters you can see, one at a time.</p><ol><li>Choose a student from the list at the top. The default is <b>Choose a student…</b>, so the page starts empty.</li><li>You will see that child’s <b>attendance</b>: totals, recent sessions (Present, Absent or Excused for each class date), and — if they have a class today — buttons to mark today’s attendance, the same record as on Today and Classes.</li><li>Write a short note about what they did, and what they need next. Tap <b>Save notes</b> when you are done — the student you chose stays on the screen.</li></ol><p>These notes are used when you prepare the weekly report, so a few sentences here save time later.</p>'},
  schedule:{title:'Schedule',body:'<p>The week at a glance: which of your classes happens on which day. If you are Samantha, turn on <b>Show all groups</b> to see every class.</p>'},
- mygroup:{title:'My Group',body:'<p>This page lists <b>your classes</b> — the ones you teach — with the children on each roster.</p><ol><li>Each card is one of your classes, with the days, the time, and who is on the roster.</li><li>You will also see this week’s attendance for each child.</li></ol><p>If you are Samantha, use <b>Show all groups</b> to see every class, or <b>View as</b> to look at Ricardo’s classes, then switch back.</p>'},
+ mygroup:{title:'My Group',body:'<p>This page lists <b>your classes</b> — the ones you teach — with the children on each roster.</p><ol><li>Each card is one of your classes, with the days, the time, and who is on the roster.</li><li>You will also see this week’s attendance for each child.</li><li>Tap <b>Email the group</b> on a class card to write one email to those families. Addresses go in Bcc.</li></ol><p>If you are Samantha, use <b>Show all groups</b> to see every class, or <b>View as</b> to look at Ricardo’s classes, then switch back.</p>'},
  reminders:{title:'Reminders',body:'<p>These are little reminders for you, shown on Today. Nothing here sends a message by itself. You can turn each reminder on or off.</p>'},
  settings:{title:'Settings',body:'<p>This page is for backup and connection settings. The safest thing here is <b>Export backup</b>, which downloads a copy of your families and classes to this device.</p><p>If you are Samantha, use <b>Show all groups</b> here or in the header to see every teacher’s classes. If you are not sure about the other options, leave them as they are and ask Ricardo.</p>'}
 };
@@ -2023,6 +2160,12 @@ function viewMessages(){
    h+=`<div class="readyRow" data-ready="${f.id}"><div class="who2"><strong>${esc(f.name)}</strong><br><span style="color:var(--muted)">${kids.map(k=>esc(k.name)).join(', ')}${!s&&!wa.ok&&!em.ok?' · '+esc(wa.reason.indexOf('consent')>=0&&em.reason.indexOf('consent')>=0?'No consent given yet':(wa.reason)):''}</span></div>${chip}${act}</div>`; }
  }
  h+=`</div>`;
+ /* email a class */
+ const gmClasses=visibleClasses();
+ h+=`<div class="listRow" id="groupMail"><h3>Email a class</h3><p class="help" style="margin-top:0">Write one message to every family in a class. Addresses go in Bcc, so parents do not see each other’s emails. Weekly reports stay one family at a time because each one is personal.</p>`;
+ if(!gmClasses.length) h+=`<p class="help">No classes in your groups yet. Add one in Classes, then come back.</p>`;
+ else h+=`<div class="picker"><label for="gm-class-pick">Class</label><select id="gm-class-pick" aria-label="Choose a class to email"><option value="">Choose a class…</option>${gmClasses.map(c=>`<option value="${esc(c.id)}">${esc(c.title)}${showAllGroups()||isOwner()?' — '+esc(c.teacher):''}</option>`).join('')}</select></div><div class="btns" style="margin-top:10px"><button class="btn" id="btn-email-class" onclick="openGroupEmailFromMessages()">Email the group</button></div>`;
+ h+=`</div>`;
  /* composer */
  let fid=MSG.open&&famById(MSG.open)?MSG.open:''; if(!fid) MSG.open='';
  const msgFams=visibleFamilies();
@@ -2085,7 +2228,7 @@ function viewMyGroup(){
  return h+`<div class="lessonGrid" id="groupGrid">${list.map(c=>{
   const kids=c.studentIds.map(stu).filter(Boolean);
   const g=classSubject(c);
-  return `<article class="card classCard" data-group-class="${c.id}" data-subject="${g.id}" style="${classVars(c)}">${classBannerHtml(c,(kids.length?kids.length+' on the roster':'No children on the roster yet')+' · '+esc(g.label))}<div class="body">`+
+  return `<article class="card classCard" data-group-class="${c.id}" data-subject="${g.id}" style="${classVars(c)}">${classBannerHtml(c,(kids.length?kids.length+' on the roster':'No children on the roster yet')+' · '+esc(g.label))}<div class="body"><div class="btns" style="margin:0 0 12px"><button class="btn small" data-email-group="${c.id}" onclick="openGroupEmail('${c.id}')">Email the group</button></div>`+
    (kids.length?kids.map(s=>{ const avg=masteryAvg(s.id,units), week=attCounts(s.id,weekBounds()[0],weekBounds()[1]);
      const lessons=units.map(u=>u.lessons.filter(l=>l.mastery&&s.id in l.mastery).map(l=>`<div style="display:flex;justify-content:space-between;font-size:15px;padding:3px 0"><span>${esc(l.title)}</span><span><strong>${l.mastery[s.id]}%</strong></span></div><div class="bar"><i style="width:${l.mastery[s.id]}%"></i></div>`).join('')).join('');
      return `<div class="groupKid" data-group-kid="${s.id}"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="avatar" style="background:${AV[s.color%AV.length]}">${initial(s.name)}</div><div><h3>${esc(s.name)}</h3><span style="color:var(--muted)">${esc(fam(s.familyId).name)}${s.age?' · Age '+s.age:''}</span></div>${units.length?`<b style="margin-left:auto;font-size:24px;color:var(--forest);font-family:var(--display);font-weight:500">${avg}%</b>`:''}</div>${units.length?`<div class="bar" style="margin:10px 0"><i style="width:${avg}%"></i></div>`:''}${avg>=80?readyBadge(s.id,units):''}<p class="help">This week: ${week.p} present, ${week.a} absent, ${week.e} excused.</p>${lessons||''}${s.needs?`<p style="margin-top:8px"><strong>Needs:</strong> ${esc(s.needs)}</p>`:''}</div>`;
