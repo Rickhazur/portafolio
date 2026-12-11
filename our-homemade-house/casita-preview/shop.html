@@ -1,0 +1,1058 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La casita de Luna — Our Homemade House portal (phase 1 prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#E9EEE9;--card:#FBFBF7;--side:#243F35;--line:#C9D3CB;--ink:#22302A;--hink:#243F35;--muted:#56635C;
+--body:'Manrope',system-ui,sans-serif;--display:'Fraunces',Georgia,serif;
+--navink:#D3DED7;--navon:#3A5B4D;--footbg:#2D4B3F;--accent:#2F4A3E;--r:16px;
+--pillbg:#EFE6CC;--pillink:#5C4617;--softbg:#E4EBE4;--softink:#2F4A3E;--okbg:#D9E7DC;--okink:#1F4A33;
+--btn:#243F35;--ghostline:#8FA296;--track:#D5DDD6;--inset:#F1F4EF;--insetline:#DCE3DC;--quote:#F5F3E9;--gold:#C9A24A;--goldink:#6B5220;--focus:#243F35}
+html,body{height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.45}
+.i{flex:none;vertical-align:middle}.coin{flex:none;vertical-align:middle}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.side :focus-visible,.hero :focus-visible,.dark :focus-visible{outline-color:#F2DA9C;box-shadow:0 0 0 2px #243F35}
+.app{display:flex;min-height:100vh}
+.side{width:236px;flex:none;background:var(--side);padding:26px 18px 22px;display:flex;flex-direction:column}
+.brand{background:#F1F0E6;border-radius:14px;padding:14px 10px}.brand img{width:150px;display:block;margin:0 auto}
+.side nav{display:flex;flex-direction:column;gap:4px;margin-top:28px}
+.nv{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border-radius:12px;color:var(--navink);font-size:15px;font-weight:500;text-decoration:none}
+.nv.on{background:var(--navon);color:#fff;font-weight:600}
+.sidefoot{margin-top:auto;padding:12px;border-radius:14px;background:var(--footbg)}
+.sf1{display:flex;align-items:center;gap:11px}
+.sidefoot b{display:block;font-size:14px;color:#fff}.sidefoot small{font-size:12.5px;color:#C2D0C7}
+.avb{width:40px;height:40px;border-radius:50%;background:#E7DEC4;flex:none;overflow:hidden;display:block}
+.avb svg{width:100%;height:100%;display:block}
+.exit{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;font-size:13px;font-weight:600;color:#fff;background:#3A5B4D;border-radius:10px;width:100%}
+main{flex:1;padding:22px 36px 20px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px}
+.greet h1{font-family:var(--display);font-weight:500;font-size:34px;line-height:1.1;color:var(--hink)}
+.greet h1 em{font-style:italic;font-weight:400;color:var(--accent);font-size:.6em;margin-left:10px}
+.greet p{color:var(--muted);margin-top:5px;font-size:15px}
+.chips{display:flex;align-items:center;gap:10px}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;font-size:14px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.chip.goal{color:var(--okink);border-color:#9DBBA5;background:#EAF2EA}
+.chip.bal{border-color:#D8C58A;background:#FBF5E3;color:var(--goldink)}.chip.bal b{font-size:15.5px;color:var(--goldink)}
+.sample{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--pillbg);color:var(--pillink);white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.ch h2,.ch h3{font-family:var(--display);font-size:18px;font-weight:600;display:flex;align-items:center;gap:9px;color:var(--hink)}
+.ch h2 .i,.ch h3 .i{color:var(--accent)}
+.sub{font-size:13.5px;color:var(--muted)}
+.pill{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--pillbg);color:var(--pillink);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.pill.soft{background:var(--softbg);color:var(--softink)}.pill.ok{background:var(--okbg);color:var(--okink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:48px;background:var(--btn);color:#fff;font-weight:600;border-radius:14px;padding:0 20px;font-size:15px;white-space:nowrap;text-decoration:none}
+.btn.gold{background:var(--gold);color:#1F2E22}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--ghostline)}
+.btn[aria-disabled="true"]{background:#E4EBE4;color:#4F5C55;border:1.5px dashed #8FA296}
+.lnk{display:inline-flex;align-items:center;gap:5px;min-height:48px;font-size:13.5px;font-weight:600;color:var(--accent);white-space:nowrap;text-decoration:none}
+.bar{height:9px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#B8902F,#D8B558)}
+.bar.green span{background:var(--accent)}
+.amt{font-family:var(--display);font-weight:600;font-size:16px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.amt.plus{color:#1F4A33}.amt.minus{color:#3D4A43}
+.note{display:flex;align-items:flex-start;gap:10px;background:var(--quote);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:11px 14px;font-size:13.5px;color:#403F31}
+.note .i{color:#6B5220;margin-top:1px}
+.mlogo,.mbar,.mtabs{display:none}
+.grp{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.iconbtn{width:48px;height:48px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;color:var(--accent);background:var(--inset);border:1px solid var(--insetline);flex:none}
+.iconbtn.on{background:var(--okbg);color:var(--okink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:599px){.cl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:64px;min-height:52px;font-size:12px;color:var(--muted);font-weight:600;text-decoration:none;border-radius:12px}
+.mbar a.on{color:var(--okink);background:var(--okbg)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:stretch}
+.roomcard{padding:14px 16px 14px;display:flex;flex-direction:column;min-width:0}
+.rtool{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;min-height:48px}
+.rtool h2{font-family:var(--display);font-size:19px;font-weight:600;color:var(--hink);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.save{display:inline-flex;align-items:center;gap:6px;font-family:var(--body);font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--okbg);color:var(--okink);white-space:nowrap}
+.save[data-s="saving"]{background:var(--softbg);color:var(--softink)}
+.save[data-s="offline"]{background:#EFE6CC;color:#5C4617}
+.save[data-s="error"]{background:#F1E1DC;color:#6B2B22}
+.tbtns{display:flex;gap:8px;align-items:center}
+.tb{display:inline-flex;align-items:center;gap:8px;min-height:48px;min-width:48px;padding:0 14px;border-radius:14px;background:var(--inset);border:1px solid var(--insetline);color:var(--hink);font-size:14px;font-weight:600;white-space:nowrap;justify-content:center}
+.tb[aria-pressed="true"],.tb[aria-checked="true"],.tb.on{background:var(--okbg);border-color:#9DBBA5;color:var(--okink)}
+.tb.ico{padding:0;width:48px}.tb.ico .lab{display:none}
+.tb[disabled],.tb[aria-disabled="true"]{opacity:1;color:#4F5C55;background:#EEF1EC;border-style:dashed}
+.sw{width:34px;height:20px;border-radius:99px;background:#8FA296;position:relative;flex:none}
+.sw:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+[aria-checked="true"] .sw{background:#2F4A3E}[aria-checked="true"] .sw:after{left:17px}
+.tb.gold{background:var(--gold);color:#1F2E22;border-color:transparent}
+.chbanner{display:none;align-items:center;gap:12px;background:#243F35;color:#fff;border-radius:14px;padding:4px 8px 4px 16px;margin-bottom:8px;min-height:52px}
+.chbanner.on{display:flex}
+.chbanner .ct{flex:1;min-width:0;font-family:var(--display);font-size:19px;line-height:1.2}
+.chbanner .ct small{display:block;font-family:var(--body);font-size:12.5px;color:#D3DED7;margin-top:2px}
+.chbanner.ok{background:#1F4A33}
+.chbanner .iconbtn{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
+.room{position:relative;z-index:5;isolation:isolate;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EEF1E6;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.room>svg.bg,.room>svg.zones{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.room>svg.zones{z-index:9000}
+.zone{fill:none;stroke:#2F4A3E;stroke-width:3;opacity:0;transition:opacity .15s}
+.zone.allowed{opacity:.55;fill:url(#hatch);stroke-dasharray:10 7}
+.zone.active{opacity:1;stroke-dasharray:none;stroke-width:4;fill:url(#hatch2)}
+.room.invalid .zone.allowed{stroke-dasharray:4 8;opacity:.45}
+.landing{fill:#2F4A3E;opacity:0}.landing.on{opacity:.28}
+.obj{position:absolute;display:block;padding:0;background:none;border:0;border-radius:12px;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;transition:transform .2s ease,filter .15s}
+.obj.snap{transition:transform .2s ease}
+.obj svg{width:100%;height:100%;display:block;pointer-events:none;overflow:visible}
+.obj::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
+.obj.dragging{cursor:grabbing;z-index:9500!important;transition:none;filter:drop-shadow(0 8px 8px rgba(36,63,53,.25))}
+.obj.sel{outline:3px solid #243F35;outline-offset:3px;box-shadow:0 0 0 7px rgba(201,162,74,.6);z-index:9400!important}
+.obj.try{opacity:.62}
+.obj.try .tag-try{display:inline-flex}
+.obj.hint{box-shadow:0 0 0 6px rgba(201,162,74,.7);outline:3px dashed #243F35;outline-offset:3px}
+.obj.pulse{animation:pulse .9s ease 2}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(201,162,74,.5)}}
+.obj.lbl-top .lbl{top:auto;bottom:100%;margin-top:0;margin-bottom:4px}
+.obj[data-item=alfombra] .lbl{top:74%;margin:0}
+.lbl{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;font-family:var(--display);font-size:14px;line-height:1.2;white-space:nowrap;background:#243F35;color:#fff;padding:3px 9px;border-radius:99px;display:none;pointer-events:none;z-index:3}
+.room.names .lbl{display:block}
+body.is-dragging .room{overflow:visible}
+body.is-dragging{user-select:none;-webkit-user-select:none}
+.tag-try{display:none;position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;font-size:12px;font-weight:700;letter-spacing:.04em;background:#F2DA9C;color:#3E2F09;padding:3px 9px;border-radius:99px;white-space:nowrap;align-items:center;pointer-events:none}
+.badge-no{position:absolute;z-index:9600;pointer-events:none;display:none;align-items:center;gap:6px;background:#fff;color:#243F35;border:2px dashed #243F35;border-radius:99px;padding:4px 11px 4px 8px;font-size:14px;font-weight:700;white-space:nowrap}
+.badge-no.on{display:inline-flex}
+.ghostbox{position:absolute;z-index:9100;pointer-events:none;border:3px dashed #243F35;border-radius:12px;display:none}
+.ghostbox.on{display:block}
+.bubble{position:absolute;z-index:9700;pointer-events:none;background:#fff;color:#243F35;border:2px solid #243F35;border-radius:12px;padding:4px 12px;font-family:var(--display);font-size:18px;font-weight:500;transform:translate(-50%,-100%);white-space:nowrap}
+.msg{position:absolute;z-index:9800;left:50%;top:12px;transform:translateX(-50%);background:#fff;color:#243F35;border:2px solid #243F35;border-radius:12px;padding:6px 14px;font-size:14px;font-weight:600;max-width:90%;display:none;text-align:center}
+.msg.on{display:block}
+.empty-tut{position:absolute;inset:auto 12px 12px 12px;z-index:9300;background:rgba(251,251,247,.96);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:none;gap:12px;align-items:center}
+.empty-tut.on{display:flex}
+.empty-tut ol{list-style:none;display:flex;gap:10px;flex:1;min-width:0}
+.empty-tut li{flex:1;font-size:13.5px;font-weight:600;color:var(--hink);display:flex;gap:8px;align-items:center;line-height:1.25}
+.empty-tut li b{width:26px;height:26px;border-radius:50%;background:#243F35;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px}
+.slot{min-height:56px;margin-top:10px;display:flex;align-items:center;gap:8px}
+.hintline{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.hintline .i{color:var(--accent)}
+.selbar{display:none;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+.selbar.on{display:flex}
+.selbar .who{font-family:var(--display);font-size:17px;color:var(--hink);margin-right:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.rside{display:flex;flex-direction:column;gap:14px;position:relative;min-width:0}
+.tray{padding:14px 16px}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;min-height:84px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:84px;min-height:84px;padding:6px 4px;border-radius:14px;background:var(--inset);border:1px solid var(--insetline);touch-action:none;cursor:grab;color:var(--hink)}
+.tile svg{width:44px;height:44px;display:block;pointer-events:none}
+.tile span{font-family:var(--display);font-size:14px;line-height:1.1;text-align:center;pointer-events:none}
+.tile.sel{outline:3px solid #243F35;outline-offset:2px;box-shadow:0 0 0 6px rgba(201,162,74,.6)}
+.tile.flash{animation:pulse .9s ease 2}
+.empty-note{font-size:13.5px;color:var(--muted);padding:6px 2px}
+.dark{background:#243F35;color:#F4F6F1;border-color:transparent;position:relative;overflow:hidden}
+.dark:after{content:"";position:absolute;right:-40px;top:-50px;width:140px;height:140px;border-radius:50%;background:rgba(201,162,74,.14);pointer-events:none}
+.dark .grp{color:#F2DA9C}
+.wsent{margin-top:6px;font-family:var(--display);font-size:20px;line-height:1.3;color:#fff;position:relative;z-index:1}
+.wrow{display:flex;align-items:center;gap:6px;margin-top:6px;position:relative;z-index:1}
+.dark .iconbtn{background:rgba(255,255,255,.14);color:#fff;border-color:transparent}
+.gloss{font-size:13.5px;color:#D3DED7;margin-left:4px}
+.chcard p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.shop{position:absolute;inset:0;z-index:20;transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .25s ease,visibility 0s .25s;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:-10px 0 28px rgba(36,63,53,.14);display:flex;flex-direction:column;overflow:hidden}
+.shop.open{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
+.shop-h{display:flex;align-items:center;gap:10px;padding:12px 12px 8px 16px}
+.shop-h h2{font-family:var(--display);font-size:20px;font-weight:600;color:var(--hink);flex:1}
+.shop-b{overflow:auto;padding:4px 14px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.sit{display:grid;grid-template-columns:68px 1fr;gap:4px 12px;border:1px solid var(--insetline);border-radius:15px;background:#fff;padding:10px 10px 10px}
+.sit .art{grid-row:span 2;width:68px;height:68px;border-radius:12px;background:var(--inset);display:flex;align-items:center;justify-content:center}
+.sit .art svg{width:54px;height:54px}
+.sit .nm{display:flex;align-items:center;gap:2px;min-width:0}
+.sit .es{font-family:var(--display);font-size:19px;font-weight:500;color:var(--hink);margin-right:auto;white-space:nowrap}
+.sit .nm .iconbtn{width:48px;height:48px;border-radius:12px}
+.sit .gl{grid-column:2;font-size:13.5px;color:var(--muted);margin-top:-2px}
+.sit .act{grid-column:1 / -1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sit .price{display:inline-flex;align-items:center;gap:5px;font-family:var(--display);font-weight:600;font-size:17px;color:var(--goldink);margin-right:auto}
+.sit .act .btn{min-height:48px;padding:0 14px;font-size:14px}
+.sit .note2{grid-column:1 / -1;font-size:13.5px;color:var(--ink);background:var(--quote);border-radius:10px;padding:8px 10px;display:none}
+.sit.show .note2{display:block}
+.sit.locked{background:#F1F3EE}
+.sit.locked .art svg{filter:grayscale(1);opacity:.55}
+.sit.owned .art{background:#E4EBE4}
+.sit .gift{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5C4617;background:#EFE6CC;border-radius:99px;padding:2px 9px}
+.shop-note{font-size:13px;color:var(--muted);padding:2px 4px 0}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(36,63,53,.45);padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--card);border-radius:20px;padding:20px 22px;width:min(520px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mbox h2{font-family:var(--display);font-size:22px;font-weight:600;color:var(--hink);margin-bottom:4px}
+.mbox p{font-size:14px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.opt{min-height:112px;border-radius:16px;background:var(--inset);border:2px solid var(--insetline);display:flex;align-items:center;justify-content:center;padding:8px}
+.opt svg{width:80px;height:80px;pointer-events:none}
+.opt.right{border-color:#1F4A33;background:#E4F0E6}
+.opt.soft{border-color:#2F4A3E;border-style:dashed}
+.opt:disabled{cursor:default}
+.mrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.rfb{font-family:var(--display);font-size:18px;color:var(--hink);min-height:28px;margin:2px 0 8px}
+.moveform{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.moveform label{font-size:13.5px;font-weight:700;color:var(--hink)}
+.moveform select{min-height:48px;border-radius:12px;border:1.5px solid #8FA296;background:#fff;padding:0 12px;font:inherit;color:var(--ink);width:100%}
+.mtabs{display:none}
+.mtab{flex:1;min-height:48px;border-radius:12px;font-weight:700;font-size:15px;color:var(--muted)}
+.mtab[aria-selected="true"]{background:#fff;color:var(--hink);box-shadow:0 1px 3px rgba(36,63,53,.18)}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skiplink{position:absolute;left:-999px}
+main{overflow-x:clip}
+/* responsive: media queries LAST */
+@media (max-width:1100px){
+ .side{display:none}.mlogo{display:block;width:88px}
+ main{padding:14px 20px 84px}
+ .top{margin-bottom:10px}.greet h1{font-size:28px}.greet h1 em{display:none}.greet p{display:none}
+ .chips .sample{display:none}
+ .grid{grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--card);border-top:1px solid var(--line);justify-content:space-around;align-items:center;padding:0 10px;z-index:30}
+ .tb.ico .lab{display:none}
+ .selbar .who{flex:1 1 100%}
+ .rtool h2>span:first-child{display:none}
+ .save[data-s="saved"] .stxt,.save[data-s="saving"] .stxt{display:none}
+ .save{padding:4px 8px}
+}
+@media (max-width:899px){
+ .grid{grid-template-columns:1fr}
+ .shop{position:static;transform:none;visibility:visible;box-shadow:none;display:none;height:auto}
+ body.tab-shop .shop{display:flex}
+ body.tab-shop .roomcard,body.tab-shop .rside>.tray,body.tab-shop .rside>.dark,body.tab-shop .rside>.chcard{display:none}
+ .mtabs{display:flex;gap:6px;background:var(--inset);border-radius:14px;padding:5px;margin-bottom:10px}
+ #openShop{display:none}
+}
+@media (max-width:599px){
+ main{padding:10px 16px 76px}
+ .top{gap:10px;margin-bottom:8px}
+ .mlogo{width:72px}.greet h1{font-size:22px;white-space:nowrap}
+ .chips .goal{display:none}.chip{min-height:40px;font-size:13px;padding:0 10px}
+ .roomcard{padding:10px}
+ .rtool{margin-bottom:6px;min-height:48px}.rtool h2{display:none}.save{position:absolute;right:20px;top:calc(100% - 0px);display:none}
+ .rtool h2:has(.save[data-s=offline]),.rtool h2:has(.save[data-s=error]){display:flex;width:100%}.rtool h2>span:first-child{display:none}.save[data-s=offline],.save[data-s=error]{position:static;display:inline-flex;width:100%;justify-content:center;padding:8px 10px}.save[data-s=offline] .stxt,.save[data-s=error] .stxt{display:inline;font-size:13.5px}
+ .tbtns{width:100%;justify-content:space-between}
+ .tb{padding:0 10px;font-size:13px;gap:6px}
+ .tb.keep .lab{display:inline}
+ .slot{min-height:56px;margin-top:6px}
+ .tiles{flex-wrap:nowrap;overflow-x:auto;min-height:72px;padding-bottom:2px}
+ .tile{width:64px;min-height:72px;flex:none}.tile svg{width:34px;height:34px}
+ .tray{padding:10px}.tray .ch{margin-bottom:6px}
+ .rside{gap:10px;margin-top:10px}
+ .selbar.on{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ .selbar .who{grid-column:1/-1}
+ .selbar .tb{flex:1;min-width:0;padding:0 4px;font-size:13px;justify-content:center;gap:5px}
+ .chbanner{flex-wrap:wrap;padding:8px 10px}
+ .chbanner .ct{font-size:17px;flex:1 1 100%;order:-1}
+ .msg{font-size:12.5px}
+ .lbl{font-size:14px;padding:2px 7px}
+ .empty-tut{position:static;margin-top:8px}.empty-tut ol{flex-direction:column;gap:6px}
+ .opts{gap:8px}.opt svg{width:64px;height:64px}
+}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="s-lamp" viewBox="0 0 100 100"><ellipse cx="50" cy="90" rx="24" ry="5" fill="#000" opacity=".08"/><rect x="46" y="46" width="8" height="42" rx="3" fill="#8A6A45"/><ellipse cx="50" cy="87" rx="17" ry="5" fill="#6F5436"/><path d="M27 50 36 14h28l9 36z" fill="#E6C77A"/><path d="M27 50 36 14h13v36z" fill="#F2DA9C"/><ellipse cx="50" cy="50" rx="23" ry="4.5" fill="#C9A24A"/></symbol>
+<symbol id="s-rug" viewBox="0 0 100 50"><ellipse cx="50" cy="26" rx="48" ry="22" fill="#000" opacity=".06"/><ellipse cx="50" cy="24" rx="48" ry="22" fill="#2F5D5A"/><ellipse cx="50" cy="24" rx="39" ry="17.5" fill="#F1E7D0"/><ellipse cx="50" cy="24" rx="30" ry="13" fill="#C9A24A"/><ellipse cx="50" cy="24" rx="18" ry="7.5" fill="#F1E7D0"/><ellipse cx="50" cy="24" rx="7" ry="3" fill="#2F5D5A"/></symbol>
+<symbol id="s-plant" viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="22" ry="4" fill="#000" opacity=".08"/><path d="M50 66C40 52 34 36 42 20c11 9 14 26 8 46z" fill="#5E8068"/><path d="M50 68C58 54 66 42 78 40c0 14-8 26-28 28z" fill="#3A5B4D"/><path d="M50 68C42 58 28 56 20 48c8-6 22-4 30 20z" fill="#7FA088"/><path d="M30 68h40l-5 25H35z" fill="#8A6A45"/><rect x="27" y="63" width="46" height="8" rx="3" fill="#A07F57"/></symbol>
+<symbol id="s-hat" viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="45" ry="13" fill="#E6C77A"/><path d="M26 62C24 30 76 30 74 62z" fill="#F2DA9C"/><path d="M26.5 56c14 6 33 6 47 0l.6 6c-15 6-33 6-48 0z" fill="#3A5B4D"/><ellipse cx="50" cy="66" rx="45" ry="13" fill="none" stroke="#C9A24A" stroke-width="1.5"/></symbol>
+<symbol id="s-cat" viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="26" ry="4" fill="#000" opacity=".08"/><path d="M72 84c14 0 18-14 10-26" fill="none" stroke="#A39C8B" stroke-width="8" stroke-linecap="round"/><path d="M28 90c-6-22 2-40 22-40s28 18 22 40z" fill="#B9B2A3"/><path d="M40 90c-2-14 2-24 10-24s12 10 10 24z" fill="#EFE9DC"/><path d="M33 42 31 24l13 8zM67 42l2-18-13 8z" fill="#B9B2A3"/><circle cx="50" cy="42" r="18" fill="#B9B2A3"/><path d="M34 31l-.5-5 7 4zM66 31l.5-5-7 4z" fill="#D9CFC0"/><path d="M42 41q3 3 6 0M52 41q3 3 6 0" fill="none" stroke="#3E3A33" stroke-width="2" stroke-linecap="round"/><path d="M47.5 48h5l-2.5 3z" fill="#8A6A60"/><path d="M41 49l-8 1M41 52l-7 3M59 49l8 1M59 52l7 3" stroke="#6F6A5E" stroke-width="1" stroke-linecap="round"/><path d="M44 31v5M50 29v6M56 31v5" stroke="#8E8777" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="s-picture" viewBox="0 0 100 100"><rect x="12" y="16" width="76" height="68" rx="5" fill="#8A6A45"/><rect x="19" y="23" width="62" height="54" rx="2" fill="#DCE9DF"/><circle cx="65" cy="38" r="8" fill="#E6C77A"/><path d="M19 77V60c10-12 18-12 28 0s20 6 34-8v25z" fill="#7FA088"/><path d="M19 77V68c12-8 24-6 34 4s18 5 28 0v5z" fill="#3A5B4D"/></symbol>
+<symbol id="s-chair" viewBox="0 0 100 100"><ellipse cx="50" cy="92" rx="38" ry="4" fill="#000" opacity=".08"/><rect x="22" y="18" width="56" height="46" rx="16" fill="#7FA088"/><rect x="10" y="44" width="22" height="34" rx="9" fill="#5E8068"/><rect x="68" y="44" width="22" height="34" rx="9" fill="#5E8068"/><rect x="22" y="56" width="56" height="24" rx="10" fill="#6E9378"/><rect x="26" y="78" width="6" height="12" rx="2" fill="#6F5436"/><rect x="68" y="78" width="6" height="12" rx="2" fill="#6F5436"/></symbol>
+<symbol id="s-scope" viewBox="0 0 100 100"><path d="M50 56 30 92M50 56l20 36M50 56v36" stroke="#8A6A45" stroke-width="4" stroke-linecap="round"/><g transform="rotate(-24 50 46)"><rect x="14" y="36" width="50" height="18" rx="4" fill="#3A5B4D"/><rect x="60" y="33" width="22" height="24" rx="4" fill="#C9A24A"/><rect x="8" y="39" width="10" height="12" rx="3" fill="#243F35"/></g></symbol>
+<symbol id="s-table" viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="42" ry="4" fill="#000" opacity=".08"/><rect x="8" y="36" width="84" height="10" rx="4" fill="#B79A6E"/><rect x="8" y="42" width="84" height="5" rx="2" fill="#9C7F55"/><rect x="14" y="46" width="8" height="46" rx="2" fill="#8A6A45"/><rect x="78" y="46" width="8" height="46" rx="2" fill="#8A6A45"/><rect x="22" y="47" width="56" height="5" fill="#9C7F55"/></symbol>
+<symbol id="s-bed" viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="46" ry="4" fill="#000" opacity=".08"/><rect x="6" y="34" width="12" height="58" rx="4" fill="#8A6A45"/><rect x="84" y="50" width="10" height="42" rx="3" fill="#8A6A45"/><rect x="10" y="62" width="82" height="22" rx="5" fill="#F1E7D0"/><rect x="14" y="52" width="76" height="20" rx="8" fill="#7FA088"/><rect x="18" y="46" width="22" height="12" rx="6" fill="#FBFBF7"/><path d="M40 52h46" stroke="#5E8068" stroke-width="2"/></symbol>
+<symbol id="s-book" viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="30" ry="3" fill="#000" opacity=".08"/><rect x="18" y="64" width="64" height="14" rx="3" fill="#243F35"/><rect x="22" y="50" width="56" height="14" rx="3" fill="#C9A24A"/><rect x="26" y="36" width="48" height="14" rx="3" fill="#5E8068"/><path d="M24 71h52M28 57h44" stroke="#FBFBF7" stroke-width="1.5" opacity=".7"/></symbol>
+<symbol id="s-pig" viewBox="0 0 200 150"><ellipse cx="100" cy="140" rx="70" ry="6" fill="#000" opacity=".15"/><path d="M168 90c14-4 18-18 8-26-6-5-12 0-8 6" fill="none" stroke="#D9C08A" stroke-width="5" stroke-linecap="round"/><rect x="58" y="108" width="20" height="28" rx="9" fill="#D9C08A"/><rect x="116" y="108" width="20" height="28" rx="9" fill="#D9C08A"/><ellipse cx="100" cy="90" rx="72" ry="50" fill="#EADFC4"/><path d="M60 90a40 28 0 0 1 40-26" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M52 52 56 24l26 20z" fill="#D9C08A"/><ellipse cx="38" cy="92" rx="18" ry="16" fill="#D9C08A"/><circle cx="32" cy="92" r="2.8" fill="#6B5220"/><circle cx="44" cy="92" r="2.8" fill="#6B5220"/><circle cx="64" cy="76" r="4.2" fill="#243F35"/><path d="M82 46h38" stroke="#6B5220" stroke-width="5" stroke-linecap="round"/><circle cx="148" cy="82" r="14" fill="#C9A24A" opacity=".35"/><path d="M140 82l8-7 8 7M142 81v9h12v-9" fill="none" stroke="#9C7A25" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity=".8"/></symbol>
+<symbol id="s-avatar" viewBox="14 0 72 100"><path d="M24 100c-1-14 6-24 26-24s27 10 26 24z" fill="#5E8068"/><path d="M42 72h16l-1-10H43z" fill="#D9A877"/><circle cx="50" cy="40" r="25" fill="#D9A877"/><path d="M24 42C20 12 36 4 50 4s30 8 26 38c-2-9-6-15-10-18-10 6-24 8-34 6-3 3-6 8-8 12z" fill="#3B2A22"/><circle cx="50" cy="3" r="9" fill="#3B2A22"/><circle cx="42" cy="43" r="2.6" fill="#3B2A22"/><circle cx="58" cy="43" r="2.6" fill="#3B2A22"/><path d="M44 52q6 5 12 0" fill="none" stroke="#8A4B35" stroke-width="2.2" stroke-linecap="round"/><circle cx="37" cy="50" r="4" fill="#E8B6A6" opacity=".6"/><circle cx="63" cy="50" r="4" fill="#E8B6A6" opacity=".6"/></symbol>
+</defs></svg>
+<template id="tpl-coin"><svg aria-hidden="true" focusable="false" class="coin" width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#C9A24A"/><circle cx="12" cy="12" r="8.6" fill="#E3C676" stroke="#A98532" stroke-width=".8"/><path d="M7.6 12.2 12 8.2l4.4 4" fill="none" stroke="#6B5220" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.9 11.8v4.2h6.2v-4.2" fill="none" stroke="#6B5220" stroke-width="1.5" stroke-linejoin="round"/></svg></template><template id="tpl-lock"><svg aria-hidden="true" focusable="false" class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></template><template id="tpl-sound"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></template><template id="tpl-q"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-1 .5-1.5 1.1-1.5 2.3"/><path d="M12 17.5h.01"/></svg></template>
+<div class="app"><aside class="side"><div class="brand"><img src="data:image/png;base64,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" alt="Our Homemade House"></div>
+<nav aria-label="Main"><a class="nv" href="#"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Home</span></a><a class="nv" href="#"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="m15 10 6-3v10l-6-3"/></svg><span>My classes</span></a><a class="nv" href="#"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5L16 9.5"/></svg><span>Homework</span></a><a class="nv" href="#"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Vocabulary</span></a><a class="nv" href="#"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/></svg><span>My bank</span></a><a class="nv on" href="#" aria-current="page"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M12 17.5s-3-1.8-3-3.8a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2-3 3.8-3 3.8z"/></svg><span lang="es">La casita</span></a><a class="nv" href="#"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M10 4v16"/><path d="m14.5 5 4 .8-3 14.2-4-.8z"/></svg><span>Library</span></a><a class="nv" href="#"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V12M12 20V5M19 20V9"/></svg><span>My progress</span></a></nav>
+<div class="sidefoot"><div class="sf1"><span class="avb" aria-hidden="true"><svg viewBox="14 0 72 100"><use href="#s-avatar" width="72" height="100" x="14"/></svg></span><div><b>Luna</b><small>Spanish Explorers</small></div></div><button class="exit" type="button">Exit kid mode (PIN)</button></div></aside>
+<main>
+<header class="top">
+ <img class="mlogo" src="data:image/png;base64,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" alt="Our Homemade House">
+ <div class="greet"><h1><span lang="es">La casita de Luna</span> <em>Luna’s little house</em></h1><p>Drag things into your room, or tap a thing, then tap where it goes.</p></div>
+ <div class="chips"><span class="sample">Sample data</span><span class="chip goal"><svg aria-hidden="true" focusable="false" class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9 15 2 2 4-4"/></svg><b>3/4</b> days this week</span><span class="chip bal"><svg aria-hidden="true" focusable="false" class="coin" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#C9A24A"/><circle cx="12" cy="12" r="8.6" fill="#E3C676" stroke="#A98532" stroke-width=".8"/><path d="M7.6 12.2 12 8.2l4.4 4" fill="none" stroke="#6B5220" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.9 11.8v4.2h6.2v-4.2" fill="none" stroke="#6B5220" stroke-width="1.5" stroke-linejoin="round"/></svg><b data-bal>123</b> <span class="cl">Casita coins</span></span></div>
+</header>
+<div class="mtabs" role="tablist" aria-label="Casita sections"><button type="button" class="mtab" role="tab" data-tab="room" aria-selected="true"><span lang="es">Mi cuarto</span></button><button type="button" class="mtab" role="tab" data-tab="shop" aria-selected="false"><span lang="es">Tienda</span></button></div>
+<section class="grid">
+ <div class="card roomcard" id="roomPane">
+  <div class="rtool">
+   <h2><span lang="es">Mi cuarto</span><span class="save" id="savepill" data-s="saved"><svg aria-hidden="true" focusable="false" class="i" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 .5 9z"/></svg><span class="stxt">Saved ✓</span></span></h2>
+   <div class="tbtns">
+    <button type="button" class="tb keep" id="namesBtn" role="switch" aria-checked="true" aria-describedby="d-names"><span class="sw" aria-hidden="true"></span><span class="lab" lang="es">Nombres</span></button><span class="vh" id="d-names">Show the Spanish name under each thing</span>
+    <button type="button" class="tb ico" id="soundBtn" role="switch" aria-checked="true" aria-label="Sonido (sound)"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg><span class="lab" lang="es">Sonido</span></button>
+    <button type="button" class="tb keep" id="retosBtn" aria-pressed="false" aria-describedby="d-retos"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg><span class="lab" lang="es">Retos</span></button><span class="vh" id="d-retos">Optional challenges from Samantha. No coins.</span>
+    <button type="button" class="tb ico" id="undoBtn" aria-disabled="true" aria-label="Deshacer (undo)"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="lab" lang="es">Deshacer</span></button>
+    <button type="button" class="tb gold keep" id="openShop" aria-expanded="false" aria-controls="shop"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M12 17.5s-3-1.8-3-3.8a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2-3 3.8-3 3.8z"/></svg><span class="lab" lang="es">Tienda</span></button>
+   </div>
+  </div>
+  <div class="chbanner" id="chbanner"><button type="button" class="iconbtn" id="chListen" aria-label="Escuchar el reto (listen to the challenge)"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></button><div class="ct" id="chText"></div><button type="button" class="tb" id="chAgain" hidden>Another one</button><button type="button" class="iconbtn" id="chClose" aria-label="Close the challenge"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="room names" id="room" role="group" aria-label="Mi cuarto, your room" lang="es">
+   <svg class="bg" viewBox="0 0 1000 750" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+<rect width="1000" height="750" fill="#EEF1E6"/>
+<rect y="300" width="1000" height="112" fill="#DDE7DB"/><rect y="296" width="1000" height="8" fill="#CBD8C9"/>
+<path d="M0 60 Q125 110 250 60 T500 60 T750 60 T1000 60" fill="none" stroke="#8FA296" stroke-width="2.5"/>
+<g><path d="M20 62 l22 44 l22 -40z" fill="#7FA088"/><path d="M110 78 l22 44 l22 -40z" fill="#E6C77A"/><path d="M200 84 l22 44 l22 -44z" fill="#2F5D5A"/><path d="M290 82 l22 44 l22 -44z" fill="#F1E7D0"/><path d="M380 74 l22 44 l22 -44z" fill="#7FA088"/><path d="M470 66 l22 44 l22 -44z" fill="#E6C77A"/><path d="M560 70 l22 44 l22 -44z" fill="#2F5D5A"/><path d="M650 80 l0 0" /><path d="M920 82 l22 44 l22 -44z" fill="#E6C77A"/></g>
+<rect y="412" width="1000" height="338" fill="#D9C5A2"/>
+<path d="M0 470h1000M0 540h1000M0 620h1000M0 700h1000" stroke="#CDB68F" stroke-width="2"/><path d="M180 412v58M520 470v70M330 540v80M760 540v80M90 620v80M640 620v80M880 700v50M250 700v50" stroke="#CDB68F" stroke-width="1.6"/>
+<rect y="404" width="1000" height="12" fill="#F4F0E4"/>
+<g><rect x="632" y="82" width="266" height="258" rx="12" fill="#FBFBF7" stroke="#C9D3C9" stroke-width="5"/><rect x="646" y="96" width="238" height="230" rx="6" fill="#D5E6E3"/><circle cx="800" cy="150" r="30" fill="#F2DA9C"/><path d="M646 326v-60c36-30 70-26 100 4s72 14 138-12v68z" fill="#9DBBA5"/><path d="M646 326v-26c40-18 84-10 120 14z" fill="#7FA088"/><path d="M765 96v230M646 211h238" stroke="#FBFBF7" stroke-width="8"/><rect x="618" y="338" width="294" height="22" rx="6" fill="#F1ECDD" stroke="#C9D3C9" stroke-width="3"/></g>
+<g><rect x="130" y="224" width="260" height="14" rx="4" fill="#8A6A45"/><path d="M160 238v26M360 238v26" stroke="#8A6A45" stroke-width="6" stroke-linecap="round"/></g>
+</svg><svg id="zones" class="zones" viewBox="0 0 1000 750" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+<defs><pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="rgba(251,251,247,.35)"/><path d="M0 0v14" stroke="#2F4A3E" stroke-width="3" opacity=".35"/></pattern>
+<pattern id="hatch2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="rgba(242,218,156,.35)"/><path d="M0 0v14" stroke="#2F4A3E" stroke-width="3" opacity=".55"/></pattern></defs>
+<rect id="z-floor" class="zone" x="40" y="465" width="920" height="270" rx="14"/>
+<path id="z-wall" class="zone" fill-rule="evenodd" d="M40 45H960V405H40Z M632 82V340H898V82Z"/>
+<rect id="z-shelf" class="zone" x="140" y="212" width="240" height="16" rx="8"/>
+<rect id="z-sill" class="zone" x="660" y="344" width="220" height="16" rx="8"/>
+<ellipse id="landing" class="landing" cx="500" cy="600" rx="40" ry="9"/>
+</svg>
+   <div class="ghostbox" id="ghostbox" aria-hidden="true"></div>
+   <div class="badge-no" id="badge-no" aria-hidden="true"><svg aria-hidden="true" focusable="false" class="i" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span lang="es">Aquí no</span></div>
+   <div class="msg" id="msg" aria-hidden="true"></div>
+   <div class="empty-tut" id="empty-tut"><button type="button" class="iconbtn" id="tutListen" aria-label="Escuchar: el gato"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></button><ol><li><b>1</b><span>Tap a thing in <span lang="es">Mis cosas</span> and listen to its word.</span></li><li><b>2</b><span>Drag it into your room. It snaps to a good spot.</span></li><li><b>3</b><span>Listen again. It’s your room!</span></li></ol></div>
+  </div>
+  <div class="slot" id="slot">
+   <div class="hintline" id="hintline"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6-5.5 6S7 18 6 15l-1.5-3a1.5 1.5 0 0 1 2.5-1.5L8 12"/></svg><span>Drag a thing, or tap it and then tap where it goes. <span id="roomCount" class="pill soft">Empty room</span></span></div>
+   <div class="selbar" id="selbar" role="toolbar" aria-label="Selected thing">
+    <span class="who" id="selWho"></span>
+    <span id="selNormal" style="display:contents">
+     <button type="button" class="tb" id="selFlipBtn"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M9 7 3 18h6zM15 7l6 11h-6z"/></svg><span class="lab" lang="es">Voltear</span></button>
+     <button type="button" class="tb" id="selBagBtn"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lab" lang="es">A mis cosas</span></button>
+     <button type="button" class="tb" id="selMoveBtn"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6-5.5 6S7 18 6 15l-1.5-3a1.5 1.5 0 0 1 2.5-1.5L8 12"/></svg><span class="lab" lang="es">Mover a…</span></button>
+     <button type="button" class="tb" id="selUndoBtn" aria-label="Deshacer (undo)"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="lab" lang="es">Deshacer</span></button>
+    </span>
+    <span id="selTrying" style="display:none"><button type="button" class="tb gold keep" id="tryBuy">Buy</button><button type="button" class="tb keep" id="tryRemove"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="lab" lang="es">Quitar</span></button></span>
+    <button type="button" class="tb" data-listen-sel aria-label="Escuchar (listen)"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg><span class="lab" lang="es">Escuchar</span></button>
+    <button type="button" class="tb" id="selDoneBtn" aria-label="Done"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="lab">Done</span></button>
+   </div>
+  </div>
+ </div>
+ <div class="rside">
+  <div class="card tray"><div class="ch"><h2><span lang="es">Mis cosas</span> <span class="sub">things not in my room</span></h2></div><div class="tiles" id="tiles" role="group" aria-label="Mis cosas"></div></div>
+  <div class="card dark wordcard"><div class="grp"><span lang="es">Palabra de la casita</span></div><div class="wsent" id="wsent"></div>
+   <div class="wrow" id="wrow"><button type="button" class="iconbtn" id="wsay" aria-label="Escuchar la frase (listen to the sentence)"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg></button><button type="button" class="iconbtn" id="wq" aria-expanded="false" aria-controls="wgloss" aria-label="Show the English translation"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-1 .5-1.5 1.1-1.5 2.3"/><path d="M12 17.5h.01"/></svg></button><span class="gloss" id="wgloss" hidden></span></div></div>
+  <div class="card chcard"><div class="ch"><h2><span lang="es">Retos de Samantha</span></h2><span class="pill soft">0 coins</span></div><p>Optional practice with words like <span lang="es">sobre</span> and <span lang="es">debajo de</span>. No coins, no pressure.</p><button type="button" class="btn ghost" id="startChal"><svg aria-hidden="true" focusable="false" class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg> Try a challenge</button></div>
+  <aside class="shop" id="shop" aria-label="Tienda (shop)" aria-hidden="true">
+   <div class="shop-h"><h2 lang="es">Tienda</h2><span class="chip bal"><svg aria-hidden="true" focusable="false" class="coin" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#C9A24A"/><circle cx="12" cy="12" r="8.6" fill="#E3C676" stroke="#A98532" stroke-width=".8"/><path d="M7.6 12.2 12 8.2l4.4 4" fill="none" stroke="#6B5220" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.9 11.8v4.2h6.2v-4.2" fill="none" stroke="#6B5220" stroke-width="1.5" stroke-linejoin="round"/></svg><b data-bal>123</b></span><button type="button" class="iconbtn" id="closeShop" aria-label="Close the shop"><svg aria-hidden="true" focusable="false" class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+   <div class="shop-b" id="shopList"></div>
+  </aside>
+ </div>
+</section>
+<p class="sub" style="margin-top:8px;font-size:12px">Prototype audio uses the browser’s Spanish voice (es-MX) as a placeholder. The final audio will be recorded by Samantha.</p>
+<div id="live" aria-live="polite" aria-atomic="true"></div>
+</main><nav class="mbar" aria-label="Main (small screens)"><a href="#" class=""><svg aria-hidden="true" focusable="false" class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span>Home</span></a><a href="#" class=""><svg aria-hidden="true" focusable="false" class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2"/></svg><span>My bank</span></a><a href="#" class="on" aria-current="page"><svg aria-hidden="true" focusable="false" class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M12 17.5s-3-1.8-3-3.8a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2-3 3.8-3 3.8z"/></svg><span lang="es">La casita</span></a><a href="#" class=""><svg aria-hidden="true" focusable="false" class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Words</span></a></nav></div>
+<div class="modal" id="recog" role="dialog" aria-modal="true" aria-labelledby="recogT"><div class="mbox">
+ <h2 id="recogT">Which one is it?</h2><p>Listen and tap the picture. Either way, it’s yours for <b id="recogPrice"></b> coins.</p>
+ <div class="mrow" style="margin-top:10px"><button type="button" class="btn gold" id="recogListen"><svg aria-hidden="true" focusable="false" class="i" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M18 7a7 7 0 0 1 0 10"/></svg> <span lang="es">Escuchar</span></button><button type="button" class="btn ghost" id="recogRead"><svg aria-hidden="true" focusable="false" class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> Read the word</button><span class="rfb" id="recogWord" lang="es" hidden></span></div>
+ <div class="opts" id="recogOpts"></div><div class="rfb" id="recogFb"></div>
+ <div class="mrow"><button type="button" class="btn ghost" id="recogSkip">Buy without playing</button><button type="button" class="btn" id="recogDone" hidden>Done</button></div></div></div>
+<div class="modal" id="moveModal" role="dialog" aria-modal="true" aria-labelledby="moveT"><div class="mbox"><h2 id="moveT"><span lang="es">Mover a…</span> <span class="sub" style="font-family:var(--body);font-weight:500">move to</span></h2><p>Choose where <b id="moveWho" lang="es"></b> goes.</p>
+ <div class="moveform"><label for="moveSel">Place</label><select id="moveSel"></select></div><div class="mrow"><button type="button" class="btn" id="moveGo">Move</button><button type="button" class="btn ghost" data-close-modal>Cancel</button></div></div></div>
+<script>
+(() => {
+'use strict';
+/* ====== La casita de Luna · phase-1 placement prototype (sample data, client-only) ====== */
+const RW = 1000, RH = 750;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const hash = new URLSearchParams(location.hash.replace(/^#/, '').replace(/;/g, '&'));
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SLOW = hash.has('slow');
+const CAT = {
+  alfombra:  {art:'la', es:'alfombra',   en:'rug',        sym:'rug',   ar:.5, w:.34, base:.5,  zones:['floor'],                    price:0,   src:'starter', surface:{top:.5, tw:.8}, flat:true},
+  mesa:      {art:'la', es:'mesa',       en:'table',      sym:'table', ar:1,  w:.22, base:.93, zones:['floor'],                    price:0,   src:'starter', surface:{top:.40, tw:.84}, hasUnder:true},
+  cama:      {art:'la', es:'cama',       en:'bed',        sym:'bed',   ar:1,  w:.30, base:.93, zones:['floor'],                    price:0,   src:'starter', surface:{top:.52, tw:.8}},
+  lampara:   {art:'la', es:'lámpara',    en:'lamp',       sym:'lamp',  ar:1,  w:.09, base:.90, zones:['floor','surface','shelf'],  price:40},
+  planta:    {art:'la', es:'planta',     en:'plant',      sym:'plant', ar:1,  w:.10, base:.93, zones:['floor','shelf','sill','surface'], price:30},
+  gato:      {art:'el', es:'gato',       en:'cat',        sym:'cat',   ar:1,  w:.10, base:.93, zones:['floor','surface','sill'],   price:80},
+  sombrero:  {art:'el', es:'sombrero',   en:'hat',        sym:'hat',   ar:1,  w:.09, base:.78, zones:['wall','surface'],           price:30},
+  cuadro:    {art:'el', es:'cuadro',     en:'picture',    sym:'picture', ar:1, w:.13, base:.5, zones:['wall'],                     price:50},
+  libro:     {art:'el', es:'libro',      en:'book',       sym:'book',  ar:1,  w:.06, base:.80, zones:['shelf','sill','surface','floor'], price:20},
+  sillon:    {art:'el', es:'sillón',     en:'armchair',   sym:'chair', ar:1,  w:.18, base:.92, zones:['floor'],                    price:160, surface:{top:.56, tw:.5}},
+  telescopio:{art:'el', es:'telescopio', en:'telescope',  sym:'scope', ar:1,  w:.12, base:.92, zones:['floor','sill','surface'],   price:0,   gift:'unit3'}
+};
+const IDS = Object.keys(CAT);
+const def = id => CAT[id].art + ' ' + CAT[id].es;
+const Cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const de = id => CAT[id].art === 'el' ? 'del ' + CAT[id].es : 'de la ' + CAT[id].es;   // de + el = del
+const ZONE_PHRASE = {floor:'en el suelo', wall:'en la pared', shelf:'en el estante', sill:'en el alféizar'};
+function phrase(X, rel, Y) {                       // «El gato está sobre la alfombra.»
+  const b = Cap(def(X)) + ' está ';
+  if (rel === 'sobre') return b + 'sobre ' + def(Y) + '.';
+  if (rel === 'debajo de') return b + 'debajo ' + de(Y) + '.';
+  return b + 'al lado ' + de(Y) + '.';
+}
+const zoneSentence = (X, z) => Cap(def(X)) + ' está ' + ZONE_PHRASE[z] + '.';
+const goesTo = (X, z) => Cap(def(X)) + ' va ' + ZONE_PHRASE[z] + '.';
+const dims = id => ({w: CAT[id].w, h: CAT[id].w * RW * CAT[id].ar / RH});
+
+/* ---------- state ---------- */
+let S = {}, owned = new Set(), balance = 123, MAX = 30, namesOn = true, soundOn = true;
+const events = [];
+const log = (verb, o = {}) => events.push(Object.assign({verb, ts: Date.now()}, o));
+function initState() {
+  const empty = hash.get('state') === 'empty';
+  S = {}; owned = new Set(empty ? ['alfombra','mesa','cama'] : ['alfombra','mesa','cama','lampara','planta','gato']);
+  balance = empty ? 0 : 123;
+  if (!empty) {
+    S.alfombra = {placed:true, x:.40, y:.86, zone:'floor', flip:false};
+    S.mesa     = {placed:true, x:.80, y:.84, zone:'floor', flip:false};
+    S.lampara  = {placed:true, x:.78, y:0,   zone:'surface', on:'mesa', dx:-.02, flip:false};
+    S.planta   = {placed:true, x:.12, y:.80, zone:'floor', flip:false};
+    refreshChildren('mesa');
+  }
+  if (hash.has('max')) MAX = +hash.get('max');
+  if (hash.get('names') === '0') namesOn = false;
+}
+const placedIds = () => IDS.filter(id => S[id] && S[id].placed);
+const nPlaced = () => placedIds().length;
+
+/* ---------- geometry ---------- */
+function bbox(id, s = S[id]) {
+  const {w, h} = dims(id), c = CAT[id];
+  if (s.zone === 'wall') return {x0: s.x - w/2, x1: s.x + w/2, y0: s.y - h/2, y1: s.y + h/2};
+  const top = s.y - c.base * h; return {x0: s.x - w/2, x1: s.x + w/2, y0: top, y1: top + h};
+}
+function surfaceLine(pid) {
+  const p = S[pid], c = CAT[pid], b = bbox(pid), {w, h} = dims(pid);
+  return {y: b.y0 + c.surface.top * h, x0: p.x - c.surface.tw * w / 2, x1: p.x + c.surface.tw * w / 2};
+}
+function isDescendant(candidateParent, id) {      // is `candidateParent` (transitively) sitting on `id`?
+  let cur = candidateParent, n = 0;
+  while (cur && S[cur] && S[cur].on && n++ < 10) { if (S[cur].on === id) return true; cur = S[cur].on; }
+  return false;
+}
+function candidates(id) {
+  const c = CAT[id], out = [];
+  c.zones.forEach(z => {
+    if (z === 'floor') out.push({k:'floor', type:'rect', x0:.04, x1:.96, y0:.62, y1:.98});
+    if (z === 'wall')  out.push({k:'wall',  type:'rect', x0:.04, x1:.96, y0:.06, y1:.54});
+    if (z === 'shelf') out.push({k:'shelf', type:'line', y:.30, x0:.14, x1:.38});
+    if (z === 'sill')  out.push({k:'sill',  type:'line', y:.47, x0:.66, x1:.88});
+    if (z === 'surface') placedIds().forEach(pid => {
+      if (pid === id || !CAT[pid].surface || isDescendant(pid, id) || (S[pid].try && false)) return;
+      if (S[pid].zone === 'wall') return;
+      const L = surfaceLine(pid);
+      out.push({k:'surface', on:pid, type:'line', y:L.y, x0:L.x0, x1:L.x1});
+    });
+  });
+  return out;
+}
+const WIN = {x0:.64, x1:.89, y0:.12, y1:.454};
+function clampX(cx, w, x0, x1) { const lo = x0 + w/2, hi = x1 - w/2; return lo > hi ? (x0 + x1) / 2 : Math.min(hi, Math.max(lo, cx)); }
+function target(cand, id, cx, cy) {                // clamp center (cx,cy) into candidate zone; returns stored x,y
+  const {w, h} = dims(id), c = CAT[id], baseOff = (c.base - .5) * h;
+  if (cand.k === 'wall') {
+    let x = clampX(cx, w, cand.x0, cand.x1), y = Math.min(cand.y1 - h/2, Math.max(cand.y0 + h/2, cy));
+    const ox0 = WIN.x0 - w/2, ox1 = WIN.x1 + w/2, oy0 = WIN.y0 - h/2, oy1 = WIN.y1 + h/2;
+    if (x > ox0 && x < ox1 && y > oy0 && y < oy1) {          // inside the window: slide out by the smallest move
+      const opts = [[x - ox0, ox0, y], [ox1 - x, ox1, y], [y - oy0, x, oy0], [oy1 - y, x, oy1]]
+        .filter(o => o[1] >= cand.x0 + w/2 && o[1] <= cand.x1 - w/2 && o[2] >= cand.y0 + h/2 && o[2] <= cand.y1 - h/2).sort((a, b) => a[0] - b[0]);
+      if (opts.length) { x = opts[0][1]; y = opts[0][2]; }
+    }
+    return {x, y};
+  }
+  const by = cy + baseOff;                                  // base y from center
+  if (cand.type === 'rect') return {x: clampX(cx, w, cand.x0, cand.x1), y: Math.min(cand.y1, 1 - (1 - c.base) * h, Math.max(cand.y0, by))};
+  return {x: clampX(cx, w, cand.x0, cand.x1), y: cand.y};
+}
+function inCapture(cand, id, cx, cy, m) {
+  const {h} = dims(id), by = cy + (CAT[id].base - .5) * h;
+  if (cand.k === 'wall') {
+    if (cx > WIN.x0 && cx < WIN.x1 && cy > WIN.y0 && cy < WIN.y1) return false;
+    return cx >= cand.x0 - m && cx <= cand.x1 + m && cy >= cand.y0 - m && cy <= cand.y1 + m;
+  }
+  if (cand.type === 'rect') return cx >= cand.x0 - m && cx <= cand.x1 + m && by >= cand.y0 - m && by <= cand.y1 + m;
+  if (cand.k === 'surface' && CAT[cand.on].hasUnder) {         // a drop on the body of a table goes ON it; only a drop near its base goes under (keeps 'on' and 'under' from being confused)
+    const lowY = S[cand.on].y - .06;
+    return by >= cand.y - m * 1.6 && by <= Math.max(cand.y + m * 1.6, lowY) && cx >= cand.x0 - m && cx <= cand.x1 + m;
+  }
+  return Math.abs(by - cand.y) <= m * 1.6 && cx >= cand.x0 - m && cx <= cand.x1 + m;
+}
+function resolve(id, cx, cy, roomPx = 700) {
+  const m = Math.max(.03, 16 / roomPx), cs = candidates(id);
+  const scored = cs.map(cd => {
+    const t = target(cd, id, cx, cy), {h} = dims(id);
+    const ty = cd.k === 'wall' ? t.y : t.y - (CAT[id].base - .5) * h;      // back to center for distance
+    const d = Math.hypot((t.x - cx) * RW, (ty - cy) * RH);
+    return {cd, t, d, cap: inCapture(cd, id, cx, cy, m)};
+  });
+  scored.forEach(s => { s.eff = s.d - (s.cd.type === 'line' ? 45 : 0); });   // lines (surfaces, shelf, sill) win when the anchor is close
+  const caps = scored.filter(s => s.cap).sort((a, b) => a.eff - b.eff);
+  const best = caps[0] || scored.sort((a, b) => a.d - b.d)[0];
+  return {zone: best.cd.k, on: best.cd.on || null, x: best.t.x, y: best.t.y, exact: !!caps[0], cand: best.cd, all: cs};
+}
+function zIndexOf(id, depth = 0) {
+  const s = S[id], c = CAT[id]; if (!s || depth > 6) return 0;
+  if (s.zone === 'wall') return 1000;
+  if (s.zone === 'shelf' || s.zone === 'sill') return 2000 + Math.round(s.x * 100);
+  if (s.zone === 'floor') return c.flat ? 3000 : 4000 + Math.round(s.y * 1000) * 4;
+  if (s.zone === 'surface') return zIndexOf(s.on, depth + 1) + 1 + Math.round(s.x * 2);
+  return 0;
+}
+function refreshChildren(pid) {
+  placedIds().forEach(id => {
+    const s = S[id]; if (s.zone === 'surface' && s.on === pid) {
+      const L = surfaceLine(pid), w = dims(id).w;
+      s.x = clampX(S[pid].x + (s.dx || 0), w, L.x0, L.x1); s.y = L.y; refreshChildren(id);
+    }
+  });
+}
+/* relations (GDD §6.2, initial tolerances) */
+function relationOf(X, Y) {
+  const a = S[X], b = S[Y]; if (!a || !b || !a.placed || !b.placed) return null;
+  const A = bbox(X), B = bbox(Y), cy = CAT[Y];
+  const ovl = Math.max(0, Math.min(A.x1, B.x1) - Math.max(A.x0, B.x0)), wa = A.x1 - A.x0, wb = B.x1 - B.x0;
+  if (cy.surface) {
+    const L = surfaceLine(Y), xin = (a.x >= L.x0 - .01 && a.x <= L.x1 + .01);
+    if (a.on === Y || (a.zone !== 'wall' && Math.abs(a.y - L.y) <= .03 && ovl >= .5 * wa && xin)) return 'sobre';
+  }
+  if (cy.hasUnder && a.zone === 'floor' && b.zone === 'floor' && a.x >= B.x0 && a.x <= B.x1 && Math.abs(a.y - b.y) <= .05 && (A.y1 - A.y0) < (B.y1 - B.y0) * .55) return 'debajo de';
+  if (a.zone === b.zone && a.zone !== 'wall' && Math.abs(a.y - b.y) <= .06 && ovl <= .2 * Math.min(wa, wb)) {
+    const gap = Math.max(A.x0 - B.x1, B.x0 - A.x1, 0); if (gap <= .08) return 'al lado de';
+  }
+  return null;
+}
+const REL_OK = {sobre: r => r === 'sobre', 'debajo de': r => r === 'debajo de', 'al lado de': r => r === 'al lado de'};
+
+/* ---------- DOM refs ---------- */
+const room = $('#room'), live = $('#live'), zonesSvg = $('#zones');
+let roomPx = 700;
+function measure() { roomPx = room.getBoundingClientRect().width || 700; }
+
+/* ---------- announcements (single aria-live region) ---------- */
+function announce(es, en) {
+  const html = (es ? `<span lang="es">${es}</span> ` : '') + (en ? `<span lang="en">${en}</span>` : '');
+  live.textContent = ''; setTimeout(() => { live.innerHTML = html; }, 30);
+  window.casita.lastAnnounce = {es, en};
+}
+/* ---------- audio placeholder (browser voice es-MX). FINAL AUDIO = clips recorded by Samantha ---------- */
+let lastSpoken = {id: null, t: 0}, bubbleTimer = null;
+function voice() { const sy = window.speechSynthesis; if (!sy) return null; const vs = sy.getVoices(); return vs.find(v => /es[-_]MX/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null; }
+function showBubble(text, atEl) {
+  let b = $('#bubble'); if (!b) { b = document.createElement('div'); b.id = 'bubble'; b.className = 'bubble'; b.setAttribute('lang', 'es'); b.setAttribute('aria-hidden', 'true'); room.appendChild(b); }
+  b.textContent = text; b.style.display = 'block';
+  const rr = room.getBoundingClientRect(); let x = rr.width / 2, y = 60;
+  if (atEl) { if (room.contains(atEl) && atEl.offsetParent === room) { x = atEl.offsetLeft + atEl.offsetWidth / 2; y = Math.max(40, atEl.offsetTop - 6); } else { const er = atEl.getBoundingClientRect(); x = er.left - rr.left + er.width / 2; y = Math.max(40, er.top - rr.top - 6); } }
+  b.style.left = Math.min(rr.width - 60, Math.max(60, x)) + 'px'; b.style.top = y + 'px';
+  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { b.style.display = 'none'; }, 2000);
+}
+function speak(text, opts = {}) {
+  const now = performance.now();
+  if (opts.id && lastSpoken.id === opts.id && now - lastSpoken.t < 1500) { const bb = $('#bubble'); if (bb && bb.style.display === 'block' && !opts.noBubble) showBubble(bb.textContent, opts.el || null); return; }
+  lastSpoken = {id: opts.id || null, t: now};
+  log('audio_played', {object: opts.id || null, text});
+  const v = soundOn ? voice() : null;
+  if (v) { const sy = window.speechSynthesis; sy.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'es-MX'; u.voice = v; sy.speak(u); }
+  else if (!opts.noBubble) showBubble(text, opts.el || null);       // voice off / unavailable → word is shown in writing for 2 s
+}
+
+/* ---------- render ---------- */
+function posDesc(id) {
+  const s = S[id]; if (!s || !s.placed) return 'en Mis cosas';
+  if (s.zone === 'surface') return 'sobre ' + def(s.on);
+  return ZONE_PHRASE[s.zone];
+}
+function ensureEl(id) {
+  let el = $(`.obj[data-item="${id}"]`, room);
+  if (!el) {
+    const c = CAT[id]; el = document.createElement('button'); el.type = 'button'; el.className = 'obj'; el.dataset.item = id; el.lang = 'es'; el.tabIndex = -1;
+    el.innerHTML = `<svg viewBox="0 0 100 ${100 * c.ar}" aria-hidden="true"><use href="#s-${c.sym}" width="100" height="${100 * c.ar}"/></svg><span class="lbl" lang="es" aria-hidden="true">${def(id)}</span><span class="tag-try" lang="es" aria-hidden="true">Probando</span>`;
+    room.insertBefore(el, $('#ghostbox'));
+  }
+  return el;
+}
+function place(el, id) {
+  const s = S[id], {w, h} = dims(id), c = CAT[id];
+  const top = s.zone === 'wall' ? s.y - h / 2 : s.y - c.base * h;
+  el.style.left = ((s.x - w / 2) * 100) + '%'; el.style.top = (top * 100) + '%';
+  el.style.width = (w * 100) + '%'; el.style.height = (h * 100) + '%';
+  el.style.zIndex = zIndexOf(id);
+  el.firstElementChild.style.transform = s.flip ? 'scaleX(-1)' : '';
+  el.classList.toggle('try', !!s.try); el.classList.toggle('lbl-top', ['surface','shelf','sill'].includes(s.zone));
+  el.setAttribute('aria-label', `${def(id)}, ${posDesc(id)}${s.try ? ', probando' : ''}`);
+}
+function render() {
+  $$('.obj', room).forEach(el => { if (!S[el.dataset.item] || !S[el.dataset.item].placed) el.remove(); });
+  placedIds().forEach(id => place(ensureEl(id), id));
+  // roving tabindex: one stop for the whole room
+  const els = $$('.obj', room).sort((a, b) => S[a.dataset.item].x - S[b.dataset.item].x);
+  const active = document.activeElement && document.activeElement.classList.contains('obj') ? document.activeElement : (sel && sel.from === 'room' ? $(`.obj[data-item="${sel.id}"]`, room) : els[0]);
+  els.forEach(el => el.tabIndex = el === active ? 0 : -1);
+  renderTray(); renderWord(); renderChips(); renderZoneLines();
+  room.classList.toggle('names', namesOn && !(CH && CH.active));
+  $('#empty-tut').classList.toggle('on', nPlaced() === 0 && !hash.has('notut'));
+  $('#roomCount').textContent = nPlaced() ? `${nPlaced()} thing${nPlaced() > 1 ? 's' : ''} placed` : 'Empty room';
+  syncSel();
+}
+function renderTray() {
+  const t = $('#tiles'), ids = IDS.filter(id => owned.has(id) && !(S[id] && S[id].placed));
+  t.innerHTML = ids.length ? ids.map(id => {
+    const c = CAT[id];
+    return `<button type="button" class="tile${sel && sel.id === id && sel.from === 'tray' ? ' sel' : ''}" data-item="${id}" lang="es" aria-label="${def(id)}, en Mis cosas" aria-pressed="${!!(sel && sel.id === id && sel.from === 'tray')}"><svg viewBox="0 0 100 ${100 * c.ar}" aria-hidden="true"><use href="#s-${c.sym}" width="100" height="${100 * c.ar}"/></svg><span>${def(id)}</span></button>`;
+  }).join('') : '<p class="empty-note">Everything is in your room. Tap a thing in the room and choose <b lang="es">A mis cosas</b> to put it away.</p>';
+}
+function renderChips() {
+  $$('[data-bal]').forEach(n => n.textContent = balance);
+  renderShop();
+}
+let zoneLines = [];
+function renderZoneLines() {
+  $$('.z-surf', zonesSvg).forEach(n => n.remove());
+  placedIds().filter(id => CAT[id].surface && S[id].zone !== 'wall').forEach(id => {
+    const L = surfaceLine(id), r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    r.setAttribute('class', 'zone z-surf'); r.dataset.on = id; r.setAttribute('x', L.x0 * RW); r.setAttribute('width', (L.x1 - L.x0) * RW);
+    r.setAttribute('y', L.y * RH - 9); r.setAttribute('height', 18); r.setAttribute('rx', 8); zonesSvg.appendChild(r);
+  });
+}
+function showZones(id, active) {
+  const allowed = candidates(id);
+  $$('.zone', zonesSvg).forEach(z => z.classList.remove('allowed', 'active'));
+  allowed.forEach(cd => {
+    const z = cd.k === 'surface' ? $(`.z-surf[data-on="${cd.on}"]`, zonesSvg) : $('#z-' + cd.k, zonesSvg);
+    if (z) { z.classList.add('allowed'); if (active && active.zone === cd.k && (active.on || null) === (cd.on || null) && active.exact) z.classList.add('active'); }
+  });
+}
+function hideZones() { $$('.zone', zonesSvg).forEach(z => z.classList.remove('allowed', 'active')); room.classList.remove('invalid'); $('#landing').classList.remove('on'); $('#badge-no').classList.remove('on'); }
+
+/* ---------- undo / save ---------- */
+const undoStack = [];
+const snap = () => JSON.stringify({S: Object.fromEntries(Object.entries(S).filter(([k, v]) => !v.try)), owned: [...owned]});
+function pushUndo() { undoStack.push(snap()); if (undoStack.length > 20) undoStack.shift(); $('#undoBtn').removeAttribute('aria-disabled'); }
+function undo() {
+  if (!undoStack.length) { announce(null, 'Nothing to undo'); return; }
+  const o = JSON.parse(undoStack.pop()); S = o.S; Object.keys(S).forEach(id => { S[id].placed && 0; }); owned = new Set(o.owned);
+  placedIds().forEach(refreshChildren);
+  sel = null; render(); log('undo'); announce(null, 'Undone'); scheduleSave();
+}
+let saveTimer = null;
+function setSave(st) {
+  const el = $('#savepill'); el.dataset.s = st;
+  const txt = {saving: 'Saving…', saved: 'Saved ✓', offline: 'Offline · we’ll save when you’re back', error: 'Couldn’t save · Retry'}[st];
+  el.querySelector('.stxt').textContent = txt;
+  if (st === 'offline' || st === 'error') announce(null, txt);
+}
+function scheduleSave() {
+  if (hash.get('save')) return;
+  setSave(navigator.onLine === false ? 'offline' : 'saving'); clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { try { localStorage.setItem('ohh-casita-v2', JSON.stringify({S: Object.fromEntries(Object.entries(S).filter(([k, v]) => !v.try)), owned: [...owned], balance})); setSave(navigator.onLine === false ? 'offline' : 'saved'); window.casita.lastSaveAt = Date.now(); } catch (e) { setSave('error'); } }, 800);
+}
+window.addEventListener('online', scheduleSave); window.addEventListener('offline', () => setSave('offline'));
+function loadSaved() { try { const o = JSON.parse(localStorage.getItem('ohh-casita-v2') || 'null'); if (o && !hash.get('state')) { S = o.S; owned = new Set(o.owned); balance = o.balance; } } catch (e) {} }
+
+/* ---------- selection (tap mode / keyboard lift) ---------- */
+let sel = null;          // {id, from:'tray'|'room', kb:boolean, orig}
+function select(id, from, kb = false) {
+  sel = {id, from, kb, orig: from === 'room' ? JSON.parse(JSON.stringify(S[id])) : null};
+  log('item_selected', {object: id}); speak(def(id), {id, el: $(`.obj[data-item="${id}"]`, room)}); render();
+}
+function deselect() { sel = null; render(); }
+function syncSel() {
+  $$('.obj', room).forEach(el => { const on = !!(sel && sel.from === 'room' && sel.id === el.dataset.item); el.classList.toggle('sel', on); el.setAttribute('aria-pressed', on); });
+  const bar = $('#selbar'), hintline = $('#hintline');
+  bar.classList.toggle('on', !!sel); hintline.style.display = sel ? 'none' : 'flex';
+  if (sel) {
+    const isTry = S[sel.id] && S[sel.id].try;
+    $('#selWho').innerHTML = `<span lang="es">${def(sel.id)}</span>${isTry ? '<span class="pill ok" lang="es">Probando</span>' : ''}`;
+    $('#selTrying').style.display = isTry ? 'contents' : 'none'; $('#selNormal').style.display = isTry ? 'none' : 'contents';
+    $('#selFlipBtn').style.display = sel.from === 'room' ? '' : 'none'; $('#selBagBtn').style.display = sel.from === 'room' ? '' : 'none';
+    if (isTry) $('#tryBuy').innerHTML = `Buy · ${CAT[sel.id].price}`;
+  }
+}
+
+/* ---------- commit a placement ---------- */
+function relFor(id) {
+  const s = S[id];
+  if (s.zone === 'surface') return {rel: 'sobre', Y: s.on};
+  for (const Y of placedIds()) if (Y !== id) { const r = relationOf(id, Y); if (r === 'debajo de') return {rel: r, Y}; }
+  return null;
+}
+function describe(id) {
+  const s = S[id], r = relFor(id);
+  if (r) return Cap(def(id)) + ', ' + r.rel + (r.rel === 'sobre' ? ' ' + def(r.Y) : ' ' + de(r.Y)) + '.';
+  return Cap(def(id)) + ', ' + ZONE_PHRASE[s.zone] + '.';
+}
+function applyPlacement(id, r, method) {
+  const wasPlaced = S[id] && S[id].placed, s = S[id] || (S[id] = {});
+  s.placed = true; s.zone = r.zone; s.on = r.zone === 'surface' ? r.on : null; s.x = r.x; s.y = r.y; s.flip = !!s.flip;
+  if (s.zone === 'surface') { s.dx = s.x - S[s.on].x; s.y = surfaceLine(s.on).y; } else s.dx = 0;
+  refreshChildren(id);
+  log(wasPlaced ? 'item_moved' : 'item_placed', {object: id, zone: s.zone, on_item: s.on, method, x: +s.x.toFixed(4), y: +s.y.toFixed(4)});
+}
+function afterCommit(id, opts = {}) {
+  render(); const msg = describe(id); announce(msg, null); speak(def(id), {id, el: $(`.obj[data-item="${id}"]`, room), noBubble: false}); scheduleSave(); checkChallenge(id);
+}
+function bagItem(id, method = 'button') {
+  pushUndo(); const kids = placedIds().filter(k => S[k].zone === 'surface' && S[k].on === id);
+  const p = S[id]; S[id] = {placed: false};
+  kids.forEach(k => { S[k].zone = 'floor'; S[k].on = null; S[k].y = Math.min(.98, Math.max(.62, p.y)); S[k].x = p.x + (S[k].dx || 0); });
+  log('item_bagged', {object: id, method}); sel = null; render();
+  announce(Cap(def(id)) + ' va a Mis cosas.' + (kids.length ? ' ' + kids.map(k => Cap(def(k)) + ' está en el suelo.').join(' ') : ''), null);
+  scheduleSave(); const t = $(`.tile[data-item="${id}"]`); if (t) t.classList.add('flash');
+}
+function flashMsg(text, es = false) { const m = $('#msg'); m.textContent = text; m.lang = es ? 'es' : 'en'; m.classList.add('on'); clearTimeout(m._t); m._t = setTimeout(() => m.classList.remove('on'), 2600); }
+function roomFull(id) { if (!(S[id] && S[id].placed) && nPlaced() >= MAX) { flashMsg('Tu cuarto está lleno. Guarda algo en Mis cosas', true); announce('Tu cuarto está lleno. Guarda algo en Mis cosas.', null); log('room_full'); return true; } return false; }
+function defaultSpot(id) {
+  const cs = candidates(id), c0 = cs.find(c => c.k !== 'surface') || cs[0];
+  const spot = {floor:[.52,.92], wall:[.5,.30], shelf:[.26,.30], sill:[.77,.47]}[c0.k] || [.5, .8];
+  const {h} = dims(id); return resolve(id, spot[0], c0.k === 'wall' ? spot[1] : spot[1] - (CAT[id].base - .5) * h, roomPx);
+}
+
+/* ---------- Pointer Events drag (mouse, touch, pen) ---------- */
+let D = null, raf = 0;
+room.addEventListener('pointerdown', onDown); $('#tiles').addEventListener('pointerdown', onDown);
+window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onCancel);
+function onDown(e) {
+  const el = e.target.closest('.obj,.tile'); if (!el || (e.pointerType === 'mouse' && e.button !== 0) || D) return;
+  D = {id: el.dataset.item, el, from: el.classList.contains('tile') ? 'tray' : 'room', pid: e.pointerId, sx: e.clientX, sy: e.clientY, started: false, ptype: e.pointerType};
+  try { el.setPointerCapture(e.pointerId); } catch (_) {}
+}
+function norm(px, py) { const r = room.getBoundingClientRect(); return {x: (px - r.left) / r.width, y: (py - r.top) / r.height, r}; }
+function startDrag(e) {
+  measure(); const id = D.id, c = CAT[id]; D.started = true; D.last = {x: e.clientX, y: e.clientY};
+  if (D.from === 'room') {
+    D.orig = JSON.parse(JSON.stringify(S[id])); D.undoSnap = snap();
+    const el = ensureEl(id); D.obj = el; const s = S[id], {h} = dims(id);
+    D.c0 = {x: s.x, y: s.zone === 'wall' ? s.y : s.y - (c.base - .5) * h};
+    const p0 = norm(D.sx, D.sy); D.grab = {x: D.c0.x - p0.x, y: D.c0.y - p0.y};
+    // dragged parent carries its children visually; they follow on commit
+  } else {
+    if (roomFull(id)) { D = null; return; }
+    D.undoSnap = snap(); D.orig = null; S[id] = {placed: true, tmp: true, zone: 'floor', x: 0, y: 0};
+    const p = norm(e.clientX, e.clientY); D.c0 = {x: p.x, y: p.y}; D.grab = {x: 0, y: 0};
+    const {h} = dims(id); S[id].x = p.x; S[id].y = p.y + (c.base - .5) * h; S[id].zone = CAT[id].zones[0] === 'wall' ? 'wall' : 'floor'; if (S[id].zone === 'wall') S[id].y = p.y;
+    D.obj = ensureEl(id); place(D.obj, id); D.el.classList.add('flash'); D.el.style.opacity = '.4';
+  }
+  D.obj.classList.add('dragging'); D.obj.classList.remove('snap'); D.obj.style.transform = '';
+  sel = null; $('#selbar').classList.remove('on'); $('#hintline').style.display = 'flex';
+  speak(def(id), {id, el: D.obj}); log('drag_start', {object: id, pointer: D.ptype});
+  document.body.classList.add('is-dragging');
+}
+function onMove(e) {
+  if (!D || e.pointerId !== D.pid) return;
+  if (!D.started) { if (Math.hypot(e.clientX - D.sx, e.clientY - D.sy) < 6) return; startDrag(e); if (!D) return; }
+  D.last = {x: e.clientX, y: e.clientY}; if (!raf) raf = requestAnimationFrame(frame);
+}
+function frame() {
+  raf = 0; if (!D || !D.started) return;
+  const p = norm(D.last.x, D.last.y), cx = p.x + D.grab.x, cy = p.y + D.grab.y, id = D.id;
+  D.res = resolve(id, cx, cy, p.r.width);
+  D.obj.style.transform = `translate(${(cx - D.c0.x) * p.r.width}px,${(cy - D.c0.y) * p.r.height}px)`;
+  showZones(id, D.res); room.classList.toggle('invalid', !D.res.exact);
+  const L = $('#landing'), {w, h} = dims(id);
+  if (D.res.exact) { L.setAttribute('cx', D.res.x * RW); L.setAttribute('cy', (D.res.zone === 'wall' ? D.res.y + h / 2 : D.res.y) * RH); L.setAttribute('rx', w * RW * .45); L.setAttribute('ry', 9); L.classList.toggle('on', D.res.zone !== 'wall'); }
+  else L.classList.remove('on');
+  const nb = $('#badge-no'); nb.classList.toggle('on', !D.res.exact); nb.style.left = Math.min(p.r.width - 90, Math.max(8, (cx) * p.r.width - 40)) + 'px'; nb.style.top = Math.max(8, (cy - h / 2) * p.r.height - 40) + 'px';
+}
+function onUp(e) {
+  if (!D || e.pointerId !== D.pid) return; const d = D;
+  if (!d.started) { D = null; tapItem(d.id, d.from); return; }
+  frame(); D = null; document.body.classList.remove('is-dragging');
+  const p = norm(e.clientX, e.clientY), outside = p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1, id = d.id;
+  d.obj.classList.remove('dragging'); hideZones(); if (d.el) d.el.style.opacity = '';
+  if (outside) {                                      // dropped outside the room → back where it was
+    if (d.from === 'tray') { delete S[id]; render(); announce(Cap(def(id)) + ' vuelve a Mis cosas.', null); const t = $(`.tile[data-item="${id}"]`); t && t.classList.add('flash'); }
+    else { S[id] = d.orig; render(); announce(Cap(def(id)) + ' vuelve a su lugar.', null); }
+    log('drop_outside', {object: id}); return;
+  }
+  const r = d.res; undoStack.push(d.undoSnap); if (undoStack.length > 20) undoStack.shift(); $('#undoBtn').removeAttribute('aria-disabled');
+  if (!r.exact) { log('drop_invalid', {object: id, zone_wanted: r.zone}); animateReturn(d, r); } else { settle(d, r, d.ptype); }
+}
+function settle(d, r, method, invalid = false) {
+  const id = d.id, el = d.obj, rect = el.getBoundingClientRect();
+  delete S[id].tmp; applyPlacement(id, r, method);
+  // animate from the released position to the final snapped position
+  const before = rect; place(el, id); el.style.transform = ''; const after = el.getBoundingClientRect();
+  const dx = before.left - after.left, dy = before.top - after.top;
+  if (!reduceMotion() && (dx || dy)) { el.style.transition = 'none'; el.style.transform = `translate(${dx}px,${dy}px)`; el.offsetWidth; el.style.transition = ''; el.classList.add('snap'); el.style.transform = ''; }
+  afterCommit(id);
+}
+function animateReturn(d, r) {
+  // invalid drop: dashed ghost where it was dropped, the object slides to the nearest valid spot (200 ms; 0 ms with reduced motion)
+  const id = d.id, el = d.obj, rect = el.getBoundingClientRect(), rr = room.getBoundingClientRect(), gb = $('#ghostbox');
+  gb.style.left = (rect.left - rr.left) + 'px'; gb.style.top = (rect.top - rr.top) + 'px'; gb.style.width = rect.width + 'px'; gb.style.height = rect.height + 'px'; gb.classList.add('on');
+  const msg = goesTo(id, r.zone); flashMsg(msg, true);
+  const dur = SLOW ? 3500 : 1100; setTimeout(() => gb.classList.remove('on'), reduceMotion() ? 400 : dur);
+  if (SLOW) { el.style.transition = 'transform 3s ease'; }
+  settle(d, r, d.ptype, true);
+  if (SLOW) { setTimeout(() => { el.style.transition = ''; }, 3200); }
+  announce(msg, null);
+}
+function onCancel(e) {
+  if (!D || e.pointerId !== D.pid) return; const d = D; D = null; document.body.classList.remove('is-dragging');
+  if (!d.started) return; hideZones(); d.obj.classList.remove('dragging'); if (d.el) d.el.style.opacity = '';
+  if (d.from === 'tray') delete S[d.id]; else S[d.id] = d.orig;
+  d.obj.style.transform = ''; render(); announce(Cap(def(d.id)) + ' vuelve a su lugar.', null); log('drag_cancel', {object: d.id});
+}
+
+/* ---------- tap to place ---------- */
+function tapItem(id, from) {
+  if (sel && sel.id === id && sel.from === from) { deselect(); return; }
+  if (sel && from === 'room' && sel.id !== id && CAT[id].surface && CAT[sel.id].zones.includes('surface') && placeOnObject(sel, id)) return;
+  select(id, from);
+}
+function placeOnObject(selObj, parent) {
+  const id = selObj.id, L = surfaceLine(parent);
+  if (isDescendant(parent, id) || parent === id) return false;
+  if (roomFull(id)) return true;
+  pushUndo(); const {h} = dims(id);
+  const r = resolve(id, (L.x0 + L.x1) / 2, L.y - (CAT[id].base - .5) * h, roomPx); if (r.zone !== 'surface' || r.on !== parent) return false;
+  applyPlacement(id, r, 'tap'); sel = null; afterCommit(id); return true;
+}
+room.addEventListener('click', e => {
+  if (e.target.closest('.obj') || !sel) return;
+  const id = sel.id; if (roomFull(id)) return; measure();
+  const p = norm(e.clientX, e.clientY), c = CAT[id], {h} = dims(id), wallOnly = c.zones.every(z => z === 'wall');
+  const cx = p.x, cy = wallOnly ? p.y : p.y - (c.base - .5) * h;
+  const r = resolve(id, cx, cy, p.r.width); pushUndo();
+  const wasTry = S[id] && S[id].try; if (!S[id]) S[id] = {};
+  applyPlacement(id, r, 'tap'); if (wasTry) S[id].try = true; if (!r.exact) { flashMsg(goesTo(id, r.zone), true); log('drop_invalid', {object: id}); }
+  sel = null; afterCommit(id);
+});
+
+/* ---------- keyboard ---------- */
+room.addEventListener('keydown', e => {
+  const el = e.target.closest('.obj'); if (!el) return; const id = el.dataset.item, s = S[id];
+  const lifted = sel && sel.kb && sel.id === id;
+  if (!lifted) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pushUndo(); select(id, 'room', true); announce(Cap(def(id)) + '.', 'Picked up. Arrow keys move, Page Up and Page Down change place, Enter drops, Escape cancels.'); el.focus(); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const els = $$('.obj', room).sort((a, b) => S[a.dataset.item].x - S[b.dataset.item].x), i = els.indexOf(el), n = els[(i + (e.key === 'ArrowRight' ? 1 : -1) + els.length) % els.length]; els.forEach(x => x.tabIndex = -1); n.tabIndex = 0; n.focus(); }
+    if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); undo(); }
+    return;
+  }
+  const step = e.shiftKey ? .10 : .02, {h} = dims(id);
+  const move = (dx, dy) => { measure(); const cy0 = s.zone === 'wall' ? s.y : s.y - (CAT[id].base - .5) * h; const r = resolve(id, s.x + dx, cy0 + dy, roomPx); applyPlacement(id, r, 'keyboard'); render(); $(`.obj[data-item="${id}"]`, room).focus(); };
+  if (e.key === 'ArrowLeft') { e.preventDefault(); move(-step, 0); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); move(step, 0); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); move(0, -step); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); move(0, step); }
+  else if (e.key === 'PageUp' || e.key === 'PageDown') {
+    e.preventDefault(); const cs = candidates(id), cur = cs.findIndex(c => c.k === s.zone && (c.on || null) === (s.on || null)), n = cs[(cur + (e.key === 'PageDown' ? 1 : -1) + cs.length) % cs.length];
+    const cy0 = s.zone === 'wall' ? s.y : s.y - (CAT[id].base - .5) * h; const t = target(n, id, s.x, n.k === 'wall' ? cy0 : cy0);
+    applyPlacement(id, {zone: n.k, on: n.on || null, x: t.x, y: t.y}, 'keyboard'); render(); $(`.obj[data-item="${id}"]`, room).focus(); announce(describe(id), null);
+  }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel = null; afterCommit(id); $(`.obj[data-item="${id}"]`, room).focus(); }
+  else if (e.key === 'Escape') { e.preventDefault(); S[id] = sel.orig; sel = null; render(); $(`.obj[data-item="${id}"]`, room).focus(); announce(Cap(def(id)) + ' vuelve a su lugar.', null); }
+  else if (e.key.toLowerCase() === 'f') { e.preventDefault(); flipSel(); }
+  else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); bagItem(id, 'keyboard'); $('#tiles .tile') && $('#tiles .tile').focus(); }
+  else if (e.key === 'z' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); undo(); }
+});
+$('#tiles').addEventListener('keydown', e => {
+  const t = e.target.closest('.tile'); if (!t || !(e.key === 'Enter' || e.key === ' ')) return; e.preventDefault();
+  const id = t.dataset.item; if (roomFull(id)) return; measure(); pushUndo(); const r = defaultSpot(id);
+  if (!S[id]) S[id] = {}; applyPlacement(id, r, 'keyboard'); select(id, 'room', true); render(); const o = $(`.obj[data-item="${id}"]`, room); o.focus();
+  announce(Cap(def(id)) + ', ' + (r.zone === 'surface' ? 'sobre ' + def(r.on) : ZONE_PHRASE[r.zone]) + '.', 'Picked up. Arrow keys move, Enter drops, Escape cancels.');
+});
+window.addEventListener('keydown', e => { if (e.key === 'z' && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.target.closest('input,select,textarea')) { if (!e.target.closest('.obj')) { e.preventDefault(); undo(); } } if (e.key === 'Escape') { if ($('.modal.on')) closeModals(); else if ($('#shop').classList.contains('open')) openShop(false); else if (sel) deselect(); } });
+
+/* ---------- selection bar ---------- */
+function flipSel() { if (!sel) return; pushUndo(); const s = S[sel.id]; s.flip = !s.flip; log('item_flipped', {object: sel.id}); render(); announce(Cap(def(sel.id)) + ' mira hacia el otro lado.', null); scheduleSave(); }
+$('#selFlipBtn').addEventListener('click', flipSel);
+$('#selBagBtn').addEventListener('click', () => sel && bagItem(sel.id));
+$('#selUndoBtn').addEventListener('click', undo);
+$$('[data-listen-sel]').forEach(b => b.addEventListener('click', () => sel && speak(def(sel.id), {id: sel.id + Math.random(), el: $(`.obj[data-item="${sel.id}"]`, room)})));
+$('#selMoveBtn').addEventListener('click', openMove);
+$('#selDoneBtn').addEventListener('click', () => { sel = null; render(); });
+$('#undoBtn').addEventListener('click', undo);
+$('#tryBuy').addEventListener('click', () => sel && startBuy(sel.id));
+$('#tryRemove').addEventListener('click', () => { if (!sel) return; const id = sel.id; delete S[id]; sel = null; render(); announce(null, 'Preview removed'); });
+
+/* ---------- "Mover a…" dialog (screen-reader / switch alternative) ---------- */
+function openMove() {
+  if (!sel) return; const id = sel.id, sl = $('#moveSel'); const opts = [];
+  candidates(id).forEach(c => { if (c.k === 'surface') opts.push([`sobre ${def(c.on)}`, c.k + ':' + c.on]); else opts.push([ZONE_PHRASE[c.k].replace(/^en/, 'En'), c.k]); });
+  if (CAT[id].zones.includes('floor')) placedIds().filter(p => CAT[p].hasUnder && p !== id).forEach(p => opts.push([`debajo ${de(p)}`, 'under:' + p]));
+  let seed = 7; opts.sort(() => ((seed = (seed * 9301 + 49297) % 233280) / 233280) - .5);        // shuffled order
+  sl.innerHTML = opts.map(o => `<option value="${o[1]}" lang="es">${Cap(o[0])}</option>`).join(''); $('#moveWho').textContent = def(id);
+  openModal('#moveModal', '#moveSel');
+}
+$('#moveGo').addEventListener('click', () => {
+  const id = sel.id, v = $('#moveSel').value, {h} = dims(id); let r;
+  pushUndo();
+  if (v.startsWith('surface:')) { const pid = v.split(':')[1], L = surfaceLine(pid); r = resolve(id, (L.x0 + L.x1) / 2, L.y - (CAT[id].base - .5) * h, roomPx); }
+  else if (v.startsWith('under:')) { const pid = v.split(':')[1]; r = {zone: 'floor', on: null, x: S[pid].x, y: S[pid].y, exact: true}; }
+  else { const c = candidates(id).find(c => c.k === v); const spot = {floor:[.55,.9], wall:[.5,.3], shelf:[.26,.3], sill:[.77,.47]}[v]; const t = target(c, id, spot[0], v === 'wall' ? spot[1] : spot[1] - (CAT[id].base - .5) * h); r = {zone: v, on: null, x: t.x, y: t.y, exact: true}; }
+  applyPlacement(id, r, 'dialog'); sel = null; closeModals(); afterCommit(id);
+});
+
+/* ---------- toggles ---------- */
+const namesBtn = $('#namesBtn'), soundBtn = $('#soundBtn');
+function setNames(on) { namesOn = on; namesBtn.setAttribute('aria-checked', on); render(); }
+namesBtn.addEventListener('click', () => { if (CH && CH.active) return; setNames(!namesOn); });
+soundBtn.addEventListener('click', () => { soundOn = !soundOn; soundBtn.setAttribute('aria-checked', soundOn); announce(null, soundOn ? 'Sound on' : 'Sound off. Words will be shown in writing.'); });
+$('#openShop').addEventListener('click', () => openShop(true)); $('#closeShop').addEventListener('click', () => openShop(false));
+$$('.mtab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+function setTab(t) { document.body.classList.toggle('tab-shop', t === 'shop'); $$('.mtab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); }
+function openShop(on) {
+  const sp = $('#shop'); sp.classList.toggle('open', on); sp.setAttribute('aria-hidden', !on); $('#openShop').setAttribute('aria-expanded', on);
+  if (on) { setTimeout(() => $('#closeShop').focus(), 30); log('shop_opened'); } else { const b = $('#openShop'); if (b.offsetParent) b.focus(); }
+}
+
+/* ---------- shop ---------- */
+const GLOSS = {};
+function shopState(id) {
+  const c = CAT[id];
+  if (owned.has(id)) return 'owned'; if (c.gift) return 'locked'; if (balance >= c.price) return 'afford'; return 'need';
+}
+function renderShop() {
+  const list = IDS.filter(id => !owned.has(id)), b = $('#shopList'); if (!b) return;
+  const open = new Set($$('.sit.show', b).map(n => n.dataset.item + n.dataset.msg)), gl = new Set($$('.sit [data-gl][aria-expanded="true"]', b).map(n => n.closest('.sit').dataset.item));
+  b.innerHTML = list.map(id => {
+    const c = CAT[id], st = shopState(id), art = `<svg viewBox="0 0 100 ${100 * c.ar}" aria-hidden="true"><use href="#s-${c.sym}" width="100" height="${100 * c.ar}"/></svg>`;
+    const price = st === 'locked' ? `<span class="gift" lang="en">Gift · 0 coins</span>` : `<span class="price">${COIN}${c.price}</span>`;
+    let main;
+    if (st === 'afford') main = `<button type="button" class="btn gold" data-buy="${id}">Buy</button>`;
+    else if (st === 'need') main = `<button type="button" class="btn" aria-disabled="true" data-need="${id}">Buy</button>`;
+    else main = `<button type="button" class="btn" aria-disabled="true" data-locked="${id}">${ic_lock} Unit 3</button>`;
+    const needTxt = st === 'need' ? `You need ${c.price - balance} more coins. At your pace that’s about ${Math.max(1, Math.ceil((c.price - balance) / 55))} week of practice.<div class="bar" style="margin-top:6px" role="img" aria-label="${balance} of ${c.price} coins"><span style="width:${Math.round(balance / c.price * 100)}%"></span></div>` : 'It’s a gift: you get <b lang="es">el telescopio</b> for finishing Unit 3. It never costs coins.';
+    return `<div class="sit ${st}" data-item="${id}"><div class="art">${art}</div>
+      <div class="nm"><span class="es" lang="es">${def(id)}</span>
+        <button type="button" class="iconbtn" data-say="${def(id)}" aria-label="Escuchar: ${def(id)}" lang="es">${IC.sound}</button>
+        <button type="button" class="iconbtn" data-gl aria-expanded="false" aria-label="Show the English word for ${def(id)}">${IC.q}</button></div>
+      <div class="gl" hidden>${c.en}</div>
+      <div class="act">${price}<button type="button" class="btn ghost" data-try="${id}">Try</button>${main}</div>
+      <div class="note2">${needTxt}</div></div>`;
+  }).join('') + `<p class="shop-note">You already have ${owned.size} things. Find them in <b lang="es">Mis cosas</b> or in your room.</p>`;
+  $$('.sit', b).forEach(n => { if (gl.has(n.dataset.item)) { const g = n.querySelector('[data-gl]'); g.setAttribute('aria-expanded', 'true'); n.querySelector('.gl').hidden = false; } });
+}
+let COIN = '', ic_lock = '', IC = {};
+$('#shopList').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return; const card = t.closest('.sit'), id = card && card.dataset.item;
+  if (t.dataset.say) { speak(t.dataset.say, {id: t.dataset.say + Math.random(), noBubble: false, el: t}); return; }
+  if (t.hasAttribute('data-gl')) { const on = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', on); card.querySelector('.gl').hidden = !on; if (on) log('gloss_revealed', {object: id, hinted: true}); return; }
+  if (t.dataset.buy) { startBuy(id); return; }
+  if (t.dataset.need || t.dataset.locked) { card.classList.toggle('show'); log(t.dataset.need ? 'buy_not_enough' : 'locked_tapped', {object: id}); announce(null, t.dataset.need ? `You need ${CAT[id].price - balance} more coins.` : 'This one is a gift for finishing Unit 3.'); return; }
+  if (t.dataset.try) { startTry(id); }
+});
+function startTry(id) {
+  if (roomFull(id)) return; measure(); if (S[id] && S[id].placed) { select(id, 'room'); return; }
+  const r = defaultSpot(id); S[id] = {placed: true, try: true}; applyPlacement(id, r, 'try'); S[id].try = true;
+  if (window.innerWidth < 900) setTab('room'); else openShop(false);
+  select(id, 'room'); render(); announce(Cap(def(id)) + ' (probando).', 'Preview only. It is not saved.'); log('item_tried', {object: id});
+}
+/* purchase with micro-recognition (never blocks) */
+let BUY = null;
+function startBuy(id) {
+  const c = CAT[id]; if (balance < c.price) return;
+  const others = IDS.filter(x => x !== id && x !== 'telescopio'); let seed = id.length * 31 + balance; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const pick = others.sort(() => rnd() - .5).slice(0, 2), opts = [id, ...pick].sort(() => rnd() - .5);
+  BUY = {id, opts, answered: false, readMode: false};
+  $('#recogOpts').innerHTML = opts.map((o, i) => `<button type="button" class="opt" data-o="${o}" aria-label="Picture ${i + 1} of 3"><svg viewBox="0 0 100 ${100 * CAT[o].ar}" aria-hidden="true"><use href="#s-${CAT[o].sym}" width="100" height="${100 * CAT[o].ar}"/></svg></button>`).join('');
+  $('#recogWord').hidden = true; $('#recogWord').textContent = def(id); $('#recogFb').textContent = ''; $('#recogDone').hidden = true; $('#recogSkip').hidden = false; $('#recogRead').hidden = false;
+  $('#recogPrice').textContent = c.price; openModal('#recog', '#recogListen'); speak(def(id), {id: id + Math.random(), noBubble: true}); log('recognition_started', {object: id});
+}
+function finishBuy(correct, method) {
+  const id = BUY.id, c = CAT[id]; if (BUY.done) return; BUY.done = true;
+  pushUndo(); balance -= c.price; owned.add(id); log('recognition_attempted', {object: id, correct, hinted: BUY.readMode, method}); log('item_purchased', {object: id, price: c.price});
+  $$('#recogOpts .opt').forEach(o => { o.disabled = true; if (o.dataset.o === id) o.classList.add(correct ? 'right' : 'soft'); });
+  $('#recogFb').innerHTML = correct === null ? `<span lang="es">${Cap(def(id))}</span> is yours!` : correct ? `<span lang="es">¡Sí! ${Cap(def(id))}.</span> It’s yours!` : `<span lang="es">Este es ${def(id)}.</span> It’s yours!`;
+  if (correct !== true) speak(def(id), {id: id + Math.random(), noBubble: true});
+  $('#recogDone').hidden = false; $('#recogSkip').hidden = true; $('#recogRead').hidden = true; announce(correct === null ? Cap(def(id)) + '.' : correct ? '¡Sí! ' + Cap(def(id)) + '.' : 'Este es ' + def(id) + '.', 'Bought. It is in My things. ' + c.price + ' coins spent.');
+  scheduleSave(); render(); openShop(true);
+}
+$('#recogOpts').addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o || !BUY || BUY.done) return; finishBuy(o.dataset.o === BUY.id, 'picture'); });
+$('#recogSkip').addEventListener('click', () => { if (BUY && !BUY.done) finishBuy(null, 'skipped'); });
+$('#recogListen').addEventListener('click', () => BUY && speak(def(BUY.id), {id: Math.random(), noBubble: true}));
+$('#recogRead').addEventListener('click', () => { if (!BUY) return; BUY.readMode = true; $('#recogWord').hidden = false; });
+$('#recogDone').addEventListener('click', () => { const id = BUY.id; closeModals(); openShop(false); if (window.innerWidth < 900) setTab('room'); const t = $(`.tile[data-item="${id}"]`); if (t) { t.classList.add('flash'); t.focus(); } });
+/* modals */
+let lastFocus = null;
+function openModal(sel_, focusSel) { lastFocus = document.activeElement; $(sel_).classList.add('on'); setTimeout(() => $(focusSel).focus(), 20); }
+function closeModals() { $$('.modal.on').forEach(m => m.classList.remove('on')); if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+$$('[data-close-modal]').forEach(b => b.addEventListener('click', closeModals));
+$$('.modal').forEach(m => m.addEventListener('keydown', e => { if (e.key !== 'Tab') return; const f = $$('button:not([hidden]):not([disabled]),select', m).filter(x => x.offsetParent); if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }));
+
+/* ---------- Palabra de la casita (built from the child's real room) ---------- */
+function roomSentence() {
+  const ids = placedIds().filter(i => !S[i].try);
+  for (const X of ids) { const s = S[X]; if (s.zone === 'surface' && S[s.on]) return {X, rel: 'sobre', Y: s.on, text: phrase(X, 'sobre', s.on), en: `The ${CAT[X].en} is on the ${CAT[s.on].en}.`}; }
+  for (const X of ids) for (const Y of ids) if (X !== Y && CAT[Y].hasUnder && relationOf(X, Y) === 'debajo de') return {X, rel: 'debajo de', Y, text: phrase(X, 'debajo de', Y), en: `The ${CAT[X].en} is under the ${CAT[Y].en}.`};
+  for (const X of ids) for (const Y of ids) if (X < Y && relationOf(X, Y) === 'al lado de') return {X, rel: 'al lado de', Y, text: phrase(X, 'al lado de', Y), en: `The ${CAT[X].en} is next to the ${CAT[Y].en}.`};
+  if (ids.length) { const X = ids[0], z = S[X].zone; return {X, text: zoneSentence(X, z), en: `The ${CAT[X].en} is ${{floor:'on the floor', wall:'on the wall', shelf:'on the shelf', sill:'on the windowsill'}[z]}.`}; }
+  return null;
+}
+function renderWord() {
+  const w = roomSentence(), box = $('#wsent'); if (!box) return;
+  if (!w) { box.innerHTML = '<span class="gloss">Put something in your room and its sentence will appear here.</span>'; $('#wrow').style.display = 'none'; return; }
+  $('#wrow').style.display = 'flex'; box.innerHTML = `<span lang="es">«${w.text}»</span>`; $('#wsay').dataset.say = w.text; $('#wgloss').textContent = w.en; window.casita.wordEn = w.en; window.casita.wordEs = w.text;
+}
+$('#wsay').addEventListener('click', e => speak(e.currentTarget.dataset.say, {id: Math.random(), noBubble: true}));
+$('#wq').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-expanded') !== 'true'; e.currentTarget.setAttribute('aria-expanded', on); $('#wgloss').hidden = !on; if (on) log('gloss_revealed', {object: 'word_of_the_casita', hinted: true}); });
+
+/* ---------- optional preposition challenges (0 coins) ---------- */
+let CH = {active: false, n: 0}, chRound = 0;
+const RELS = ['sobre', 'debajo de', 'al lado de'];
+function genChallenge(rel, rnd, stateIn) {                      // pure over S/owned so the tests can call it on synthetic rooms
+  const ids = IDS.filter(i => owned.has(i)), pl = placedIds();
+  const pairs = [];
+  ids.forEach(X => pl.forEach(Y => {
+    if (X === Y || isDescendant(Y, X)) return;
+    if (relationOf(X, Y)) return;                               // precondition: X doesn't already satisfy a relation with Y
+    if (S[Y].try || (S[X] && S[X].try)) return;
+    if (rel === 'sobre' && !(CAT[Y].surface && CAT[X].zones.includes('surface'))) return;
+    if (rel === 'debajo de' && !(CAT[Y].hasUnder && CAT[X].zones.includes('floor') && CAT[X].w * 1 < CAT[Y].w * .8 && S[Y].zone === 'floor')) return;
+    if (rel === 'al lado de' && !(S[Y].zone === 'floor' && CAT[X].zones.includes('floor'))) return;
+    pairs.push({X, rel, Y});
+  }));
+  if (!pairs.length) return null; return pairs[Math.floor(rnd() * pairs.length)];
+}
+let rseed = 12345; const rnd = () => ((rseed = (rseed * 9301 + 49297) % 233280) / 233280);
+function nextChallenge() {
+  let c = null;
+  if (chRound === 0 && !hash.has('rand') && owned.has('gato') && S.alfombra && S.alfombra.placed && !(S.gato && S.gato.placed)) c = {X: 'gato', rel: 'sobre', Y: 'alfombra'};
+  for (let k = 0; !c && k < 3; k++) c = genChallenge(RELS[(chRound + k) % 3], rnd);
+  chRound++; return c;
+}
+const chText = c => `Pon ${def(c.X)} ${c.rel === 'sobre' ? 'sobre ' + def(c.Y) : c.rel === 'debajo de' ? 'debajo ' + de(c.Y) : 'al lado ' + de(c.Y)}`;
+function startChallenge() {
+  const c = nextChallenge(); if (!c) { flashMsg('No challenge fits your room yet. Add a few things first.'); return; }
+  CH = {active: true, c, attempts: 0, hinted: false, done: false}; sel = null; render(); showBanner();
+  speak(chText(c), {id: Math.random(), noBubble: true}); log('challenge_presented', {relation: c.rel, X: c.X, Y: c.Y});
+  announce(chText(c) + '.', 'Challenge. No coins, just practice.');
+}
+function showBanner(ok) {
+  const b = $('#chbanner'), c = CH.c; b.classList.add('on'); b.classList.toggle('ok', !!ok); $('#retosBtn').setAttribute('aria-pressed', 'true');
+  namesBtn.setAttribute('aria-disabled', 'true'); namesBtn.classList.add('dim');
+  if (ok) $('#chText').innerHTML = `<span lang="es">Sí. ${phrase(c.X, c.rel, c.Y)}</span><small>No coins for challenges · it’s just for practice</small>`;
+  else $('#chText').innerHTML = `<span lang="es">${chText(c)}.</span><small>${CH.msg ? CH.msg + ' · ' : ''}Optional · no coins${CH.hinted ? ' · a hint is showing' : ''}</small>`;
+  $('#chAgain').hidden = !ok; $('#chListen').dataset.say = ok ? phrase(c.X, c.rel, c.Y) : chText(c);
+  $$('.obj', room).forEach(o => o.classList.remove('hint')); if (CH.hinted && !ok) { const y = $(`.obj[data-item="${c.Y}"]`, room); y && y.classList.add('hint'); }
+}
+function endChallenge() { CH = {active: false, n: 0}; $('#chbanner').classList.remove('on', 'ok'); $('#retosBtn').setAttribute('aria-pressed', 'false'); namesBtn.removeAttribute('aria-disabled'); namesBtn.classList.remove('dim'); $$('.obj', room).forEach(o => o.classList.remove('hint')); render(); }
+function checkChallenge(id) {
+  if (!CH.active || CH.done || id !== CH.c.X) return;
+  CH.attempts++; const c = CH.c, r = relationOf(c.X, c.Y), ok = r && REL_OK[c.rel](r);
+  log('challenge_attempted', {relation: c.rel, correct: !!ok, attempt: CH.attempts, hinted: CH.hinted});
+  if (ok) { CH.done = true; showBanner(true); const m = phrase(c.X, c.rel, c.Y); announce('Sí. ' + m, 'No coins for challenges, just practice.'); speak(m, {id: Math.random(), noBubble: true}); }
+  else {
+    const a = relFor(c.X), actual = (() => { for (const Y of placedIds()) if (Y !== c.X) { const rr = relationOf(c.X, Y); if (rr) return phrase(c.X, rr, Y); } return zoneSentence(c.X, S[c.X].zone); })();
+    CH.msg = `<span lang="es">${actual}</span>`; if (CH.attempts >= 2) CH.hinted = true; showBanner(false);
+    announce(actual + ' Prueba otra vez.', CH.hinted ? 'A hint is showing.' : null); speak(actual, {id: Math.random(), noBubble: true});
+  }
+}
+$('#retosBtn').addEventListener('click', () => CH.active ? endChallenge() : startChallenge());
+$('#chClose').addEventListener('click', endChallenge); $('#chAgain').addEventListener('click', () => { endChallenge(); startChallenge(); });
+$('#startChal').addEventListener('click', () => { if (!CH.active) startChallenge(); });
+$('#chListen').addEventListener('click', e => speak(e.currentTarget.dataset.say, {id: Math.random(), noBubble: true}));
+$('#tutListen').addEventListener('click', () => speak('el gato', {id: Math.random()}));
+
+/* ---------- boot ---------- */
+function boot() {
+  COIN = $('#tpl-coin').innerHTML; ic_lock = $('#tpl-lock').innerHTML; IC = {sound: $('#tpl-sound').innerHTML, q: $('#tpl-q').innerHTML};
+  initState(); loadSaved(); measure(); render(); setSave(hash.get('save') || 'saved');
+  namesBtn.setAttribute('aria-checked', namesOn);
+  if (hash.has('drawer')) openShop(true);
+  if (hash.get('tab') === 'shop') setTab('shop');
+  const st = hash.get('shopstate'); if (st === 'need') { $('.sit[data-item="sillon"]').classList.add('show'); }
+  if (st === 'locked') { $('.sit[data-item="telescopio"]').classList.add('show'); }
+  if (hash.has('challenge')) startChallenge();
+  if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {};
+  new ResizeObserver(measure).observe(room);
+}
+/* ---------- test hooks ---------- */
+window.casita = {
+  CAT, get S() { return S; }, get owned() { return owned; }, events, resolve, candidates, relationOf, phrase, de, def, dims, bbox, surfaceLine, zIndexOf, genChallenge, RELS,
+  get balance() { return balance; }, set balance(v) { balance = v; renderChips(); }, set MAX(v) { MAX = v; }, get MAX() { return MAX; }, get undoDepth() { return undoStack.length; }, get sel() { return sel; },
+  drop(id, cx, cy) { measure(); const r = resolve(id, cx, cy, roomPx); applyPlacement(id, r, 'test'); return r; },
+  setState(newS, newOwned) { S = newS; owned = new Set(newOwned); placedIds().forEach(refreshChildren); render(); },
+  render, undo, pushUndo, startChallenge, endChallenge, speak, snap, get CH() { return CH; }, nextChallenge, relFor, roomSentence, get roomPx() { return roomPx; }
+};
+boot();
+})();
+
+</script></body></html>
