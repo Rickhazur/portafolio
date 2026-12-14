@@ -927,7 +927,7 @@ function ptLibGrid(max,parent){
 function ptKidNow(){ return ptKids().find(k=>k.profile&&k.profile.id===PT.kid)||null; }
 function ptStudentShell(){
  const k=ptKidNow(); const views={home:ptKidHome,classes:ptKidClasses,homework:ptKidHomework,vocab:ptKidVocab,library:ptKidLibrary,progress:ptKidProgress};
- const cas=ptCasitaOn(k); if(cas){ views.home=ptKidTown; views.bank=ptKidBank; views.casita=ptKidCasita; }
+ const cas=ptCasitaOn(k); if(cas){ views.home=ptKidTown; views.bank=ptKidBank; views.casita=ptKidCasita; ptSyncSoon(900); }
  if(!views[PT.view]) PT.view='home';
  const c=ptClassesOf(k.sid)[0];
  return `<div class="proot ps"><div class="app student c2${cas&&PT.view==='casita'?' kfull':''}" data-portal="student">
@@ -1051,7 +1051,7 @@ window.Portal=Portal;
 /* ---------- Casita pilot (kid bank + La casita), only for children with portal_features.casita = true ---------- */
 PI.wallet='<path d="M4 7.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 18z"/><path d="M4 7.5 15.5 4.5v3"/><circle cx="16" cy="13.5" r="1.2"/>';
 PI.casita='<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>';
-const PT_CASITA_V='20261214a';
+const PT_CASITA_V='20261214b';
 const PT_KID_NAV_CASITA=[['home','Home','home'],['classes','My classes','video'],['homework','Homework','hw'],['vocab','Vocabulary','book'],['bank','<span lang="es">Mi banco</span>','wallet'],['casita','<span lang="es">Mi casita</span>','casita'],['library','Library','lib'],['progress','My progress','prog']];
 const PT_KID_MBAR_CASITA=[['home','Home','home'],['bank','<span lang="es">Mi banco</span>','wallet'],['casita','<span lang="es">Mi casita</span>','casita'],['homework','Homework','hw'],['vocab','Vocabulary','book']];
 function ptCasitaOn(k){ return !!(k&&k.profile&&PT.feat&&PT.feat[k.profile.id]); }
@@ -1066,9 +1066,45 @@ window.OHHCasita={
  name:()=>{ const k=ptKidNow(); return k?String(k.name||''):''; },
  next:()=>{ try{ const k=ptKidNow(), o=k&&ptOccurrences([k],28,5)[0]; if(!o) return null; const D=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
   return {when:o.today?'hoy':(pYmd(o.d)===pYmd(pAdd(pToday(),1))?'mañana':D[o.d.getDay()]), time:String(o.c.time||'')}; }catch(e){ return null; } },
- rpc:(fn,args)=>['portal_casita_state','portal_casita_buy','portal_room_save','portal_casita_log'].includes(fn)&&PT.kid&&args&&args.p_child===PT.kid?SB.rpc(fn,args):Promise.resolve({data:null,error:{message:'not allowed'}}),
- go:v=>{ if(v==='casita'||v==='bank'||v==='home'||v==='classes') Portal.go(v); }
+ rpc:(fn,args)=>['portal_casita_state','portal_casita_buy','portal_room_save','portal_casita_log','portal_casita_sync'].includes(fn)&&PT.kid&&args&&args.p_child===PT.kid?SB.rpc(fn,args):Promise.resolve({data:null,error:{message:'not allowed'}}),
+ go:v=>{ if(v==='casita'||v==='bank'||v==='home'||v==='classes') Portal.go(v); },
+ sync:force=>ptCasitaSync(!!force)
 };
+/* 2026-12-14 · casita coins → kid bank. The casita game (Phase 1) writes its coin ledger on this device under ohh-kid-bank-ledger
+   (format portal_coin_ledger.v1). Earned rows (mission, mastery, Michi) go to portal_casita_sync, which checks family + flag,
+   20 coins a day, 80 a week and duplicate ids, and returns the server balance. The game owns the ledger key, so synced row ids
+   are kept per child under ohh-kid-bank-synced (the server ignores duplicates anyway). */
+const PT_LEDGER_KEY='ohh-kid-bank-ledger', PT_SYNCED_KEY='ohh-kid-bank-synced', PT_EARN=['casita_mission','casita_mastery','casita_michi'];
+let ptSyncP=null, ptSyncT=0;
+function ptRowId(r){ return (String(r.source_ref||r.id)+'@'+String(r.created_at||r.id||'')).replace(/[^A-Za-z0-9_.:@+-]/g,'_').slice(0,100); }
+function ptBankBroadcast(d){ try{ ptRoot().querySelectorAll('iframe').forEach(f=>{ try{ f.contentWindow.postMessage({ohh:'bank',balance:d.balance},location.origin); }catch(e){} }); }catch(e){} }
+function ptCasitaSync(force){
+ const k=ptKidNow(); if(!PT.on||!PT.kid||!k||!ptCasitaOn(k)) return Promise.resolve(null);
+ if(ptSyncP) return ptSyncP;
+ const kid=PT.kid;
+ ptSyncP=(async()=>{
+  let L=null; try{ L=JSON.parse(localStorage.getItem(PT_LEDGER_KEY)||'null'); }catch(e){}
+  let M={}; try{ M=JSON.parse(localStorage.getItem(PT_SYNCED_KEY)||'{}')||{}; }catch(e){ M={}; }
+  const done=new Set(Array.isArray(M[kid])?M[kid]:[]);
+  const rows=(L&&L.format==='portal_coin_ledger.v1'&&Array.isArray(L.rows)?L.rows:[])
+   .filter(r=>r&&typeof r.delta==='number'&&r.delta>0&&PT_EARN.includes(r.reason))
+   .map(r=>({id:ptRowId(r),coins:Math.round(r.delta),reason:r.reason,ts:String(r.created_at||'')})).filter(r=>!done.has(r.id));
+  if(!rows.length&&!force) return null;
+  let last=null, credited=0;
+  for(let i=0;i===0||i<rows.length;i+=50){
+   const r=await SB.rpc('portal_casita_sync',{p_child:kid,p_rows:rows.slice(i,i+50)});
+   if(r.error||!r.data||!r.data.ok) break;
+   last=r.data; (last.results||[]).forEach(x=>{ done.add(x.id); credited+=x.credited||0; });
+  }
+  if(last&&rows.length){ M[kid]=[...done].slice(-3000); try{ localStorage.setItem(PT_SYNCED_KEY,JSON.stringify(M)); }catch(e){} }
+  if(last){ PT.bank={kid,balance:last.balance,day:last.casita_day,week:last.casita_week}; if(credited>0&&PT.kid===kid) ptBankBroadcast(last); }
+  return last;
+ })().catch(()=>null).finally(()=>{ ptSyncP=null; });
+ return ptSyncP;
+}
+function ptSyncSoon(ms){ clearTimeout(ptSyncT); ptSyncT=setTimeout(()=>ptCasitaSync(false),ms||800); }
+window.addEventListener('storage',e=>{ if(e.key===PT_LEDGER_KEY) ptSyncSoon(1200); });
+setInterval(()=>{ if(PT.on&&PT.kid) ptCasitaSync(false); },20000);
 
 /* ===================== Family portal — staff side (Samantha & Ricardo) =====================
    Families page: portal status per family, invite a parent (no email is sent — you copy the invitation), switch access off/on,

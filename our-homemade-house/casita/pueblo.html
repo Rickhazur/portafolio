@@ -128,6 +128,7 @@ button,a{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.cloud{display:none}}
 /* inside the portal kid mode (2026-12-14): the portal gives the nav, so the town's own bar and preview tag hide */
 html.inapp .bar,html.inapp .preview{display:none!important}
+.pill.bump{animation:bump .7s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
 @media (max-aspect-ratio:1/1),(max-width:700px){html.inapp{--bb:8px}}
 </style>
 <link rel="icon" type="image/webp" href="pueblo-avatar.webp">
@@ -279,7 +280,11 @@ if(APP){
   if(nm){HELLO='¡Hola, '+nm+'! ¿A qué jugamos hoy?';document.querySelector('.bt span').textContent='¡Hola, '+nm+'!';btext.textContent=HELLO;document.querySelector('.avatar img').alt='Avatar de '+nm;}
   var nc=document.getElementById('ncoins');nc.textContent='…';
   var setCoins=function(n){nc.textContent=n;document.getElementById('pcoins').setAttribute('aria-label','Monedas en tu banco: '+n);};
-  try{APP.rpc('portal_casita_state',{p_child:APP.child()}).then(function(r){var d=r&&r.data;setCoins(d&&typeof d.balance==='number'?d.balance:0);},function(){setCoins(0);});}catch(e){setCoins(0);}
+  var getBal=function(){try{APP.rpc('portal_casita_state',{p_child:APP.child()}).then(function(r){var d=r&&r.data;setCoins(d&&typeof d.balance==='number'?d.balance:0);},function(){setCoins(0);});}catch(e){setCoins(0);}};
+  /* casita coins: the portal syncs the casita ledger to the bank first, then we read the server balance */
+  try{(APP.sync?APP.sync(true):Promise.resolve()).then(getBal,getBal);}catch(e){getBal();}
+  window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.ohh!=='bank'||typeof e.data.balance!=='number')return;var old=parseInt(nc.textContent,10)||0;setCoins(e.data.balance);
+    if(e.data.balance>old){ac();pop();var pc=document.getElementById('pcoins');pc.classList.remove('bump');void pc.offsetWidth;pc.classList.add('bump');bubble('¡Ganaste '+(e.data.balance-old)+' monedas! Están en tu banco.',true);}});
   var nx=null;try{nx=APP.next&&APP.next();}catch(e){}
   var nb=document.querySelector('#next b'),ns=document.querySelector('#next small'),nbtn=document.getElementById('next');
   if(nx&&nx.when){nb.textContent=nx.when+(nx.time?' '+nx.time:'');nbtn.setAttribute('aria-label','Próxima clase: '+nb.textContent+'. Toca para ver tus clases');}
