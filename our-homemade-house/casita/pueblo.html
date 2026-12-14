@@ -179,7 +179,7 @@ html.inapp .bar,html.inapp .preview{display:none!important}
 
 <nav class="hud bar" aria-label="Menú principal" lang="es">
  <button type="button" class="on" data-nav="inicio" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16 16 4l13 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 15v13h18V15L16 7Z" fill="#fff"/><rect x="13" y="19" width="6" height="9" rx="2" fill="#7A4FD0"/></svg>Inicio</button>
- <button type="button" data-nav="lecciones"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c5-2 9-1 13 2 4-3 8-4 13-2v18c-5-2-9-1-13 2-4-3-8-4-13-2Z" fill="#fff" stroke="#3E74C8" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 9v18" stroke="#3E74C8" stroke-width="2.4"/></svg>Lecciones<span class="soon">Pronto</span></button>
+ <button type="button" data-nav="lecciones" data-lib><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7c5-2 9-1 13 2 4-3 8-4 13-2v18c-5-2-9-1-13 2-4-3-8-4-13-2Z" fill="#fff" stroke="#3E74C8" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 9v18" stroke="#3E74C8" stroke-width="2.4"/></svg>Biblioteca<span class="soon">Pronto</span></button>
  <button type="button" data-nav="amigos"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="10" r="5" fill="#3E9B58"/><circle cx="22" cy="11" r="4.2" fill="#5DBB74"/><path d="M2 27c0-6 4-9 9-9s9 3 9 9Z" fill="#3E9B58"/><path d="M18 20c1-1 2-1.500 4-1.500 4 0 7 2.500 7 8.500h-9Z" fill="#5DBB74"/></svg>Amigos<span class="soon">Pronto</span></button>
  <button type="button" data-nav="mochila"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 9a6 6 0 0 1 12 0" fill="none" stroke="#C86A14" stroke-width="3"/><rect x="5" y="9" width="22" height="19" rx="7" fill="#F29A2E"/><rect x="10" y="17" width="12" height="8" rx="3" fill="#FFD08A"/></svg>Mochila<span class="soon">Pronto</span></button>
 </nav>
@@ -269,9 +269,11 @@ document.getElementById('nstars').textContent=stars;document.getElementById('nco
 document.getElementById('pstars').setAttribute('aria-label','Estrellas: '+stars);document.getElementById('pcoins').setAttribute('aria-label','Monedas: '+coins);
 var snd=document.getElementById('sound');
 snd.addEventListener('click',function(){SOUND=!SOUND;snd.setAttribute('aria-pressed',SOUND);document.getElementById('sico').innerHTML=SOUND?'&#128266;':'&#128263;';snd.setAttribute('aria-label',SOUND?'Sonido activado':'Sonido apagado');if(!SOUND&&window.speechSynthesis)speechSynthesis.cancel();else{ac();pop();}});
-var NAV={lecciones:'Lecciones',amigos:'Amigos',mochila:'La mochila'};
+var NAV={lecciones:'La biblioteca',amigos:'Amigos',mochila:'La mochila'};
+if(APP){var lb=document.querySelector('[data-lib] .soon');if(lb)lb.remove();}
 document.querySelector('.bar').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ac();pop();var k=b.dataset.nav;
   if(k==='inicio'){bubble(HELLO,true);var p=document.getElementById('pan');p.scrollTo({left:0,behavior:reduce?'auto':'smooth'});return;}
+  if(k==='lecciones'&&APP){boing();bubble('¡Vamos a la biblioteca!',false);say('La biblioteca');setTimeout(function(){APP.go('library');},650);return;}
   boing();bubble('¡'+NAV[k]+' llega pronto!',true);});
 document.getElementById('next').addEventListener('click',function(){ac();pop();if(APP){bubble('¡Vamos a tus clases!',false);setTimeout(function(){APP.go('classes');},500);return;}bubble('¡Pronto verás aquí tu próxima clase!',true);});
 /* ---------- in the portal: real name, bank coins and next class ---------- */
