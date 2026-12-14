@@ -312,7 +312,7 @@ function render(d,cs){DATA=d;CS=cs||CS;var w=d.week||{},bal=d.balance||0,name=(d
  /* history */
  var H=d.history||[];
  $('#hist').innerHTML=H.length?H.map(function(x){var l=LBL[x.reason]||['seed',x.reason,''],plus=x.delta>0,t=l[1];
-   if(x.reason==='purchase'&&x.note)t='Compré '+x.note;
+   if(x.reason==='purchase')t=String(x.source_ref||'').indexOf('casita:')===0?'Compré algo en Mi casita':(x.note?'Compré '+x.note:t);
    return '<li>'+ic(l[0])+'<div class="t">'+esc(t)+'<span class="en" lang="en">'+esc(l[2])+'</span></div><div style="text-align:right"><div class="amt'+(plus?'':' minus')+'"><span class="vh">'+(plus?'más':'menos')+' </span>'+(plus?'+':'−')+Math.abs(x.delta)+COIN+'</div><div class="d">'+md(x.created_at)+'</div></div></li>';}).join('')
   :'<li class="empty">Todavía no hay monedas. ¡Juega en Mi casita para ganar las primeras!<span class="en" lang="en">No coins yet. Play to earn your first ones!</span></li>';
  /* balance + coins dropping */

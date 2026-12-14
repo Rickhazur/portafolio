@@ -1051,14 +1051,14 @@ window.Portal=Portal;
 /* ---------- Casita pilot (kid bank + La casita), only for children with portal_features.casita = true ---------- */
 PI.wallet='<path d="M4 7.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 18z"/><path d="M4 7.5 15.5 4.5v3"/><circle cx="16" cy="13.5" r="1.2"/>';
 PI.casita='<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>';
-const PT_CASITA_V='20261214b';
+const PT_CASITA_V='20261214c';
 const PT_KID_NAV_CASITA=[['home','Home','home'],['classes','My classes','video'],['homework','Homework','hw'],['vocab','Vocabulary','book'],['bank','<span lang="es">Mi banco</span>','wallet'],['casita','<span lang="es">Mi casita</span>','casita'],['library','Library','lib'],['progress','My progress','prog']];
 const PT_KID_MBAR_CASITA=[['home','Home','home'],['bank','<span lang="es">Mi banco</span>','wallet'],['casita','<span lang="es">Mi casita</span>','casita'],['homework','Homework','hw'],['vocab','Vocabulary','book']];
 function ptCasitaOn(k){ return !!(k&&k.profile&&PT.feat&&PT.feat[k.profile.id]); }
 function ptKidFrame(page,title){ return `<div class="kframe" data-kframe="${page}"><iframe src="casita/${page}.html?v=${PT_CASITA_V}" title="${title}" lang="es" data-kframe="${page}"></iframe></div>`; }
 /* 2026-12-14: for flagged children the kid home is the game town (casita/pueblo.html) and Mi casita opens the new casita game (casita-v2-preview) */
 function ptKidTown(k){ return ptKidFrame('pueblo','Mi pueblo'); }
-function ptKidCasita(k){ return `<div class="kframe kgame" data-kframe="casita2"><div class="kbar" lang="es"><button type="button" data-kback onclick="Portal.go('home')">‹ Al pueblo</button><button type="button" class="alt" data-kbank onclick="Portal.go('bank')">Mi banco</button></div><iframe src="casita-v2-preview/index.html?v=${PT_CASITA_V}" title="Mi casita" lang="es" data-kframe="casita2" allow="autoplay"></iframe></div>`; }
+function ptKidCasita(k){ return `<div class="kframe kgame" data-kframe="casita2"><div class="kbar" lang="es"><button type="button" data-kback onclick="Portal.go('home')">‹ Al pueblo</button><button type="button" class="alt" data-kbank onclick="Portal.go('bank')">Mi banco</button></div><iframe src="casita-v2-preview/index.html?v=${PT_CASITA_V}&name=${encodeURIComponent(String(k&&k.name||'').trim().split(/\s+/)[0]||'')}" title="Mi casita" lang="es" data-kframe="casita2" allow="autoplay"></iframe></div>`; }
 function ptKidBank(k){ return ptKidFrame('bank','Mi banco'); }
 /* bridge for the same-origin casita pages: only the three kid RPCs; the server re-checks family + flag on every call */
 window.OHHCasita={
@@ -1074,9 +1074,9 @@ window.OHHCasita={
    (format portal_coin_ledger.v1). Earned rows (mission, mastery, Michi) go to portal_casita_sync, which checks family + flag,
    20 coins a day, 80 a week and duplicate ids, and returns the server balance. The game owns the ledger key, so synced row ids
    are kept per child under ohh-kid-bank-synced (the server ignores duplicates anyway). */
-const PT_LEDGER_KEY='ohh-kid-bank-ledger', PT_SYNCED_KEY='ohh-kid-bank-synced', PT_EARN=['casita_mission','casita_mastery','casita_michi'];
+const PT_LEDGER_KEY='ohh-kid-bank-ledger', PT_SYNCED_KEY='ohh-kid-bank-synced', PT_EARN=['casita_mission','casita_mastery','casita_michi'], PT_SPEND='casita_purchase';
 let ptSyncP=null, ptSyncT=0;
-function ptRowId(r){ return (String(r.source_ref||r.id)+'@'+String(r.created_at||r.id||'')).replace(/[^A-Za-z0-9_.:@+-]/g,'_').slice(0,100); }
+function ptRowId(r){ if(typeof r.id==='string'&&/^[A-Za-z0-9_.:@+-]{1,100}$/.test(r.id)) return r.id; return (String(r.source_ref||r.id)+'@'+String(r.created_at||r.id||'')).replace(/[^A-Za-z0-9_.:@+-]/g,'_').slice(0,100); }
 function ptBankBroadcast(d){ try{ ptRoot().querySelectorAll('iframe').forEach(f=>{ try{ f.contentWindow.postMessage({ohh:'bank',balance:d.balance},location.origin); }catch(e){} }); }catch(e){} }
 function ptCasitaSync(force){
  const k=ptKidNow(); if(!PT.on||!PT.kid||!k||!ptCasitaOn(k)) return Promise.resolve(null);
@@ -1087,14 +1087,15 @@ function ptCasitaSync(force){
   let M={}; try{ M=JSON.parse(localStorage.getItem(PT_SYNCED_KEY)||'{}')||{}; }catch(e){ M={}; }
   const done=new Set(Array.isArray(M[kid])?M[kid]:[]);
   const rows=(L&&L.format==='portal_coin_ledger.v1'&&Array.isArray(L.rows)?L.rows:[])
-   .filter(r=>r&&typeof r.delta==='number'&&r.delta>0&&PT_EARN.includes(r.reason))
-   .map(r=>({id:ptRowId(r),coins:Math.round(r.delta),reason:r.reason,ts:String(r.created_at||'')})).filter(r=>!done.has(r.id));
+   .filter(r=>r&&typeof r.delta==='number'&&((r.delta>0&&PT_EARN.includes(r.reason))||(r.delta<0&&r.reason===PT_SPEND)))
+   .map(r=>({id:ptRowId(r),seq:typeof r.seq==='number'?r.seq:undefined,coins:Math.round(r.delta),reason:r.reason,ts:String(r.created_at||'')}))
+   .filter(r=>!done.has(r.id)).sort((a,b)=>(a.seq==null?1e15:a.seq)-(b.seq==null?1e15:b.seq)||(a.ts<b.ts?-1:a.ts>b.ts?1:0));
   if(!rows.length&&!force) return null;
   let last=null, credited=0;
   for(let i=0;i===0||i<rows.length;i+=50){
    const r=await SB.rpc('portal_casita_sync',{p_child:kid,p_rows:rows.slice(i,i+50)});
    if(r.error||!r.data||!r.data.ok) break;
-   last=r.data; (last.results||[]).forEach(x=>{ done.add(x.id); credited+=x.credited||0; });
+   last=r.data; (last.results||[]).forEach(x=>{ done.add(x.id); credited+=(x.credited||0)+(x.debited||0); });
   }
   if(last&&rows.length){ M[kid]=[...done].slice(-3000); try{ localStorage.setItem(PT_SYNCED_KEY,JSON.stringify(M)); }catch(e){} }
   if(last){ PT.bank={kid,balance:last.balance,day:last.casita_day,week:last.casita_week}; if(credited>0&&PT.kid===kid) ptBankBroadcast(last); }
