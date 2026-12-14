@@ -1136,7 +1136,9 @@ window.OHHCasita={
 const PT_LEDGER_KEY='ohh-kid-bank-ledger', PT_SYNCED_KEY='ohh-kid-bank-synced', PT_EARN=['casita_mission','casita_mastery','casita_michi'], PT_SPEND='casita_purchase';
 let ptSyncP=null, ptSyncT=0;
 function ptRowId(r){ if(typeof r.id==='string'&&/^[A-Za-z0-9_.:@+-]{1,100}$/.test(r.id)) return r.id; return (String(r.source_ref||r.id)+'@'+String(r.created_at||r.id||'')).replace(/[^A-Za-z0-9_.:@+-]/g,'_').slice(0,100); }
-function ptBankBroadcast(d){ try{ ptRoot().querySelectorAll('iframe').forEach(f=>{ try{ f.contentWindow.postMessage({ohh:'bank',balance:d.balance},location.origin); }catch(e){} }); }catch(e){} }
+/* 2026-12-14 v2.6: the casita game shows the server balance: every iframe gets {type:'ohh-bank-balance',balance,synced_seq} after each sync
+   (synced_seq = last ledger seq the server has seen). {ohh:'bank'} (bank page reload) stays as before, only when coins were credited. */
+function ptBankBroadcast(d,legacy){ try{ ptRoot().querySelectorAll('iframe').forEach(f=>{ try{ if(legacy!==false) f.contentWindow.postMessage({ohh:'bank',balance:d.balance},location.origin); f.contentWindow.postMessage({type:'ohh-bank-balance',balance:d.balance,synced_seq:(typeof d.synced_seq==='number'?d.synced_seq:null)},location.origin); }catch(e){} }); }catch(e){} }
 function ptCasitaSync(force){
  const k=ptKidNow(); if(!PT.on||!PT.kid||!k||!ptCasitaOn(k)) return Promise.resolve(null);
  if(ptSyncP) return ptSyncP;
@@ -1150,20 +1152,26 @@ function ptCasitaSync(force){
    .map(r=>({id:ptRowId(r),seq:typeof r.seq==='number'?r.seq:undefined,coins:Math.round(r.delta),reason:r.reason,ts:String(r.created_at||'')}))
    .filter(r=>!done.has(r.id)).sort((a,b)=>(a.seq==null?1e15:a.seq)-(b.seq==null?1e15:b.seq)||(a.ts<b.ts?-1:a.ts>b.ts?1:0));
   if(!rows.length&&!force) return null;
-  let last=null, credited=0;
+  let last=null, credited=0, okSeq=0, allOk=true;
   for(let i=0;i===0||i<rows.length;i+=50){
    const r=await SB.rpc('portal_casita_sync',{p_child:kid,p_rows:rows.slice(i,i+50)});
-   if(r.error||!r.data||!r.data.ok) break;
+   if(r.error||!r.data||!r.data.ok){ allOk=false; break; }
+   rows.slice(i,i+50).forEach(x=>{ if(typeof x.seq==='number'&&x.seq>okSeq) okSeq=x.seq; });
    last=r.data; (last.results||[]).forEach(x=>{ done.add(x.id); credited+=(x.credited||0)+(x.debited||0); });
   }
   if(last&&rows.length){ M[kid]=[...done].slice(-3000); try{ localStorage.setItem(PT_SYNCED_KEY,JSON.stringify(M)); }catch(e){} }
-  if(last){ PT.bank={kid,balance:last.balance,day:last.casita_day,week:last.casita_week}; if(credited>0&&PT.kid===kid) ptBankBroadcast(last); }
+  if(last){ const seq=allOk&&L&&Array.isArray(L.rows)?L.rows.reduce((m,x)=>x&&typeof x.seq==='number'&&x.seq>m?x.seq:m,okSeq):okSeq;
+   PT.bank={kid,balance:last.balance,day:last.casita_day,week:last.casita_week,seq}; if(PT.kid===kid) ptBankBroadcast({balance:last.balance,synced_seq:seq},credited>0); }
   return last;
  })().catch(()=>null).finally(()=>{ ptSyncP=null; });
  return ptSyncP;
 }
 function ptSyncSoon(ms){ clearTimeout(ptSyncT); ptSyncT=setTimeout(()=>ptCasitaSync(false),ms||800); }
 window.addEventListener('storage',e=>{ if(e.key===PT_LEDGER_KEY) ptSyncSoon(1200); });
+/* the casita game asks for the balance when it loads and says when its ledger changed */
+window.addEventListener('message',e=>{ const d=e.data; if(e.origin!==location.origin||!d||typeof d!=='object') return;
+ if(d.type==='ohh-bank-request'){ if(PT.bank&&PT.bank.kid===PT.kid&&typeof PT.bank.balance==='number') ptBankBroadcast({balance:PT.bank.balance,synced_seq:PT.bank.seq},false); ptCasitaSync(true); }
+ else if(d.type==='ohh-ledger-changed') ptSyncSoon(700); });
 setInterval(()=>{ if(PT.on&&PT.kid) ptCasitaSync(false); },20000);
 
 /* ===================== Family portal — staff side (Samantha & Ricardo) =====================
