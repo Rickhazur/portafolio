@@ -1628,7 +1628,9 @@ function actualDesc(it){var rs=relsOf(it),e=cap(noun(it.t))+' '+esta(it.t)+' ';i
 function besideSpot(it,h,px,py){var A=tilesOf(h),cand=[],room=S.room,ex={};
   if(one(h)&&h.p&&h.p.k==='f'){if(spHas(room,'fr'))ex[(h.p.c+1)+','+(h.p.r+1)]=1;if(spHas(room,'bh'))ex[(h.p.c-1)+','+(h.p.r-1)]=1;}
   for(var c=0;c<N;c++)for(var r=0;r<N;r++){if(ex[c+','+r])continue;var d=99;A.forEach(function(a){d=Math.min(d,Math.max(Math.abs(c-a[0]),Math.abs(r-a[1])));});if(d===1&&fits(room,it.t,c,r,it.id))cand.push([c,r]);}
-  if(px!=null){cand.sort(function(a,b){var qa=tileXY(a[0],a[1]),qb=tileXY(b[0],b[1]);return Math.hypot(qa[0]-px,qa[1]-py)-Math.hypot(qb[0]-px,qb[1]-py);});}else cand.sort(function(a,b){return (b[0]+b[1])-(a[0]+a[1]);});return cand[0]||null;}
+  if(px!=null){cand.sort(function(a,b){var qa=tileXY(a[0],a[1]),qb=tileXY(b[0],b[1]);return Math.hypot(qa[0]-px,qa[1]-py)-Math.hypot(qb[0]-px,qb[1]-py);});}else{var spc=specialTiles(room,it);cand.sort(function(a,b){return (spc[a[0]+','+a[1]]?1:0)-(spc[b[0]+','+b[1]]?1:0)||(b[0]+b[1])-(a[0]+a[1]);});}return cand[0]||null;}
+/* tiles that are the only spot for delante/detrás/entre: "al lado" uses them last */
+function specialTiles(room,it){var o={};if(!SPIRAL[room])return o;refsIn(room).forEach(function(h){if(!one(h)||h.p.k!=='f')return;if(spHas(room,'fr'))o[(h.p.c+1)+','+(h.p.r+1)]=1;if(spHas(room,'bh'))o[(h.p.c-1)+','+(h.p.r-1)]=1;});if(spHas(room,'bt'))for(var c=0;c<N;c++)for(var r=0;r<N;r++)if(btPairs(room,c,r).length)o[c+','+r]=1;return o;}
 function relAvail(h,it){var T=TYPES[h.t],o=[],x=it||{t:'pelota',id:'x'},room=S.room;if(T.top&&freeSlot(h,'on',x.id)>=0)o.push('on');if(T.un&&freeSlot(h,'un',x.id)>=0)o.push('un');
   if(T.inn&&spHas(room,'in')&&freeSlot(h,'in',x.id)>=0)o.push('in');if(besideSpot(x,h))o.push('by');
   if(spHas(room,'fr')&&diagSpot(x,h,'fr'))o.push('fr');if(spHas(room,'bh')&&diagSpot(x,h,'bh'))o.push('bh');return o;}
