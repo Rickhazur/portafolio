@@ -526,6 +526,44 @@ function roomBG(room,night,curt){
   return s;
 }
 
+/* ===== Casita v2.4 · illustrated art (soft 3D raster sprites over the same isometric geometry) =====
+ To add an object: put img/<id>.webp (transparent, cropped) in site/img and add a line to SPR:
+   id:[bx,by,bw,bh, iw,ih, opts]  bx..bh = box (scene units, anchor at 0,0 = footprint centre on the floor) the art must fit; iw,ih = image pixels.
+   opts: {k:scale, dy:shift, split:true for furniture that keeps things under it, flat:true for rugs}.
+ To add a room: put img/sala_<id>.webp (660x660 scene units at x=170,y=-45, floor diamond 200,400 / 500,250 / 800,400 / 500,550) in ROOMART. */
+var IMGV='v24';
+var SPR={"cama":[-75,-107.5,150,145,420,400],"mesa":[-48,-76,96,97.3,407,420],"silla":[-25,-78.5,50,90,240,420],"lampara":[-26,-128,52,137,154,420],"sofa":[-70,-91,140,126,420,394],"alfombra":[-85,-42.5,170,85,420,235],"estufa":[-45,-86.5,90,109,336,420],"refri":[-43,-171.5,86,193,190,420],"arbol":[-66,-192,132,192,302,420],"repisa":[-37,-87.6,80.3,50.1,420,308],"banco":[-34.5,-77.8,70,93.1,316,420],"maceta":[-20,-66,41,74,246,420],"cojin":[-18.4,-32,36.8,28,200,124],"libro":[-14,-17,28,25,200,136],"pelota":[-15,-30,30,30,200,200],"osito":[-15,-42.5,30,44.5,160,200],"tazon":[-18,-17,36,20,200,148],"plato":[-17,-11,34,16,200,114],"taza":[-9,-43,25.1,47.5,200,192],"flor":[-13,-63.5,26,67.5,111,200],"regadera":[-16,-40.7,56.7,42.7,200,184],"pastel":[-18,-46,36,55,141,200],"regalo":[-17,-38,34,46.5,169,200],"manzana":[-14.6,-31,29.1,31,175,200],"platano":[-21.8,-25.5,40.3,22.2,200,145],"fresa":[-10.5,-30,21,30,154,200],"sandia":[-20,-24.5,40,22.5,200,117],"uvas":[-14,-38,28,37,146,200],"pera":[-12.1,-36,24.2,36,135,200],"pez":[-21,-46,42,49,162,114],"pajaro":[-16,-57,35,57,146,200],"mariposa":[-19.7,-43.2,39.4,21.8,200,151],"tortuga":[-18,-24,41,26,200,142],"conejo":[-16,-55,32,55,138,200],"rana":[-18,-27,36,29,200,167]};
+var SPR_OPT={cama:{k:1.05},sofa:{k:1.05},alfombra:{flat:1,k:1.02},mesa:{split:1},silla:{split:1},banco:{split:1},arbol:{split:1,k:1.08},refri:{k:1},lampara:{k:1.02},
+ cojin:{k:1.25},libro:{k:1.2},pelota:{k:1.1},osito:{k:1.15},tazon:{k:1.2},plato:{k:1.2},taza:{k:1.0},flor:{k:1.05},regadera:{k:1.0},pastel:{k:1.1},regalo:{k:1.1},
+ manzana:{k:1.1},platano:{k:1.15},fresa:{k:1.15},sandia:{k:1.15},uvas:{k:1.1},pera:{k:1.1},pez:{k:1.15},pajaro:{k:1.1},mariposa:{k:1.2},tortuga:{k:1.2},conejo:{k:1.1},rana:{k:1.2}};
+var ROOMART={cuarto:{img:'sala_cuarto',win:[70,120,-205,105]},cocina:{img:'sala_cocina',win:[150,110,-205,100]},jardin:{img:'sala_jardin',sky:1,box:[100,-120,800,760]}};
+function sprRect(t){var c=SPR[t],o=SPR_OPT[t]||{},k=o.k||1,big=TYPES[t]&&TYPES[t].k!=='small';
+  var s=big?Math.min(c[2]/c[4],c[3]/c[5]):Math.sqrt((c[2]*c[3])/(c[4]*c[5]));s*=k;
+  var w=c[4]*s,h=c[5]*s,cx=c[0]+c[2]/2,x=cx-w/2,y=o.flat?(c[1]+c[3]/2-h/2):(c[1]+c[3]-h)+(o.dy||0);return [x,y,w,h];}
+function sprImg(t,extra){var r=sprRect(t);return '<image href="img/'+t+'.webp?'+IMGV+'" x="'+r[0].toFixed(1)+'" y="'+r[1].toFixed(1)+'" width="'+r[2].toFixed(1)+'" height="'+r[3].toFixed(1)+'" preserveAspectRatio="none"'+(extra||'')+'/>';}
+(function(){var SH={cama:[80,30],mesa:[46,22],silla:[26,12],lampara:[22,10],sofa:[80,30],estufa:[44,20],refri:[42,20],arbol:[58,26],repisa:[30,12],banco:[40,18],maceta:[22,10]};
+  Object.keys(SPR).forEach(function(t){var old=ART[t],o=SPR_OPT[t]||{};
+    ART[t]=function(room,st){var big=TYPES[t]&&TYPES[t].k!=='small',sh=SH[t];
+      var base=(o.flat?'':(sh?shadow(sh[0],sh[1],0,3):shadow(Math.max(10,SPR[t][2]*.42),Math.max(4,SPR[t][2]*.18),0,1)))+sprImg(t);
+      if(t==='lampara'&&st&&st.on)base+='<circle cx="0" cy="-96" r="70" fill="url(#glow)" class="glowpulse"/>';
+      return o.split?{back:base,front:''}:base;};});})();
+function catSVG(mood){var img=(mood==='happy'||mood==='eat')?'michi_feliz':'michi';
+  return '<g class="cat '+(mood||'')+'"><ellipse cx="0" cy="2" rx="30" ry="9" fill="url(#shd)"/><g class="head"><image href="img/'+img+'.webp?'+IMGV+'" x="-38" y="-88" width="76" height="92" preserveAspectRatio="none"/></g></g>';}
+function windowSVG(x,w,y,h,night,curtOpen){
+  var s='<g class="win"><image href="img/ventana_'+(night?'noche':'dia')+'.webp?'+IMGV+'" x="'+(x-10)+'" y="'+(y-10)+'" width="'+(w+20)+'" height="'+(h+24)+'" preserveAspectRatio="none"/>';
+  var cw=curtOpen?18:w/2+8,ch=h+34,xc=x+w/2;
+  s+='<g class="curtain" data-act="curtain" role="button" aria-label="Las cortinas"><rect x="'+(x-20)+'" y="'+(y-19)+'" width="'+(w+40)+'" height="7" rx="3.5" fill="#7A5236"/><circle cx="'+(x-20)+'" cy="'+(y-15.5)+'" r="5" fill="#C99A1E"/><circle cx="'+(x+w+20)+'" cy="'+(y-15.5)+'" r="5" fill="#C99A1E"/>';
+  s+='<g class="cl"><image href="img/cortina.webp?'+IMGV+'" x="'+(x-16)+'" y="'+(y-14)+'" width="'+cw+'" height="'+ch+'" preserveAspectRatio="none"/></g>';
+  s+='<g class="cr"><image href="img/cortina.webp?'+IMGV+'" transform="translate('+(2*xc)+',0) scale(-1,1)" x="'+(x-16)+'" y="'+(y-14)+'" width="'+cw+'" height="'+ch+'" preserveAspectRatio="none"/></g></g>';
+  return s+'</g>';}
+function roomBG(room,night,curt){var R=ROOMART[room],s='';
+  if(R.sky)s+='<rect x="100" y="-120" width="800" height="760" fill="url(#'+(night?'gskyN':'gskyD')+')"/>';
+  var bx=R.box||[170,-45,660,660];s+='<image class="roomart" href="img/'+R.img+'.webp?'+IMGV+'" x="'+bx[0]+'" y="'+bx[1]+'" width="'+bx[2]+'" height="'+bx[3]+'" preserveAspectRatio="none"'+(night?' style="filter:brightness(.72) saturate(.85)"':'')+'/>';
+  if(R.win)s+='<g transform="'+WALLR+'">'+windowSVG(R.win[0],R.win[1],R.win[2],R.win[3],night,curt)+'</g>';
+  if(R.sky&&night){s+='<rect x="100" y="-120" width="800" height="330" fill="#0E1838" opacity=".55"/><circle cx="700" cy="20" r="22" fill="#FFF3C4"/><circle cx="710" cy="13" r="20" fill="#24345E"/>';for(var j=0;j<14;j++)s+='<circle class="twinkle" style="animation-delay:'+(j*.3)+'s" cx="'+(220+(j*97)%560)+'" cy="'+(-20+(j*53)%160)+'" r="1.8" fill="#fff"/>';
+    for(var ff=0;ff<8;ff++)s+='<circle class="firefly" style="animation-delay:'+(ff*.5)+'s" cx="'+(260+ff*65)+'" cy="'+(300+(ff%3)*50)+'" r="3" fill="#FFF3A0"/>';}
+  return s;}
+
 /* ===== Casita v2.1 · game ===== */
 var TYPES={
  cama:{es:'la cama',k:'furn',fp:[2,1],top:[[-.45,0],[.35,0]],tz:34,set:'muebles'},
@@ -676,7 +714,6 @@ var SFX={pop:function(){tone(620,.12,'sine',.25,0,240);tone(900,.06,'triangle',.
 /* voice: placeholder browser es-MX voice until licensed recordings */
 var VOICE=null;
 function pickVoice(){var sy=window.speechSynthesis;if(!sy)return null;var vs=sy.getVoices();VOICE=vs.find(function(v){return /es[-_]MX/i.test(v.lang);})||vs.find(function(v){return /es[-_](US|419|CO|AR)/i.test(v.lang);})||vs.find(function(v){return /^es/i.test(v.lang);})||null;return VOICE;}
-function say(text){return new Promise(function(res){var sy=window.speechSynthesis;if(!S.sound||!sy||!(VOICE||pickVoice())){res();return;}try{sy.cancel();var u=new SpeechSynthesisUtterance(text);u.lang='es-MX';u.voice=VOICE;u.rate=.9;u.pitch=1.15;var done=false,fin=function(){if(!done){done=true;res();}};u.onend=fin;u.onerror=fin;setTimeout(fin,1500+text.length*90);sy.speak(u);}catch(e){res();}});}
 /* ---------- DOM ---------- */
 function $(s){return document.querySelector(s);}
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
@@ -697,7 +734,7 @@ function fxAdd(s,ms){var g=document.createElementNS('http://www.w3.org/2000/svg'
 var bubbleState={es:'',en:''};
 /* audio first: the written bubble appears only after the voice ends; the phrase never goes to aria-live */
 function petSay(text,en,opts){opts=opts||{};var my={es:text,en:en||''};bubbleState=my;$('#live').textContent='';var b=$('#bubble');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');var bt=$('#btext');bt.textContent='';bt.classList.add('wait');$('#ben').textContent='';$('#ben').hidden=true;$('#bhint').hidden=!(en&&S.prof.en);$('#qopts').innerHTML='';$('#qopts').hidden=true;
-  var p=opts.silent?Promise.resolve():say(text);return p.then(function(){if(bubbleState===my){bt.textContent=text;bt.classList.remove('wait');live(text);}});}
+  var p=opts.silent?Promise.resolve():say(text,{kind:"pet"});return p.then(function(){if(bubbleState===my){bt.textContent=text;bt.classList.remove('wait');live(text);}});}
 /* ---------- render ---------- */
 var HITMIN=48;
 function hitRect(it){var T=TYPES[it.t],sc=svg&&svg.getScreenCTM()?svg.getScreenCTM().a:1,u=Math.max(HITMIN/sc,40);if(T.k==='small'){return '<rect class="hit" x="'+(-u/2)+'" y="'+(-u+6)+'" width="'+u+'" height="'+u+'" fill="transparent"/>';}return '';}
@@ -755,6 +792,49 @@ function renderPlace(){var p=$('#place');if(!sel){p.hidden=true;p.innerHTML='';r
   h+='</div><div class="pfoot">'+(it.p&&TYPES[it.t].k==='small'?'<button class="btn ghost sm" type="button" data-act="store" lang="es">Guardar</button>':'')+'<button class="btn ghost sm" type="button" data-act="cancel" aria-label="Cerrar">&#10005;</button></div>';
   var was=p.hidden;p.innerHTML=h;p.hidden=false;p._opts=opts;if(was)guard();}
 
+/* ===== Casita v2.4 · speech queue (fixes cut-off speech) =====
+ Causes fixed: (1) every say() called speechSynthesis.cancel(), so a new line cut the one playing;
+ (2) the fallback timer started before the voice started and resolved early, so the next line cancelled the live one;
+ (3) utterances were not referenced and could be garbage-collected (Chrome then never fires onend);
+ (4) Chrome stops long utterances after ~15 s; (5) speak() right after cancel() is sometimes dropped. */
+var SQ=[],SCUR=null,SREF=[],SKA=null,SPEECH_LOG=[];
+var IS_ANDROID=/Android/i.test(navigator.userAgent||'');
+function sChunks(t){var parts=String(t).match(/[^.!?…]+[.!?…]*[»"”]?\s*/g)||[String(t)],out=[],cur='';
+  parts.forEach(function(p){if((cur+p).length>160&&cur){out.push(cur.trim());cur=p;}else cur+=p;});if(cur.trim())out.push(cur.trim());
+  var res=[];out.forEach(function(c){while(c.length>200){var k=c.lastIndexOf(',',190);if(k<60)k=c.lastIndexOf(' ',190);if(k<60)k=190;res.push(c.slice(0,k+1).trim());c=c.slice(k+1).trim();}if(c)res.push(c);});return res;}
+function sEst(t){return 1800+t.length*95;}
+function sResolve(job){if(job&&!job.done){job.done=true;SPEECH_LOG.push({text:job.text,ev:job.cancelled?'cut':'end',t:Date.now()});try{job.res();}catch(e){}}}
+function sKeepAlive(on){var sy=window.speechSynthesis;if(SKA){clearInterval(SKA);SKA=null;}if(!on||!sy)return;
+  SKA=setInterval(function(){if(!SCUR){sKeepAlive(false);return;}if(sy.paused)sy.resume();else if(!IS_ANDROID&&sy.speaking){sy.pause();sy.resume();}},9000);}
+function sClear(){while(SQ.length){var j=SQ.shift();j.cancelled=true;sResolve(j);}}
+function sStop(){var sy=window.speechSynthesis;sClear();if(SCUR){var c=SCUR;SCUR=null;c.cancelled=true;clearTimeout(c.t1);clearTimeout(c.t2);sResolve(c);}if(sy)try{sy.cancel();}catch(e){}sKeepAlive(false);}
+function sPart(job){var sy=window.speechSynthesis;if(job.cancelled||SCUR!==job)return;
+  if(job.i>=job.parts.length){SCUR=null;clearTimeout(job.t1);clearTimeout(job.t2);sResolve(job);setTimeout(sPump,60);return;}
+  var txt=job.parts[job.i],u,fin=false,started=false,t0=Date.now();
+  function next(){if(fin)return;fin=true;clearTimeout(job.t1);clearTimeout(job.t2);var k=SREF.indexOf(u);if(k>=0)SREF.splice(k,1);if(job.cancelled||SCUR!==job)return;job.i++;sPart(job);}
+  function watch(){if(fin)return;if(sy.speaking&&Date.now()-t0<sEst(txt)*2+6000){if(sy.paused)sy.resume();job.t2=setTimeout(watch,400);}else next();}
+  try{u=new SpeechSynthesisUtterance(txt);u.lang='es-MX';u.voice=VOICE;u.rate=.9;u.pitch=1.15;}catch(e){next();return;}
+  SREF.push(u);job.u=u;
+  u.onstart=function(){started=true;clearTimeout(job.t1);clearTimeout(job.t2);job.t2=setTimeout(watch,sEst(txt));};
+  u.onend=next;
+  u.onerror=function(e){if(job.cancelled)return;next();};
+  job.t1=setTimeout(function(){if(fin||started)return;if(sy.speaking||sy.pending){started=true;job.t2=setTimeout(watch,sEst(txt));}else next();},3500);
+  try{if(sy.paused)sy.resume();sy.speak(u);}catch(e){next();}}
+function sPump(){var sy=window.speechSynthesis;if(SCUR||!SQ.length)return;var job=SQ.shift();if(job.cancelled){sPump();return;}
+  if(!S.sound||!sy){sResolve(job);sPump();return;}
+  SCUR=job;job.parts=sChunks(job.text);job.i=0;SPEECH_LOG.push({text:job.text,ev:'start',t:Date.now()});sKeepAlive(true);
+  var wait=Date.now()-(window.__sLastCancel||0)<120?120:0;setTimeout(function(){sPart(job);},wait);}
+/* say(text,{replay:true}) = the child deliberately asked to hear it: stop and play now.
+   Otherwise the line waits its turn; a newer bubble line replaces older ones still waiting (never the one playing),
+   and a newer object name replaces an older waiting name, so taps never pile up. */
+function say(text,opts){opts=opts||{};return new Promise(function(res){var sy=window.speechSynthesis;
+  if(!S.sound||!sy||!(VOICE||pickVoice())||(window.SpeechSynthesisVoice&&!(VOICE instanceof SpeechSynthesisVoice))){res();return;}
+  var job={text:String(text),res:res,kind:opts.kind||'line'};
+  if(opts.replay){sClear();if(SCUR){var c=SCUR;SCUR=null;c.cancelled=true;clearTimeout(c.t1);clearTimeout(c.t2);sResolve(c);try{sy.cancel();}catch(e){}window.__sLastCancel=Date.now();}}
+  else{if(SCUR&&SCUR.text===job.text&&!SQ.length){var cur=SCUR,r0=cur.res;cur.res=function(){r0();res();};return;}
+    for(var i=SQ.length-1;i>=0;i--){var q=SQ[i];if(q.text===job.text||(job.kind==='pet'&&q.kind==='pet')||(job.kind==='name'&&q.kind==='name')){SQ.splice(i,1);q.cancelled=true;sResolve(q);}}}
+  SQ.push(job);sPump();});}
+
 
 /* ---------- actions ---------- */
 function setPlace(it,dest){if(dest.k==='f'){if(!fits(S.room,it.t,dest.c,dest.r,it.id))return false;it.p={room:S.room,k:'f',c:dest.c,r:dest.r};}else{var h=byId(dest.h),s=(it.p&&it.p.h===h.id&&it.p.k===dest.k)?it.p.s:freeSlot(h,dest.k,it.id);if(s<0)return false;it.p={room:S.room,k:dest.k,h:h.id,s:s};}return true;}
@@ -769,7 +849,7 @@ function place(it,dest){
     if(ok){s.done=true;if(s.tries===1)srsUpdate(s.r,s.h,first,s);setTimeout(SFX.sparkle,120);sparkle(q[0],q[1]-20);save();render();var nx=st.M.steps.filter(function(x){return !x.done;})[0];
       if(nx){petAnim('jump',700,'happy');petSay('¡Sí! '+cap(stepES(nx))+'.');}else closeMission(st.M);}
     else{if(s.tries===1)srsUpdate(s.r,s.h,false,s);save();render();SFX.err();var w=$('#objs').querySelector('[data-id="'+it.id+'"] .bob');if(w)w.classList.add('shake');petAnim('tilt',900);petSay('Mmm, no. '+actualDesc(it)+' Escucha: '+stepES(s)+'.');}
-  }else{logEv({ev:'decor',item:it.t});save();render();setTimeout(SFX.sparkle,120);sparkle(q[0],q[1]-20);say(cap(noun(it.t)));}
+  }else{logEv({ev:'decor',item:it.t});save();render();setTimeout(SFX.sparkle,120);sparkle(q[0],q[1]-20);say(cap(noun(it.t)),{kind:"name"});}
   var tk=token;setTimeout(function(){if(tk===token&&lastDrop===it.id)lastDrop=null;},700);
   return true;}
 function store(it){if(locked(it)){SFX.err();return;}riders(it.id).forEach(function(x){x.p=null;});it.p=null;sel=null;SFX.pick();save();render();}
@@ -823,7 +903,7 @@ function petResult(correct,it){var tk=token,q=ask.q;ask.tries++;logEv({ev:'pet_a
   else{SFX.err();petAnim('tilt',800);var pr;if(it){var w=$('#objs').querySelector('[data-id="'+it.id+'"] .bob');if(w)w.classList.add('shake');pr=petSay(demo(it.t)+'. '+qText(q),qEn(q));}else pr=petSay('Mmm, no. '+qText(q),qEn(q));
     if(q.type==='where'){ask.pick=null;var aq=ask;pr.then(function(){if(ask===aq){drawQopts();focusAnswer();}});}else focusAnswer();}}
 function answerItem(it){if(!ask)return;if(ask.q.type!=='what'){SFX.err();petSay(qText(ask.q)).then(function(){if(ask&&ask.q.type==='where'){drawQopts();focusAnswer();}});return;}petResult(it.id===ask.q.oid,it);}
-function answerOpt(i){if(!ask||ask.q.type!=='where')return;ask.pick=i;say(phrase(ask.opts[i],ask.q));drawQopts();var b=$('#qopts [data-qopt="'+i+'"]');if(b)b.focus();}
+function answerOpt(i){if(!ask||ask.q.type!=='where')return;ask.pick=i;say(phrase(ask.opts[i],ask.q),{replay:true});drawQopts();var b=$('#qopts [data-qopt="'+i+'"]');if(b)b.focus();}
 function answerOk(){if(!ask||ask.q.type!=='where'||ask.pick==null)return;var o=ask.opts[ask.pick];petResult(o.r===ask.q.r&&o.h===ask.q.h,null);}
 /* ghost-tap guard: a control that just appeared ignores pointer clicks for 500 ms unless the gesture started on it */
 var guardT=0,downEl=null;function guard(){guardT=Date.now()+500;}
@@ -856,9 +936,9 @@ function endDrag(e){if(!drag)return;var d=drag;drag=null;document.body.classList
   if(!d.moved){if(d.fromTray)tapItem(d.it,true);else tapScene(e,d.it);return;}
   if(d.dest&&d.dest.ok){if(!place(d.it,d.dest)){SFX.err();render();}}else{if(d.dest){SFX.err();petSay('Ahí no cabe. Prueba otro lugar.');}render();}}
 function tapItem(it,fromTray){if(busy)return;SFX.click();
-  if(fromTray){if(ask){petSay(qText(ask.q));return;}sel=sel===it.id?null:it.id;say(cap(noun(it.t)));render();return;}
+  if(fromTray){if(ask){petSay(qText(ask.q));return;}sel=sel===it.id?null:it.id;say(cap(noun(it.t)),{kind:"name"});render();return;}
   if(ask){answerItem(it);return;}
-  var q=anchorOf(it);say(cap(noun(it.t)));sparkle(q[0],q[1]-30);
+  var q=anchorOf(it);say(cap(noun(it.t)),{kind:"name"});sparkle(q[0],q[1]-30);
   if(it.t==='lampara'){S.lamp[it.id]=!S.lamp[it.id];save();}
   if(it.t==='tazon'){var tk=token;petNear(it);setTimeout(function(){if(tk!==token)return;SFX.munch();petAnim('eat',1400,'eat');petSay('¡Mmm, qué rico!');},800);}
   sel=(TYPES[it.t].k==='small'&&!locked(it))?(sel===it.id?null:it.id):null;render();}
@@ -935,9 +1015,9 @@ function init(){load();svg=$('#scene');if(window.speechSynthesis){pickVoice();wi
     if(t.dataset.room){goRoom(t.dataset.room);return;}if(t.dataset.open){goRoom(t.dataset.open);return;}
     if(t.dataset.opt!=null){var o=$('#place')._opts[+t.dataset.opt],it=byId(sel);if(o&&it){place(it,o);setTimeout(function(){var f=$('#trayitems .tcard')||$('#mcard button');if(f)f.focus();},60);}return;}
     if(t.dataset.qopt!=null){answerOpt(+t.dataset.qopt);return;}
-    if(t.dataset.step!=null){var M=curMission();if(M)say(stepES(M.steps[+t.dataset.step]));return;}
-    if(t.dataset.buy){buy(t.dataset.buy);return;}if(t.dataset.say){say(cap(noun(t.dataset.say)));SFX.click();return;}
-    if(t.dataset.sayrel){say(cap(REL[t.dataset.sayrel]));return;}
+    if(t.dataset.step!=null){var M=curMission();if(M)say(stepES(M.steps[+t.dataset.step]),{replay:true});return;}
+    if(t.dataset.buy){buy(t.dataset.buy);return;}if(t.dataset.say){say(cap(noun(t.dataset.say)),{replay:true});SFX.click();return;}
+    if(t.dataset.sayrel){say(cap(REL[t.dataset.sayrel]),{replay:true});return;}
     if(t.dataset.shoptab){shopTab=t.dataset.shoptab;$('#shopmsg').textContent='';renderShop();return;}
     if(t.dataset.albumtab){albumTab=t.dataset.albumtab;renderAlbum();return;}
     if(t.dataset.close!=null){closeModal(t.closest('.modal'));return;}
@@ -945,7 +1025,7 @@ function init(){load();svg=$('#scene');if(window.speechSynthesis){pickVoice();wi
     if(a==='start')start();
     else if(a==='mplay'){var M2=curMission();if(M2)petSay(missionText(M2),missionEn(M2));}
     else if(a==='mhint'){var M3=curMission();if(M3){M3.hint=true;save();var n=$('#men');n.hidden=!n.hidden;t.setAttribute('aria-expanded',!n.hidden);}}
-    else if(a==='bplay'){say(bubbleState.es);}
+    else if(a==="bplay"){say(bubbleState.es,{replay:true});}
     else if(a==='bhint'){var e2=$('#ben');e2.textContent=bubbleState.en;e2.hidden=!e2.hidden;if(ask)ask.hint=true;var M4=curMission();if(M4&&bubbleState.es===missionText(M4)){M4.hint=true;save();}}
     else if(a==='play'||a==='bplay2'){$('#bplay2').hidden=true;askRound();}
     else if(a==='extra'||a==='next'){if(a==='extra')S.extra=true;var nm=ensureMission(true);logEv({ev:a==='extra'?'extra_mission':'next_mission',mission:nm?nm.id:null});render();if(nm){petSay(missionText(nm),missionEn(nm));var f0=$('#trayitems .tcard');if(f0&&e.detail===0)f0.focus();}}
@@ -953,9 +1033,9 @@ function init(){load();svg=$('#scene');if(window.speechSynthesis){pickVoice();wi
     else if(a==='gok')gateOk();
     else if(a==='store'){var it2=byId(sel);if(it2)store(it2);}
     else if(a==='cancel'){sel=null;render();}
-    else if(a==='sayit'){var it3=byId(sel);if(it3)say(cap(noun(it3.t)));}
+    else if(a==='sayit'){var it3=byId(sel);if(it3)say(cap(noun(it3.t)),{replay:true});}
     else if(a==='night'){S.night=!S.night;SFX.swish();save();render();wallName();petSay(S.night?'¡Buenas noches!':'¡Buenos días!');}
-    else if(a==='sound'){S.sound=!S.sound;if(!S.sound&&window.speechSynthesis)speechSynthesis.cancel();save();renderHUD();}
+    else if(a==='sound'){S.sound=!S.sound;if(!S.sound)sStop();save();renderHUD();}
     else if(a==='labels'){if(ask)return;S.labels=!S.labels;save();render();}
     else if(a==='shop')openModal('mshop');else if(a==='album')openModal('malbum');else if(a==='adult')openModal('mgate');
     else if(a==='gardenyes'){closeModal($('#mgarden'));unlockRoom('jardin');}
