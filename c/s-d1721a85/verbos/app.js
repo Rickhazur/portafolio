@@ -34,6 +34,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const announce=t=>{live.textContent=''; setTimeout(()=>{live.textContent=t},30)};
 const pool=g=>V.filter(v=>g==='all'||v.g===g);
 const gname=g=>g==='all'?'Todos los verbos':G[g].name;
+if(!S.cov) S.cov={};
+function markSeen(game,inf){ const c=S.cov[game]=S.cov[game]||{}; c[inf]=(c[inf]||0)+1; save(); }
+const covCount=(game,inf)=>((S.cov&&S.cov[game])||{})[inf]||0;
+const seenAnywhere=inf=>['flash','listen','build','reto'].some(g=>covCount(g,inf)>0)||!!(S.verbs[inf]&&S.verbs[inf].seen);
+function coverPick(game,list,n,key){ key=key||(x=>x.inf); const by={}; list.forEach(x=>{const c=covCount(game,key(x)); (by[c]=by[c]||[]).push(x)}); const out=[]; Object.keys(by).map(Number).sort((a,b)=>a-b).forEach(c=>{ if(out.length<n) weightedPick(by[c],n-out.length).forEach(x=>out.push(x)); }); return out; }
 function weight(v){const r=S.verbs[v.inf]; if(!r||!r.seen) return 3; let w=1+(1-mastery(v.inf))*3; if(r.due && r.due<=today()) w+=2; return w}
 function weightedPick(list,n){const L=list.map(v=>({v,k:Math.pow(Math.random(),1/weight(v))})); L.sort((a,b)=>b.k-a.k); return L.slice(0,n).map(x=>x.v)}
 let TOKEN=0; const newToken=()=>++TOKEN;
@@ -82,15 +87,16 @@ function render(html){app.innerHTML=html; window.scrollTo(0,0)}
 /* ---------- HUB ---------- */
 let screen='hub';
 function hub(){ screen='hub'; newToken(); stopAudio();
-  const m=V.filter(v=>mastered(v.inf)).length;
+  const m=V.filter(v=>mastered(v.inf)).length; const seenN=V.filter(v=>seenAnywhere(v.inf)).length;
   const rows=GK.map(k=>{const L=V.filter(v=>v.g===k); const avg=L.reduce((a,v)=>a+mastery(v.inf),0)/L.length; const mm=L.filter(v=>mastered(v.inf)).length;
     return '<div class="mrow"><span><span class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:'+G[k].color+'"></span>'+esc(G[k].name)+'</span><span class="bar"><i style="width:'+Math.round(avg*100)+'%"></i></span><span style="text-align:right;color:var(--mute)">'+mm+'/'+L.length+'</span></div>'}).join('');
   const cards=Object.keys(GAMES).map((k,i)=>{const g=GAMES[k]; const best=S.games[k]&&S.games[k].best; return '<button class="game" data-game="'+k+'"><span class="ph" style="background-image:url('+IMG+g.img+')"><span class="n">'+(i+1)+'</span></span><span class="tx"><h3 lang="es">'+g.n+'</h3><span class="sub">'+g.en+'</span><p>'+g.d+'</p><span class="meta">'+g.time+(best?' · mejor: '+best+(k==='reto'?' pts':''):'')+'</span></span></button>'}).join('');
   render('<section class="hero" style="background-image:url('+IMG+'c4-portada-01.jpg)"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="kicker">High West · Español de México</div><button class="iconbtn" data-act="mute" aria-label="'+(S.mute?'Activar sonido':'Silenciar')+'">'+(S.mute?'🔇':'🔊')+'</button></div><h1 class="display">Verbos<br><span>en juego.</span></h1><p>Hola, Shannon. Cuatro juegos cortos para practicar tus 60 verbos entre sesiones.<br><span style="font-style:italic;color:#dccbc2">Four short games to practice your 60 verbs between shoots.</span></p></section>'+
-  '<div class="stats"><div class="stat"><b>'+S.points+'</b><span>puntos · points</span></div><div class="stat"><b>🔥 '+curStreak()+'</b><span>días seguidos · day streak</span></div><div class="stat"><b>'+m+'/60</b><span>dominados · mastered</span></div></div>'+
+  '<div class="stats"><div class="stat"><b>'+S.points+'</b><span>puntos · points</span></div><div class="stat"><b>🔥 '+curStreak()+'</b><span>días seguidos · day streak</span></div><div class="stat"><b>'+seenN+'/60</b><span>verbos vistos · verbs seen</span></div></div>'+
   '<div class="sec"><h2>Elige un grupo <em>Pick a group</em></h2>'+groupChips(S.group)+'</div>'+
   '<div class="sec"><h2>Juegos <em>Games</em></h2><div class="games">'+cards+'</div></div>'+
   '<div class="sec"><h2>Tu progreso <em>Your progress</em></h2><div class="mastery">'+rows+'</div></div>'+
+  '<div class="sec"><h2>Verbos por juego <em>Verbs per game</em></h2><div class="mastery">'+Object.keys(GAMES).map(k=>'<div class="mrow"><span>'+GAMES[k].n+'</span><span class="bar"><i style="width:'+Math.round(V.filter(v=>covCount(k,v.inf)>0).length/60*100)+'%"></i></span><span style="text-align:right;color:var(--mute)">'+V.filter(v=>covCount(k,v.inf)>0).length+'/60</span></div>').join('')+'</div></div>'+
   '<p class="foot">Tu progreso se guarda en este teléfono. · Your progress is saved on this phone.</p>');
 }
 
@@ -120,12 +126,12 @@ function result(k,r){ screen='result';
 /* ---------- 1. FLASHCARDS ---------- */
 const F={};
 function flashStart(){ const t=newToken(); const P0=pool(S.group); const n=Math.min(12,P0.length);
-  const cards=weightedPick(P0,n).map(v=>({v,tries:0,flipped:false,groupDone:false}));
+  const cards=coverPick('flash',P0,n).map(v=>({v,tries:0,flipped:false,groupDone:false}));
   Object.assign(F,{t,queue:cards,total:n,done:0,first:0,points:0,review:[],busy:false,mixed:S.group==='all',pic:rnd(PICS.length)});
   flashShow(); }
 function flashShow(){ const c=F.queue[0]; screen='flash';
   if(!c){ const acc=F.first/F.total; return result('flash',{points:F.points,acc,metric:F.first,main:F.first+'/'+F.total,mainLabel:'a la primera · first try',review:F.review}); }
-  const v=c.v; const again=c.tries>0;
+  const v=c.v; const again=c.tries>0; if(!c.shown){c.shown=true; markSeen('flash',v.inf)}
   const body = !c.flipped ? '<div class="hint">Toca la foto para voltear · Tap to flip</div>' :
     '<div><div class="mean" lang="en">'+esc(v.en)+'</div><div class="forms" lang="es">'+P.map((p,i)=>v.inf==='hay'?(i===0?'<span>—</span><b>hay</b>':''):'<span>'+esc(p)+'</span><b class="'+(v.kind!=='regular'&&(i!==3||v.g==='ser')?'chg':'')+'">'+esc(v.f[i])+'</b>').join('')+'</div></div>';
   let actions;
@@ -179,12 +185,12 @@ function ruleText(v){ if(v.inf==='hay') return '«Hay» nunca cambia: there is /
 /* ---------- 2. ESCUCHA Y ELIGE ---------- */
 const L={};
 function listenStart(){ const t=newToken(); const P0=pool(S.group).map(v=>v.inf); let items=D.L.filter(x=>P0.includes(x.v));
-  items=shuffle(items).slice(0,Math.min(12,items.length));
+  {const verbs=coverPick('listen',[...new Set(items.map(x=>x.v))].map(i=>BY[i]),Math.min(12,items.length)).map(v=>v.inf); items=verbs.map(i=>pick(items.filter(x=>x.v===i))); items=shuffle(items);}
   Object.assign(L,{t,items,i:0,points:0,ok:0,review:[],busy:false,tries:0,phase:0,verbMissed:false,itemOk:true});
   listenShow(true); }
 function listenShow(autoplay){ screen='listen'; const it=L.items[L.i];
   if(!it){ return result('listen',{points:L.points,acc:L.ok/L.items.length,metric:L.ok,main:L.ok+'/'+L.items.length,mainLabel:'correctas · correct',review:L.review}); }
-  const v=BY[it.v]; L.phase=0; L.tries=0; L.busy=false; L.verbMissed=false; L.itemOk=true;
+  const v=BY[it.v]; markSeen('listen',it.v); L.phase=0; L.tries=0; L.busy=false; L.verbMissed=false; L.itemOk=true;
   render(topbar('Escucha y elige',(L.i+1)+' / '+L.items.length+' · '+gname(S.group),'home')+prog(L.i/L.items.length)+'<div class="stage">'+
    '<div class="listenbox" style="background-image:url('+IMG+PICS[(L.i+3)%PICS.length]+')"><div class="waves" id="waves"><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="playbig" data-act="lplay" aria-label="Escuchar la frase · Play">▶</button><div style="display:flex;gap:8px;justify-content:center"><button class="speak small ghost" style="background:rgba(255,253,248,.92)" data-act="lslow">🐢 Lento</button></div><div class="transcript" id="transcript" lang="es" style="margin-top:10px;visibility:hidden">·</div></div>'+
    '<div class="prompt" id="lq"><b>¿Qué verbo escuchas?</b> · Which verb do you hear?</div><div class="opts two" id="opts"></div><div class="grow"></div><div class="fb" id="fb"></div><button class="big main" id="next" data-act="lnext" style="display:none">Siguiente · Next →</button></div>');
@@ -226,13 +232,12 @@ const B={};
 const norm=s=>s.toLowerCase();
 function buildStart(){ const t=newToken(); const P0=pool(S.group).map(v=>v.inf); let items=D.B.filter(x=>P0.includes(x.v));
   if(items.length<4) items=items.concat(shuffle(D.B.filter(x=>!P0.includes(x.v))).slice(0,4-items.length));
-  const ws=items.map(x=>({x,k:Math.pow(Math.random(),1/weight(BY[x.v]))})).sort((a,b)=>b.k-a.k).map(o=>o.x);
-  items=ws.slice(0,Math.min(8,ws.length));
+  {const verbs=coverPick('build',[...new Set(items.map(x=>x.v))].map(i=>BY[i]),Math.min(8,items.length)).map(v=>v.inf); items=shuffle(verbs.map(i=>pick(items.filter(x=>x.v===i))));}
   Object.assign(B,{t,items,i:0,points:0,ok:0,review:[],busy:false});
   buildShow(); }
 function buildShow(){ screen='build'; const it=B.items[B.i];
   if(!it){ return result('build',{points:B.points,acc:B.ok/B.items.length,metric:B.ok,main:B.ok+'/'+B.items.length,mainLabel:'a la primera · first try',review:B.review}); }
-  const v=BY[it.v]; B.busy=false; B.tries=0; B.placed=[];
+  const v=BY[it.v]; markSeen('build',it.v); B.busy=false; B.tries=0; B.placed=[];
   const tiles=shuffle(it.w.map((w,i)=>({w,id:'w'+i})).concat(it.dis.map((w,i)=>({w,id:'d'+i}))));
   B.tiles=tiles;
   render(topbar('Arma la frase',(B.i+1)+' / '+B.items.length+' · '+gname(S.group),'home')+prog(B.i/B.items.length)+'<div class="stage">'+
@@ -285,8 +290,8 @@ function retoStart(){ const t=newToken(); Object.assign(R,{t,score:0,combo:0,bes
 }
 function mult(){ return R.combo>=10?4:R.combo>=6?3:R.combo>=3?2:1 }
 function retoClock(){ const b=document.getElementById('clock'); if(!b) return; b.textContent=Math.max(0,R.left); const c=document.getElementById('ringp'); if(c) c.style.strokeDashoffset=String(214*(1-Math.max(0,R.left)/60)); document.getElementById('ring').classList.toggle('low',R.left<=10); }
-function retoNext(){ const P0=pool(S.group); let v; do{ v=weightedPick(P0,1)[0] } while(P0.length>1 && R.last===v.inf); R.last=v.inf;
-  let p=rnd(5); if(v.inf==='hay') p=0; R.q={v,p}; }
+function retoNext(){ const P0=pool(S.group); let v; do{ const mn=Math.min(...P0.map(x=>covCount('reto',x.inf))); const cand=P0.filter(x=>covCount('reto',x.inf)===mn); v=weightedPick(cand,1)[0] } while(P0.length>1 && R.last===v.inf); R.last=v.inf;
+  let p=rnd(5); if(v.inf==='hay') p=0; R.q={v,p}; markSeen('reto',v.inf); }
 function retoShow(){ screen='reto'; retoNext(); const q=R.q, v=q.v;
   const opts=shuffle([v.f[q.p]].concat(formDistractors(v,q.p,3)));
   render(topbar('Reto de 60 segundos',gname(S.group),'home')+'<div class="stage"><div class="retohead"><div class="ring" id="ring"><svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="34" fill="none" stroke="#e6dbd0" stroke-width="7"/><circle id="ringp" cx="38" cy="38" r="34" fill="none" stroke="#733635" stroke-width="7" stroke-linecap="round" stroke-dasharray="214" stroke-dashoffset="0"/></svg><b id="clock">60</b></div><div style="text-align:center"><span class="scorebig" id="rscore">'+R.score+'</span><div style="font-size:12px;color:var(--mute)">puntos · points</div></div><div class="combo"><b id="rmult">×'+mult()+'</b><span id="rcombo">combo '+R.combo+'</span></div></div>'+
