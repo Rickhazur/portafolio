@@ -260,8 +260,13 @@ h2 em,h1 em{font-style:italic;font-weight:400;color:var(--forest-600)}
   addEventListener('hashchange',showTopic);
 
   showTopic();
-  /* sign-in links: configured once, see SIGNIN_URL note in the integration proposal */
-  window.OHH_SIGNIN_URL=window.OHH_SIGNIN_URL||'../index.html';
+  if (location.protocol === 'file:') {
+    const portal = 'https://rickhazur.github.io/portafolio/our-homemade-house/';
+    $$('a[href^="../index.html"]').forEach(link => {
+      const url = new URL(link.href);
+      link.href = portal + url.search + url.hash;
+    });
+  }
 })();
 </script>
 </body>

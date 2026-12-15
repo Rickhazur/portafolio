@@ -497,13 +497,20 @@ body.cmOpen{overflow:hidden}
     <div class="authBody">
       <!-- loading -->
       <div id="authLoading"><h2 id="authTitle">One moment…</h2><p class="hint">Checking your sign-in.</p></div>
+      <div id="authOnline" style="display:none">
+        <h2>Family and teacher portal</h2>
+        <p class="hint">Open the online portal to sign in or request family access.</p>
+        <a id="authOnlineLink" class="btn" href="https://rickhazur.github.io/portafolio/our-homemade-house/">Open the online portal →</a>
+        <a href="casita-v2-preview/index.html" class="tryGame"><img src="casita-v2-preview/img/michi.webp" alt="">Try Mi Casita as a guest →</a>
+      </div>
       <!-- sign in -->
       <form id="authLogin" style="display:none" onsubmit="return doPasswordLogin(event)" novalidate>
-        <h2>Sign in</h2><p class="hint">Use your family or teacher account to join class.</p>
+        <h2>Sign in</h2><p class="hint">Enter your email and password to open your account.</p>
         <label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="username" inputmode="email" required>
         <label for="authPass">Password</label><input id="authPass" type="password" autocomplete="current-password">
         <button class="btn" type="submit" id="authLoginBtn">Sign in</button>
         <div class="authOr">or</div>
+        <p class="hint">Already invited? Enter your email above to get a sign-in link. First time here, you’ll create a password after opening the link.</p>
         <button class="btn ghost" type="button" id="authLinkBtn" onclick="sendMagicLink()">Email me a sign-in link</button>
         <p class="hint"><button type="button" id="authResetBtn" class="btn small ghost" onclick="sendMagicLink(true)">Forgot password?</button></p>
         <p class="hint"><a href="?request=1">New family? Request access</a></p>
@@ -3310,7 +3317,7 @@ let passwordRecovery=/[&#]type=recovery(?:&|$)/.test(location.hash);
 const el$=id=>document.getElementById(id);
 function authShow(which){
  document.body.classList.add('locked');
- ['authLoading','authLogin','authPw','authRequest'].forEach(id=>el$(id).style.display=(id===which)?'block':'none');
+ ['authLoading','authOnline','authLogin','authPw','authRequest'].forEach(id=>el$(id).style.display=(id===which)?'block':'none');
  const f={authLogin:'authEmail',authPw:'pwNew',authRequest:'requestName'}[which]; if(f) setTimeout(()=>el$(f).focus(),30);
 }
 function authMsg(id,kind,text){ const b=el$(id); if(!text){b.className='statusBox authMsg'; b.textContent=''; return;} b.className='statusBox authMsg show '+kind; b.textContent=text; }
@@ -3424,16 +3431,8 @@ authShow('authLoading');
 if(location.protocol==='file:'){
  const online=new URL(PAGE_URL);
  if(new URLSearchParams(location.search).has('request')) online.searchParams.set('request','1');
- authShow('authLogin');
- el$('authLoginBtn').disabled=true;
- el$('authLinkBtn').disabled=true;
- el$('authResetBtn').disabled=true;
- authMsg('authLoginMsg','warn','Open the school portal online to use your family account.');
- const onlineLink=document.createElement('a');
- onlineLink.className='btn ghost';
- onlineLink.href=online.href;
- onlineLink.textContent='Open the online portal';
- el$('authLoginMsg').after(onlineLink);
+ el$('authOnlineLink').href=online.href;
+ authShow('authOnline');
 } else if(!window.supabase||!window.supabase.createClient){
  authShow('authLogin'); authMsg('authLoginMsg','err','Could not load the sign-in library. Check your internet and reload the page.');
  el$('authLoginBtn').disabled=true;
