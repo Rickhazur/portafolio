@@ -1,168 +1,62 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bone Detectives | Science Lab</title>
+<html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bone Detectives • Science Lab</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff9ec;color:#182951;font:17px/1.45 'Trebuchet MS',sans-serif}
-header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-header{padding:10px 4%;background:#142548;color:white}
-button{font:inherit;font-weight:bold;cursor:pointer;border:2px solid #ccd9e2;border-radius:15px;background:white;color:inherit;padding:10px 14px;min-height:44px}
-button:hover{border-color:#008980}
-button:focus-visible,input:focus-visible{outline:4px solid #f18b37;outline-offset:2px}
-header button,.next{background:#ffda68;color:#172749;border-color:#ffda68;box-shadow:0 3px #d68e22}
-main{max-width:1080px;margin:auto;padding:16px}
-nav{gap:5px;flex-wrap:nowrap;margin-bottom:14px}
-nav span{flex:1;text-align:center;font-size:14px;font-weight:bold;border-bottom:5px solid #dededc;padding-bottom:5px}
-nav .done{border-color:#079385}nav .current{border-color:#ffa632;color:#974205}
-article{display:grid;grid-template-columns:42% 1fr;background:white;border:1px solid #e5dece;border-radius:24px;overflow:hidden}
-figure{margin:0;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse,#125e76,transparent 70%),#122447;color:#fff;isolation:isolate}
-figure:before{content:'';position:absolute;inset:0;background:linear-gradient(#80ebed18 1px,transparent 1px),linear-gradient(90deg,#80ebed18 1px,transparent 1px);background-size:24px 24px;z-index:-1}
-svg{display:block;width:100%;height:clamp(320px,60vh,480px)}
-section{padding:clamp(16px,3vw,36px);align-self:center}
-h1{font: bold clamp(28px,4vw,44px)/1.06 Georgia,serif;margin:8px 0 14px}
-p{margin:10px 0}small{color:#00716b;font-size:12px;font-weight:bold;letter-spacing:1.7px}
-#choices{display:grid;gap:8px;margin:14px 0}
-#choices button{text-align:left}
-#choices .yes{background:#d7faf0;border-color:#008578}
-#feedback:not(:empty){background:#fff2c9;padding:12px;border-radius:12px;margin:12px 0}
-footer{margin-top:14px}
-details{margin:20px auto;font-size:15px}summary{cursor:pointer;font-weight:bold}
-input{width:100%;accent-color:#037973;height:32px}
-.lit{color:#ffdd74;filter:drop-shadow(0 0 6px #ffad42)}
-figure img{position:absolute;bottom:0;right:1%;width:23%;max-height:34%;object-fit:contain;object-position:bottom}
-@media(max-width:620px){article{display:block}svg{height:222px}main{padding:9px}body{font-size:16px}nav span{font-size:12px}header{font-size:15px}}
+*{box-sizing:border-box}body{background:#f5f3ea;color:#152e49;margin:0;font:17px/1.45 "Trebuchet MS",sans-serif}
+main{max-width:1120px;margin:auto;padding:14px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{background:#102940;color:white;padding:10px 3%}
+button,input,select{font:inherit;color:inherit;border-radius:15px;border:2px solid #dbe3ea;padding:10px 14px;background:white;max-width:100%}
+button{cursor:pointer;font-weight:bold;min-height:44px;transition:background .18s}
+button:hover{background:#dbf8f1;border-color:#167061}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #f39b38;outline-offset:2px}
+header button,.primary{background:#ffda61;color:#142c49;border:none;box-shadow:0 3px #ce952a}
+header button{font-size:14px}
+article{display:grid;grid-template-columns:44% 56%;border-radius:26px;background:white;overflow:hidden;box-shadow:0 5px 22px #182d4212}
+figure{position:relative;margin:0;display:grid;place-items:center;min-height:410px;background:radial-gradient(ellipse at 50% 45%,#196575,#102a43 78%);isolation:isolate}
+figure:before{content:'';position:absolute;inset:0;background:linear-gradient(#acffff10 1px,transparent 1px),linear-gradient(90deg,#acffff10 1px,transparent 1px);background-size:25px 25px;z-index:-1}
+#visual{width:100%;position:relative}
+#visual>svg{display:block;width:100%;height:clamp(360px,65vh,540px);overflow:hidden!important}
+#visual #layer4,#visual #layer1{display:none!important}
+#visual #layer3{filter:drop-shadow(2px 5px 6px #0004)}
+#visual .lit{filter:drop-shadow(0 0 5px #69ffdf)}
+#visual .lit path,#visual path.lit{fill:#64f5d4!important;stroke:#215b71!important;stroke-width:.45px}
+#mascot{position:absolute;width:30%;bottom:0;right:0}
+section{align-self:center;padding:clamp(18px,3vw,36px)}
+h1,h2{font:bold clamp(28px,4vw,46px)/1.06 Georgia;margin:12px 0;color:#112c48}
+small{font:bold 12px Arial;letter-spacing:1.4px;color:#007367}
+p{margin:12px 0}
+nav{display:flex;gap:6px;align-items:center;margin:0 0 14px}
+nav button{flex:1;padding:0;min-width:0;font-size:14px;border-radius:12px}
+nav .now{background:#183555;color:white}nav .done,.right{background:#c7f4e6;color:#12594d;border-color:#74c4af}
+#work{display:grid;gap:9px;margin:16px 0}
+#work button{text-align:left}
+#note:not(:empty){background:#fff2c8;padding:12px;border-radius:14px;margin:12px 0}
+footer{margin-top:16px}
+details{margin:20px 0;padding:12px;font-size:15px}summary{font-weight:bold;cursor:pointer}
+dialog{border:none;border-radius:22px;width:min(700px,96vw);color:inherit;padding:20px}
+dialog::backdrop{background:#071930ba}
+#bones{display:grid;max-height:45vh;overflow:auto;gap:8px;margin-top:14px}
+#bones div{background:#f0f6f4;padding:12px;border-radius:12px}
+#bones strong{display:block;text-transform:capitalize}
+input{width:100%;accent-color:#008076}label{font-weight:bold}
+#pin{position:absolute;left:10px;top:10px;color:#adf9ed;background:#102940eb;border-radius:15px;padding:5px 10px;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:650px){article{display:block}figure{min-height:0}#visual>svg{height:245px}main{padding:8px}nav{gap:2px;margin-bottom:8px}nav button{font-size:11px;border-width:1px;min-height:36px}body{font-size:16px}header{font-size:14px}header button{padding:6px 9px}#pin{font-size:10px}#mascot{max-width:100px}}
 </style>
-<header><strong>✦ &nbsp; Bone Detectives</strong><button id="listen">▶ Listen</button></header>
-<main>
-<nav aria-label="Case progress"></nav>
-<article>
-<figure></figure>
-<section>
-<small id="label"></small><h1 tabindex="-1"></h1>
-<div id="story"></div><div id="choices"></div>
-<div id="feedback" role="status"></div>
-<footer><button id="back">← Back</button><button class="next">Continue →</button></footer>
-</section>
-</article>
-<details><summary>Grown-ups · Grade 4 science guide</summary>
-<p>Allow 15–20 minutes. This lesson practices part of <a target="_blank" rel="noopener" href="https://www.nextgenscience.org/sites/default/files/evidence_statement/black_white/4%20LS%20Evidence%20Statements%20June%202015%20asterisks.pdf">NGSS 4-LS1-1</a>. Ask for an argument about how a body structure helps an animal survive. For a younger learner, read together and let them point. For a challenge, compare a human rib cage with a turtle’s shell.</p>
-<p>Hands-on lab: Lay two strips of paper end to end. Hold their overlapping tips together with one finger. Rotate one strip. Compare with a single stiff strip. Which lets a hand reach the mouth? Where would a muscle pull? Paper models motion, but cannot contract like muscle.</p>
-<p>Check for a claim, a specific observation, and a link to survival. Listen for “The skull surrounds the brain. Its hard bone helps shield the brain from bumps, so the brain can keep controlling the body.” Revisit tomorrow with a new question about the spine.</p>
-<p>Science reference · <a href="https://kidshealth.org/en/parents/bones-muscles-joints.html" target="_blank" rel="noopener">Nemours KidsHealth</a>. Diagrams are simplified models. The badge is for this session only.</p>
-</details></main>
-<script>
-const $=s=>document.querySelector(s)
-const parts=['Skull','Rib cage','Spine','Elbow','Femur']
-const clues=[
- ['Skull','A hard, curved case surrounds your brain. A helmet adds another layer of protection when you ride a bike.'],
- ['Rib cage','Curved ribs wrap around your heart and lungs. They move a little as you breathe. Imagine how a solid box would limit a deep breath!'],
- ['Spine','A stack of small bones called vertebrae supports your body and protects your spinal cord. Small movements between bones add up when you bend.'],
- ['Elbow','A joint is where bones meet. Your elbow works like a hinge when muscles pull your forearm up.'],
- ['Femur','This long thigh bone runs from hip to knee. It helps support your weight when you stand and acts as a lever when you walk.']
-]
-function skeleton(i){
- const group=(n,shape)=>'<g class="'+(n===i?'lit':'')+'">'+shape+'</g>'
- const side=[1,-1].map(d=>`<g transform="scale(${d} 1)">
- <path d="M0 87L44 81 62 152M59 159L77 215M67 158L84 212M80 219l4 14m-9-10 2 9m9-13 6 10" stroke-width="5"/>
- ${group(3,'<circle cx="63" cy="155" r="7" fill="currentColor"/>')}
- ${group(4,'<path d="M30 221L21 302" stroke-width="12"/><circle cx="30" cy="221" r="8" fill="currentColor"/><circle cx="21" cy="302" r="8" fill="currentColor"/>')}
- <path d="M20 316L22 393 41 401H21M29 318L29 390" stroke-width="6"/>
- <path d="M2 202Q41 173 37 209L20 233 3 221Z" stroke-width="7"/>
- ${group(1,Array.from({length:7},(_,j)=>'<path d="M2 '+(94+j*9)+' Q'+(45-j)+' '+(75+j*10)+' 35 '+(110+j*9)+'" stroke-width="5"/>').join(''))}
- </g>`).join('')
- return `<svg viewBox="-145 0 290 420" role="img" aria-label="Human skeleton. ${parts[i]} highlighted in gold"><g stroke="currentColor" color="#beeff7" fill="none" stroke-linecap="round" stroke-linejoin="round">
- ${side}
- ${group(2,'<path d="M0 60V205" stroke-width="13" stroke-dasharray="2 8" stroke-linecap="butt"/><path d="M0 60V205" stroke-width="6"/>')}
- ${group(0,'<path fill="currentColor" d="M-17 55Q-33 46-29 28C-25 0 25 0 29 28Q33 46 17 55L14 67H-14Z"/><g fill="#153855" stroke="none"><circle cx="-12" cy="36" r="8"/><circle cx="12" cy="36" r="8"/><path d="M0 42l-4 9h8Z"/></g><path d="M-10 55Q0 63 10 55" stroke="#153855" stroke-width="3"/>')}
- </g></svg>`
-}
-function arm(){
- return `<svg viewBox="0 0 330 300" role="img" aria-label="Side view of a model arm bending at the elbow"><g stroke-linecap="round" fill="none">
- <path d="M102 54V218" stroke="#c4eff7" stroke-width="19"/>
- <g id="forearm" stroke="#c4eff7"><path d="M102 211H254M102 224H254" stroke-width="8"/><path d="M258 218h30" stroke-width="19"/></g>
- <path id="muscle" stroke="#ff8785" stroke-width="15"/>
- <circle cx="102" cy="218" r="13" fill="#ffdc6f"/>
- </g><g fill="white" font-family="sans-serif" font-size="15"><text x="12" y="224">Elbow →</text><text x="88" y="28">Shoulder</text><text x="136" y="279" fill="#ffaba6">Pink = pulling muscle</text></g></svg>`
-}
-const cases=[
- ['What’s holding you up?','Michi found a puzzle. Your skull needs to stay rigid, but your arm needs to bend. How can one skeleton do both?','Explore five clues, then build a moving arm.'],
- ...clues.map(([n,t])=>[n,t,'']),
- ['Build a bending arm','Michi needs a model that can lift a snack. Which design would let the forearm bend?','',['One solid rod','Two rods joined by a hinge','Two loose rods with no connection'],1,['A solid rod stays straight. Where could it bend?','The hinge keeps the pieces connected while letting them turn.','The rods would fall apart. What would hold them together?']],
- ['Make the muscle pull','Move the slider to lift the forearm. Watch the pink muscle shorten. What stays the same length?',''],
- ['What changed?','Use the moving model as evidence. How did the hand move toward the shoulder?','',['The bones got shorter.','The joint stretched like a rubber band.','The muscle shortened and pulled on the forearm.'],2,['Try the slider again. Both bones keep their length.','Look at the gold pivot. It stays in place.','Exactly! Muscles pull on bones through tendons. The forearm turns at the elbow.']],
- ['The mystery shield','A heart needs protection, and lungs need room to expand. Which structure helps with both?','',['Rib cage','Skull','Femur'],0,['Curved ribs shield the chest and move as you breathe.','The skull surrounds the brain. Look lower.','The femur is in the thigh. Look higher.']],
- ['Pick your evidence','Michi claims that the skull protects the brain. Which observation best supports that claim?','',['The skull sits above the ribs.','Hard bone surrounds the brain.','The spine is made of many bones.'],1,['Location alone does not explain protection.','A hard case can help block a bump. Now explain why that matters.','True, but does that describe the skull?']],
- ['Make your case','Tell someone or draw your answer. How does the skull help you survive?','“I think the skull helps me because … I noticed … This matters because …”'],
- ['Case solved!','You earned the Bone Detective badge. You used a model to explain movement and evidence to explain protection.','Tomorrow’s mystery: Why is your spine a stack of bones instead of one long bone?']
-]
-let step=0
-const next=$('.next'), back=$('#back'), choices=$('#choices'), feedback=$('#feedback')
-function stop(){window.speechSynthesis?.cancel()}
-function render(){
- stop()
- const [title,story,prompt,options,key,hints]=cases[step]
- const phase=step<6?0:step<9?1:step<11?2:3
- $('nav').innerHTML=['Explore','Build','Investigate','Explain'].map((n,j)=>'<span class="'+(j===phase?'current':j<phase?'done':'')+'">'+(j<phase?'✓ ':'')+n+'</span>').join('')
- $('#label').textContent=step>=1&&step<=5?'CLUE '+step+' / 5':'SCIENCE LAB   •   '+(step+1)+' / '+cases.length
- $('h1').textContent=title
- $('#story').innerHTML='<p>'+story+'</p><p><b>'+prompt+'</b></p>'
- $('figure').innerHTML=(phase===1?arm():step===12?'<svg viewBox="0 0 300 300" role="img" aria-label="Gold detective badge"><path d="M95 150L65 280 125 246 150 280 180 246 235 280 205 150" fill="#12acac"/><circle cx="150" cy="126" r="103" fill="#ffcc55" stroke="#fff3b4" stroke-width="9"/><path d="M150 48l22 48 55 7-40 39 9 54-46-26-46 26 9-54-40-39 55-7Z" fill="#a85c18"/></svg>':skeleton(step===11?0:step-1))+(phase===1?'':'<img src="../colores/assets/michi_feliz.webp" alt="Michi">')
- choices.replaceChildren()
- feedback.textContent=''
- back.hidden=!step||step===12
- next.hidden=!!options||step===7||step===11
- next.textContent=step===0?'Open case →':step===12?'Play again':step===11?'Claim badge →':'Continue →'
- if(options) options.forEach((answer,i)=>{
-  const b=document.createElement('button')
-  b.textContent=answer
-  b.onclick=()=>{
-   feedback.textContent=hints[i]
-   if(i===key){
-    b.className='yes'
-    next.hidden=false
-    for(const choice of choices.children) choice.disabled=true
-    if(step===9||step===10)$('figure svg').outerHTML=skeleton(step===9?1:0)
-   }
-  }
-  choices.append(b)
- })
- if(phase===1){
-  const bend=angle=>{
-   $('#forearm').setAttribute('transform','rotate('+(-angle)+' 102 218)')
-   const a=angle*Math.PI/180
-   $('#muscle').setAttribute('d','M112 60L'+(102+42*Math.cos(a))+' '+(218-42*Math.sin(a)))
-   $('#muscle').setAttribute('stroke-width',10+angle/8)
-  }
-  bend(step===8?80:0)
-  if(step===7){
-   choices.innerHTML='<label for="pull">Pull the muscle →</label><input id="pull" type="range" min="0" max="100" value="0"><output>Slide past 75 to lift the hand.</output>'
-   $('#pull').oninput=e=>{
-    const v=Number(e.target.value)
-    bend(v)
-    if(v>75){next.hidden=false;$('output').textContent='Hand lifted! Try moving it back and forth.'}
-   }
-  }
- }
- if(step===11){
-  choices.innerHTML='<button>I explained it. Show a sample answer.</button>'
-  choices.firstChild.onclick=()=>{
-   feedback.textContent='The skull forms a hard shell around the brain. It helps protect the brain from bumps so it can keep controlling things like breathing. Did you include the shape, the job and why it matters?'
-   next.hidden=false
-  }
- }
- $('#listen').hidden=!window.speechSynthesis
- if(step)$('h1').focus({preventScroll:true})
- window.scrollTo(0,0)
-}
-$('#listen').onclick=()=>{
- if(speechSynthesis.speaking){stop();return}
- const voice=new SpeechSynthesisUtterance(['h1','#story','#choices','#feedback'].map(s=>$(s).innerText).join('. '))
- voice.lang='en-US';voice.rate=.9
- voice.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))$('#listen').textContent='Audio unavailable'}
- speechSynthesis.speak(voice)
-}
-window.addEventListener('pagehide',stop)
-next.onclick=()=>{step=(step+1)%cases.length;render()}
-back.onclick=()=>{step--;render()}
-render()
-</script></html>
+<header><strong>✦ Science Lab</strong><div class="row"><button id="atlasBtn">206 bones</button><button id="sound">▶ Listen</button></div></header>
+<main><nav aria-label="Jump to a mission"></nav>
+<article><figure><div id="visual"></div><img id="mascot" src="../colores/assets/michi_feliz.webp" alt="Michi"><span id="pin"></span></figure>
+<section><small id="tag"></small><h1></h1><p id="story"></p><div id="work"></div><div id="note" role="status"></div>
+<footer><button id="back">← Back</button><button id="next" class="primary">Let's go →</button></footer></section></article>
+<details><summary>For families & teachers · Grade 4 • 3 short sessions</summary>
+<p>Start with bone growth and missions 1–4. Next time, recall the skull and ribs from memory, then try 5–10. Finish with the arm model and evidence challenge. Pick any number to revisit a mission. Progress is saved on this browser only.</p>
+<p>Hands-on model: overlap two cardboard strips. Use a fingertip as a pivot. Turn one strip. Try the same motion with a single stiff strip. Ask what the pivot represents and what a real arm needs to move. A hinge models bending but leaves out forearm rotation.</p>
+<p>Ask for a claim, evidence and reasoning. Look for a named structure, an observation about its shape, and an explanation of how that helps survival. Tomorrow ask for a new example without the picture. The atlas is for exploration and recall over several days.</p>
+<p>Practices part of <a href="https://www.nextgenscience.org/sites/default/files/evidence_statement/black_white/4%20LS%20Evidence%20Statements%20June%202015%20asterisks.pdf" target="_blank" rel="noopener">NGSS 4-LS1-1</a>. References: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction" target="_blank" rel="noopener">OpenStax Anatomy & Physiology</a> and <a href="https://kidshealth.org/en/parents/bones-muscles-joints.html" target="_blank" rel="noopener">Nemours KidsHealth</a>. Public domain skeleton by <a href="https://commons.wikimedia.org/wiki/File:Human_skeleton_front_-_no_labels.svg" target="_blank" rel="noopener">LadyofHats</a>. Synthetic US English narration with Kokoro.</p></details>
+<dialog><div class="row"><small>FIELD GUIDE</small><button id="close">Close ×</button></div><h2>My bone atlas</h2>
+<p>A typical adult has 80 bones in the central skeleton and 126 in the limbs and their supports. Some bones fuse as you grow. Your count can be different!</p>
+<select aria-label="Region" id="region"></select><p><input type="search" id="search" placeholder="Find a bone or a job…" aria-label="Search bones"></p>
+<div class="row"><b id="total"></b><button id="recall">Quiz me</button></div><div id="bones"></div></dialog>
+</main>
+<script src="course.js"></script><script src="lab.js"></script></html>
