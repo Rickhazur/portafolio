@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .sec{padding:16px 14px 0}
 .sec h2{margin:0 0 8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
 .sec h2 em{font-style:italic;text-transform:none;letter-spacing:0;font-weight:400;font-family:"Cormorant Garamond",serif;font-size:15px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 6px;margin:0 -14px;scrollbar-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;min-height:46px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);text-align:left;line-height:1.1}
 .chip b{display:block;font-size:14.5px}
@@ -207,3 +207,5 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (prefers-reduced-motion:reduce){
  *{animation-duration:.001s!important;transition-duration:.001s!important}
 }
+
+.vlist{margin-top:12px;padding:12px;border-radius:16px;background:var(--paper);border:1.5px solid var(--line);animation:vin .3s ease}.vlh{margin:0 0 8px;font-size:14px}.vtags{display:flex;flex-wrap:wrap;gap:6px}.vtag{padding:5px 10px;border-radius:999px;background:#fff;border-left:5px solid var(--gc);font-size:14px}.vtag small{color:var(--mute);font-size:11px}@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
