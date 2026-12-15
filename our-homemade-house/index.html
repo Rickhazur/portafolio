@@ -927,7 +927,7 @@ function ptParentPayments(){
  <div class="card"><div class="ch"><h3>${pic('cal',19)} Billing history</h3></div>${P.history.length?`<table class="paytable"><thead><tr><th>Month</th><th>Status</th><th>Amount</th><th>Paid on</th></tr></thead><tbody>${P.history.map(m=>`<tr><td>${pe(pMonthName(m.month))}</td><td><span class="hs ${m.status==='paid'?'ok':''}">${m.status==='paid'?'Paid':pe(m.status||'Open')}</span></td><td>${pe(pMoney(m.amount,P.cur))}</td><td>${m.paidOn?pe(pShort(pParse(m.paidOn))):'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No payments recorded yet.</div>'}<p class="due" style="margin-top:12px">Questions about a payment? Write to Samantha at spanishwithsamantha@gmail.com.</p></div></div>`;
 }
 function ptParentLibrary(){
- return ptTop('Library','Printables included for enrolled families.','')+`<div class="page"><div class="card plib"><div class="libtools"><input type="search" id="libq" placeholder="Search printables" value="${pe(PT.q)}" oninput="Portal.q(this.value)" aria-label="Search printables"></div><div style="margin-top:16px" id="libgrid">${ptLibGrid(99,true)}</div></div></div>`;
+ return ptTop('Library','Printables included for enrolled families.','')+`<div class="page"><div class="card"><div class="ch"><h3>${pic('book',19)} Martín y Luna</h3></div><p class="sub">Browse the original collection of bilingual stories.</p><a class="btn sm light" href="${PT_STORY_SITE}libros.html" target="_blank" rel="noopener noreferrer">Explore the book collection ↗</a></div><div class="card plib"><div class="libtools"><input type="search" id="libq" placeholder="Search printables" value="${pe(PT.q)}" oninput="Portal.q(this.value)" aria-label="Search printables"></div><div style="margin-top:16px" id="libgrid">${ptLibGrid(99,true)}</div></div></div>`;
 }
 function ptParentChildren(){
  const kids=ptKids(), d=ptD();
@@ -1003,7 +1003,27 @@ function ptKidClasses(k){ const occ=ptOccurrences([k],21,30);
 function ptKidHomework(k){ return ptKidTop(k,'Homework','Tick each task when you finish it.')+`<div class="page">${ptKidHwCard(k,false)}</div>`; }
 function ptKidVocab(k){ const W=ptKidWords(k); const f=PT.flash, w=W.length?W[f.i%W.length]:null;
  return ptKidTop(k,'Vocabulary','Listen, say it out loud, then check the meaning.')+`<div class="page">${w?`<div class="card"><div class="flash" data-flash><div class="muted" style="font-size:13px">Word ${f.i%W.length+1} of ${W.length}</div><div class="fw" lang="es">${pe(w.es)}</div><div class="fm">${f.show?pe(w.en||'(ask your teacher)'):''}</div><div class="facts"><button class="btn light" onclick="Portal.say(this.dataset.w)" data-w="${pe(w.es)}">${pic('sound',18)} Listen</button><button class="btn ghost" onclick="Portal.flip()">${f.show?'Hide meaning':'Show meaning'}</button><button class="btn" onclick="Portal.nextWord()">Next word ${pic('arrow',16)}</button></div></div></div>`:''}${ptKidVocabCard(k).replace('Practice '+pic('arrow',15),'')}</div>`; }
-function ptKidLibrary(k){ return ptKidTop(k,'Library','Printables from your teacher.')+`<div class="page"><div class="card lib">${ptLibGrid(99,false)}</div></div>`; }
+const PT_STORY_SITE='https://rickhazur.github.io/portafolio/';
+const PT_STORIES=[
+ {place:'Cusco', cover:'cusco', page:'samples/martin-luna-cusco-sayit.html', label:'Interactive story'},
+ {place:'China', cover:'china', page:'samples/martin-luna-china-full.html', label:'Interactive story'},
+ {place:'Mumbai', cover:'mumbai', page:'samples/martin-luna.html', label:'Interactive preview'},
+];
+function ptKidStoryLink(){
+ return `<button type="button" class="btn sm light" onclick="Portal.go('library')">${pic('book',16)} Read Martín y Luna</button>`;
+}
+function ptKidLibrary(k){
+ return ptKidTop(k,'Library','Stories to explore and printables from your teacher.')+`<div class="page">
+  <section class="card"><div class="ch"><h3>${pic('book',19)} Martín y Luna</h3></div><p class="sub">Pick an adventure. Each story opens in a new tab.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:16px">
+      ${PT_STORIES.map(story=>`<a class="card" style="padding:12px" href="${PT_STORY_SITE}${story.page}" target="_blank" rel="noopener noreferrer">
+        <img src="${PT_STORY_SITE}images/covers/${story.cover}.webp" width="240" height="240" loading="lazy" alt="" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin-bottom:8px">
+        <strong lang="es">Martín y Luna en ${story.place}</strong><div class="sub" style="margin:4px 0 0">${story.label} ↗</div></a>`).join('')}
+    </div>
+  </section>
+  <section class="card lib"><div class="ch"><h3>${pic('lib',19)} Teacher printables</h3></div>${ptLibGrid(99,false)}</section>
+ </div>`;
+}
 function ptKidProgress(k){ return ptKidTop(k,'My progress','Look how far you have come!')+`<div class="page">${ptKidProgCard(k)}</div>`; }
 
 /* ======================= modals ======================= */
@@ -1078,13 +1098,13 @@ window.Portal=Portal;
 /* ---------- Casita pilot (kid bank + La casita), only for children with portal_features.casita = true ---------- */
 PI.wallet='<path d="M4 7.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 18z"/><path d="M4 7.5 15.5 4.5v3"/><circle cx="16" cy="13.5" r="1.2"/>';
 PI.casita='<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/>';
-const PT_CASITA_V='20261214d';
+const PT_CASITA_V='20261215-tour';
 const PT_KID_NAV_CASITA=[['home','Home','home'],['classes','My classes','video'],['homework','Homework','hw'],['vocab','Vocabulary','book'],['bank','<span lang="es">Mi banco</span>','wallet'],['casita','<span lang="es">Mi casita</span>','casita'],['library','Library','lib'],['progress','My progress','prog']];
-const PT_KID_MBAR_CASITA=[['home','Home','home'],['classes','Classes','video'],['casita','<span lang="es">Mi casita</span>','casita'],['homework','Homework','hw'],['vocab','Vocabulary','book']];
+const PT_KID_MBAR_CASITA=[['home','Home','home'],['classes','Classes','video'],['casita','<span lang="es">Mi casita</span>','casita'],['homework','Homework','hw'],['vocab','Vocabulary','book'],['library','Library','lib']];
 function ptCasitaOn(k){ return !!(k&&k.profile&&PT.feat&&PT.feat[k.profile.id]); }
 function ptKidFrame(page,title){ return `<div class="kframe" data-kframe="${page}"><iframe src="casita/${page}.html?v=${PT_CASITA_V}" title="${title}" lang="es" data-kframe="${page}"></iframe></div>`; }
 /* 2026-12-14: for flagged children the kid home is the game town (casita/pueblo.html) and Mi casita opens the new casita game (casita-v2-preview) */
-function ptKidTown(k){ return townClass(k)+ptKidFrame('pueblo','Mi pueblo'); }
+function ptKidTown(k){ return townClass(k)+`<div class="page" style="margin:12px 0">${ptKidStoryLink()}</div>`+ptKidFrame('pueblo','Mi pueblo'); }
 function ptKidCasita(k){ return `<div class="kframe kgame" data-kframe="casita2"><div class="kbar" lang="es"><button type="button" data-kback onclick="Portal.go('home')">‹ Al pueblo</button><button type="button" class="alt" data-kbank onclick="Portal.go('bank')">Mi banco</button></div><iframe src="casita-v2-preview/index.html?v=${PT_CASITA_V}" title="Mi casita" lang="es" data-kframe="casita2" allow="autoplay"></iframe></div>`; }
 function ptKidBank(k){ return ptKidFrame('bank','Mi banco'); }
 /* bridge for the same-origin casita pages: only the three kid RPCs; the server re-checks family + flag on every call */
