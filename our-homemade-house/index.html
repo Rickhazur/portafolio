@@ -453,6 +453,7 @@ body.cmOpen{overflow:hidden}
 .phChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.phChips .btn{font-size:12px;text-transform:none;letter-spacing:0}
 @media (max-width:720px){.cmpPick{grid-template-columns:1fr}.aeToggles{grid-template-columns:1fr}}
 </style>
+<style>/* equipo · team messages */.tmBadge{display:inline-block;min-width:18px;padding:1px 6px;margin-left:6px;border-radius:999px;background:#C9A24A;color:#243F35;font-size:11.5px;font-weight:700;line-height:1.4;vertical-align:middle}.tmThread{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 6px;border:0;border-top:1px solid var(--line,#ddd);background:none;cursor:pointer}.tmThread:hover{background:rgba(127,150,127,.08)}.tmAv{width:38px;height:38px;border-radius:50%;background:#E9DCC2;color:#6B5220;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}.tmInfo{flex:1;min-width:0}.tmInfo b{display:block}.tmInfo small{display:block;color:var(--muted,#66736C);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tmList{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding:6px 2px}.tmMsg{max-width:78%;padding:9px 13px;border-radius:14px;border:1px solid var(--line,#ddd)}.tmMsg.mine{align-self:flex-end;background:#E4EBE4}.tmMsg.theirs{align-self:flex-start;background:#FBFBF7}.tmMeta{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12.5px}.tmMeta small{color:var(--muted,#66736C)}.tmNew{font-size:11px;font-weight:700;background:#EFE6CC;color:#6B5220;border-radius:999px;padding:1px 7px}.tmBody{white-space:pre-wrap;margin-top:3px;overflow-wrap:anywhere}@media (max-width:700px){.tmMsg{max-width:92%}}</style>
 <link rel="stylesheet" href="welcome.css"><script src="hub.js"></script></head>
 <body>
 <header class="top">
@@ -1963,7 +1964,7 @@ function toast(m){const el=document.getElementById('toast'); el.textContent=m; e
 function openDlg(html){document.getElementById('dlgContent').innerHTML=html; const d=document.getElementById('dlg'); if(!d.open) d.showModal()}
 function closeDlg(){const d=document.getElementById('dlg'); if(d.open) d.close()}
 function setUser(u){ if(!isOwner()) return; DB.user=u; UI.userFor=SESSION&&SESSION.user?SESSION.user.email:''; saveUI(); render()}   /* local only: never saved to the shared row */
-function go(v){ if(v==='payments'&&!isOwner()) v='today'; if(v==='curriculum') v='today'; if(v==='classes') UI.openClass=''; DB.view=v; saveUI(); render(); window.scrollTo({top:0}); if(v==='messages'||v==='settings') loadMailCloud(false); }
+function go(v){ if(v==='equipo'&&typeof tmLoad==='function') setTimeout(()=>{ tmLoad(true); if(!isOwner()) tmMarkRead(); },0); if(v==='payments'&&!isOwner()) v='today'; if(v==='curriculum') v='today'; if(v==='classes') UI.openClass=''; DB.view=v; saveUI(); render(); window.scrollTo({top:0}); if(v==='messages'||v==='settings') loadMailCloud(false); }
 function pickUser(session){ if(String(session&&session.user&&session.user.email||'').trim().toLowerCase()!==OWNER_EMAIL) return 'Ricardo'; const em=session&&session.user?session.user.email:''; if(UI.userFor===em&&(UI.user==='Samantha'||UI.user==='Ricardo')) return UI.user; return nameFromSession(session); }
 function isExampleItem(kind,item){ const m=LEGACY_DEMO[kind]; if(!m) return false; return Array.isArray(m)?m.includes(item.id):(item.id in m && m[item.id]===(item.name!==undefined?item.name:item.title)); }
 function hasExampleData(){return DB.families.some(f=>isExampleItem('families',f))||DB.students.some(s=>isExampleItem('students',s))||DB.classes.some(c=>isExampleItem('classes',c))||DB.units.some(u=>isExampleItem('units',u))}
@@ -2694,7 +2695,7 @@ function doRemoveExample(){
 }
 
 /* ---------- views ---------- */
-const VIEWS=[['today','Today'],['families','Families'],['classes','Classes'],['payments','Payments'],['messages','Messages'],['pmsg','Mensajes (app)'],['tracker','Student Tracker'],['schedule','Schedule'],['mygroup','My Group'],['reminders','Reminders'],['settings','Settings']];
+const VIEWS=[['today','Today'],['families','Families'],['classes','Classes'],['payments','Payments'],['messages','Messages'],['pmsg','Mensajes (app)'],['equipo','Equipo'],['tracker','Student Tracker'],['schedule','Schedule'],['mygroup','My Group'],['reminders','Reminders'],['settings','Settings']];
 function remOn(id){const a=DB.automations.find(x=>x.id===id); return !a||a.on}
 const PLAN_TITLES=['Warm-up','Presentation','Practice','Wrap-up'];
 function emptyPlan(){ return PLAN_TITLES.map((title,i)=>({id:'p'+(i+1),title:title,text:'',materials:''})); }
@@ -3378,6 +3379,75 @@ function pmSentHtml(){
    <div class="pmBody">${esc(m.body)}</div>
    <ul class="pmFams">${rows.slice().sort((a,b)=>String((famById(a.family_id)||{}).name||a.family_id).localeCompare(String((famById(b.family_id)||{}).name||b.family_id))).map(x=>`<li><span>${esc((famById(x.family_id)||{}).name||x.family_id)}</span>${x.read_at?`<span class="pill ok">✓ Leído · Read ${esc(pmFmt(x.read_at))}</span>`:`<span class="pill mute">Sin leer · Unread</span>`}</li>`).join('')}</ul></details>`; }).join('');
 }
+/* ---------- Equipo · Team messages (staff only; private thread teacher <-> Samantha). Migration 019. No email, no WhatsApp. ---------- */
+const TM={rows:null,threads:null,sel:'',draft:'',busy:false,err:'',loading:false,timer:null,unread:0};
+function tmWhen(ts){ const d=new Date(ts); return d.toLocaleDateString('es-CO',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}); }
+function tmStaff(){ return appEntered && !document.body.classList.contains('portalMode') && !!SESSION; }
+async function tmLoad(force){
+ if(!SB||!SESSION||TM.loading) return; if(TM.rows&&!force) return;
+ TM.loading=true;
+ try{
+  const [t,m]=await Promise.all([SB.rpc('staff_message_threads'),SB.from('staff_messages').select('id,teacher_id,sender_id,body,created_at,read_at').order('created_at',{ascending:true}).limit(1000)]);
+  if(t.error) throw t.error; if(m.error) throw m.error;
+  TM.threads=t.data||[]; TM.rows=m.data||[]; TM.err='';
+ }catch(e){ TM.err='No se pudieron cargar los mensajes del equipo. · Could not load team messages.'; if(!TM.rows) TM.rows=[]; if(!TM.threads) TM.threads=[]; }
+ TM.loading=false;
+ const me=SESSION&&SESSION.user?SESSION.user.id:'';
+ TM.unread=(TM.rows||[]).filter(x=>!x.read_at&&x.sender_id!==me).length;
+ tmBadge();
+ if(DB.view==='equipo'&&tmStaff()){ if(TM.sel||!isOwner()) tmMarkRead(); const ta=document.getElementById('tm-body'); if(!(ta&&document.activeElement===ta)) render(); }
+}
+function tmBadge(){
+ const b=document.querySelector('#nav button[data-view="equipo"]'); if(!b) return;
+ let s=b.querySelector('.tmBadge');
+ if(TM.unread>0){ if(!s){ s=document.createElement('span'); s.className='tmBadge'; b.appendChild(s); } s.textContent=TM.unread>9?'9+':String(TM.unread); s.setAttribute('aria-label',TM.unread+' mensajes nuevos'); }
+ else if(s) s.remove();
+}
+async function tmMarkRead(){
+ const tid=isOwner()?TM.sel:(SESSION&&SESSION.user?SESSION.user.id:''); if(!tid||!SB) return;
+ const me=SESSION.user.id; const pend=(TM.rows||[]).filter(x=>x.teacher_id===tid&&!x.read_at&&x.sender_id!==me); if(!pend.length) return;
+ try{ const r=await SB.rpc('staff_messages_mark_read',{p_teacher:tid}); if(r.error) return; const now=new Date().toISOString(); pend.forEach(x=>x.read_at=now);
+  TM.unread=(TM.rows||[]).filter(x=>!x.read_at&&x.sender_id!==me).length; tmBadge(); }catch(e){}
+}
+function tmOpen(tid){ TM.sel=tid; TM.draft=''; render(); tmMarkRead(); }
+function tmBack(){ TM.sel=''; render(); }
+async function tmSend(){
+ const ta=document.getElementById('tm-body'); const body=(ta?ta.value:TM.draft).trim(); if(!body||TM.busy) return;
+ const tid=isOwner()?TM.sel:(SESSION&&SESSION.user?SESSION.user.id:''); if(!tid) return;
+ TM.busy=true; TM.draft=body; render();
+ try{ const r=await SB.from('staff_messages').insert({teacher_id:tid,body:body}).select('id,teacher_id,sender_id,body,created_at,read_at').single(); if(r.error) throw r.error;
+  TM.rows=(TM.rows||[]).concat([r.data]); TM.draft=''; TM.err=''; }
+ catch(e){ TM.err='No se pudo enviar el mensaje. Intenta otra vez. · Could not send the message.'; }
+ TM.busy=false; render();
+}
+function tmStart(){ if(TM.timer) return; TM.timer=setInterval(()=>{ if(tmStaff()&&document.visibilityState!=='hidden') tmLoad(true); },60000); setTimeout(()=>tmLoad(true),2500); }
+function tmThreadHtml(tid,title){
+ const me=SESSION&&SESSION.user?SESSION.user.id:''; const ms=(TM.rows||[]).filter(x=>x.teacher_id===tid);
+ let h='';
+ if(isOwner()) h+='<button type="button" class="btn small ghost" onclick="tmBack()" style="margin-bottom:10px">← Conversaciones · Threads</button>';
+ h+='<div class="listRow" data-tm-thread="'+esc(tid)+'"><h3>'+esc(title)+'</h3>'+
+  '<div class="tmList" id="tmList">'+(ms.length?ms.map(m=>{ const mine=m.sender_id===me; return '<div class="tmMsg '+(mine?'mine':'theirs')+'" data-tm-msg="'+esc(m.id)+'"><div class="tmMeta"><b>'+(mine?'Tú · You':esc(isOwner()?((TM.threads.find(t=>t.teacher_id===tid)||{}).teacher_name||'Profesor'):'Samantha'))+'</b><small>'+esc(tmWhen(m.created_at))+'</small>'+(!mine&&!m.read_at?'<span class="tmNew">Nuevo · New</span>':'')+'</div><div class="tmBody">'+esc(m.body)+'</div></div>'; }).join(''):'<p class="help">Todavía no hay mensajes. Escribe el primero. · No messages yet. Write the first one.</p>')+'</div>'+
+  '<div class="picker" style="max-width:none;margin-top:12px"><label for="tm-body">Escribe un mensaje · Write a message</label><textarea id="tm-body" rows="3" maxlength="4000" oninput="TM.draft=this.value" style="width:100%">'+esc(TM.draft)+'</textarea></div>'+
+  '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn" id="tm-send" '+(TM.busy?'disabled':'')+' onclick="tmSend()" style="width:auto;padding:0 22px">'+(TM.busy?'Enviando…':'Enviar · Send')+'</button><button type="button" class="btn small ghost" onclick="tmLoad(true)">Actualizar · Refresh</button></div></div>';
+ setTimeout(()=>{ const l=document.getElementById('tmList'); if(l) l.scrollTop=l.scrollHeight; },0);
+ return h;
+}
+function viewEquipo(){
+ if(!TM.rows&&!TM.loading) tmLoad(false);
+ let h='<div class="sectionHead first"><h2>Equipo <span class="help" style="font-size:15px">· Team messages</span></h2></div><p class="lede">'+(isOwner()?'Mensajes privados con cada profesor. Solo tú y ese profesor pueden leerlos.':'Mensajes privados con Samantha. Solo ustedes dos pueden leerlos.')+' No se envía ningún correo ni WhatsApp. <span style="display:block">'+(isOwner()?'Private messages with each teacher. Only you and that teacher can read them.':'Private messages with Samantha. Only the two of you can read them.')+' No email or WhatsApp is sent.</span></p>';
+ if(TM.err) h+='<div class="statusBox warn" role="status">'+esc(TM.err)+'</div>';
+ if(TM.rows===null) return h+'<p class="help">Cargando… · Loading…</p>';
+ const me=SESSION&&SESSION.user?SESSION.user.id:'';
+ if(!isOwner()){ const t=(TM.threads||[])[0]; if(!t) return h+'<p class="help">No hay conversación disponible. · No thread available.</p>'; return h+tmThreadHtml(t.teacher_id,'Samantha'); }
+ if(TM.sel&&(TM.threads||[]).some(t=>t.teacher_id===TM.sel)){ const t=TM.threads.find(x=>x.teacher_id===TM.sel); return h+tmThreadHtml(t.teacher_id,t.teacher_name); }
+ const th=TM.threads||[];
+ if(!th.length) return h+'<p class="help">Todavía no hay profesores en el equipo. · No teachers on the team yet.</p>';
+ h+='<div class="listRow"><h3>Conversaciones <span class="help" style="margin:0">· Threads</span></h3>'+th.map(t=>{
+  const ms=(TM.rows||[]).filter(x=>x.teacher_id===t.teacher_id); const last=ms[ms.length-1]; const un=ms.filter(x=>!x.read_at&&x.sender_id!==me).length;
+  return '<button type="button" class="tmThread" data-tm-open="'+esc(t.teacher_id)+'" onclick="tmOpen(\''+esc(t.teacher_id)+'\')"><span class="tmAv">'+esc((t.teacher_name||'?')[0])+'</span><span class="tmInfo"><b>'+esc(t.teacher_name)+'</b><small>'+(last?esc((last.sender_id===me?'Tú: ':'')+last.body.slice(0,90))+' · '+esc(tmWhen(last.created_at)):'Sin mensajes · No messages yet')+'</small></span>'+(un?'<span class="tmBadge">'+un+'</span>':'')+'</button>'; }).join('')+'</div>';
+ return h;
+}
+
 function viewPmsg(){
  if(!PM.sent&&!PM.loading) pmLoad(false); if(!PS.parents&&!PS.loading) psLoad(false);
  const fams=visibleFamilies().slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'en',{sensitivity:'base'})), tg=pmTargets();
@@ -3589,9 +3659,10 @@ function render(){
  const act=visF.filter(f=>f.status==='active').length;
  document.getElementById('stats').innerHTML=`<div class="stat"><b>${act}</b><span>Active families</span></div><div class="stat"><b>${visS.length}</b><span>Children</span></div><div class="stat"><b>${visC.length}</b><span>Classes</span></div><div class="stat"><b>${reportsDue()}</b><span>Reports to send</span></div>`;
  const nav=document.getElementById('nav'); nav.innerHTML=VIEWS.filter(v=>v[0]!=='payments'||isOwner()).map(v=>`<button class="${DB.view===v[0]?'on':''}" data-view="${v[0]}" onclick="go('${v[0]}')" ${DB.view===v[0]?'aria-current="page"':''}>${esc(v[1])}</button>`).join('');
+ tmBadge();
  const on=nav.querySelector('.on'); if(on) nav.scrollLeft=Math.max(0,on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2);
  renderSyncBar();
- const el=document.getElementById('view'); const fn={today:viewToday,families:viewFamilies,classes:viewClasses,payments:(isOwner()?viewPayments:viewToday),messages:viewMessages,pmsg:viewPmsg,tracker:viewTracker,schedule:viewSchedule,mygroup:viewMyGroup,reminders:viewReminders,settings:viewSettings}[DB.view]||viewToday;
+ const el=document.getElementById('view'); const fn={today:viewToday,families:viewFamilies,classes:viewClasses,payments:(isOwner()?viewPayments:viewToday),messages:viewMessages,pmsg:viewPmsg,tracker:viewTracker,schedule:viewSchedule,mygroup:viewMyGroup,reminders:viewReminders,settings:viewSettings,equipo:viewEquipo}[DB.view]||viewToday;
  el.innerHTML=fn();
  applyPending();
 }
@@ -3655,6 +3726,7 @@ function enterApp(session){
  if(wantsCloud()) setTimeout(()=>pullFromSupabase(false),0);
  setTimeout(()=>loadMailCloud(false),1200);
  if(typeof psLoad==='function') setTimeout(()=>psLoad(false),1500);
+ if(typeof tmStart==='function') tmStart();
 }
 async function doPasswordLogin(ev){
  if(ev) ev.preventDefault();
