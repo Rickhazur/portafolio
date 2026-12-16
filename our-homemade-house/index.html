@@ -817,7 +817,7 @@ async function portalEnter(session){
  ptPaint('<div class="center"><div class="mbox"><img src="'+PORTAL_LOGO+'" alt="Our Homemade House"><h2>One moment…</h2><p class="ms">Opening your family portal.</p></div></div>');
  await ptLoad();
  if(PT.data){ try{ const k=JSON.parse(localStorage.getItem(PT_KID_KEY)||'null'); if(k&&k.fam===PT.data.family.id&&(PT.data.children||[]).some(c=>c.id===k.child)) PT.kid=k.child; else localStorage.removeItem(PT_KID_KEY); }catch(e){} }
- ptRender(); ptLoadLib().then(()=>{ if(PT.view!=='bones'&&!(PT.kid&&(PT.view==='casita'||PT.view==='bank'||(PT.view==='home'&&ptCasitaOn(ptKidNow()))))) ptRender(); }); // preserve in-progress activities
+ ptRender(); ptLoadLib().then(()=>{ if(PT.view!=='heart'&&PT.view!=='bones'&&!(PT.kid&&(PT.view==='casita'||PT.view==='bank'||(PT.view==='home'&&ptCasitaOn(ptKidNow()))))) ptRender(); }); // preserve in-progress activities
  if(PT.kid) ptActivity(PT.kid,'visit');
 }
 function portalExit(){ if(!PT.on) return; PT.on=false; PT.data=null; PT.kid=''; PT.lib=null; PT.modal=''; document.body.classList.remove('portalMode'); const h=document.getElementById('portalRoot'); if(h){ h.hidden=true; if(h.shadowRoot){ h.shadowRoot.getElementById('pt').innerHTML=''; h.shadowRoot.getElementById('ptm').innerHTML=''; } } }
@@ -851,8 +851,8 @@ function ptRender(){
  if(PT.kid&&!kidMode){ PT.kid=''; try{localStorage.removeItem(PT_KID_KEY)}catch(e){} }
  ptPaint(kidMode?ptStudentShell():ptParentShell());
 }
-function ptNav(items,isKid){ return items.map(([v,l,i])=>`<button class="nv ${PT.view===v||(v==='library'&&(PT.view==='book'||PT.view==='colores'||PT.view==='bones'))?'on':''}" data-pview="${v}" onclick="Portal.go('${v}')" ${PT.view===v?'aria-current="page"':''}>${pic(i)}<span>${l}</span>${ptBdg(v)}</button>`).join(''); }
-function ptMbar(items){ return `<nav class="mbar" aria-label="Sections">${items.filter(x=>x[0]!=='progress'&&x[0]!=='children'||items.length<=7).slice(0,7).map(([v,l,i])=>`<button class="${PT.view===v||(v==='library'&&(PT.view==='book'||PT.view==='colores'||PT.view==='bones'))?'on':''}" data-mv="${v}" onclick="Portal.go('${v}')">${pic(i,22)}<span>${l.replace('Weekly ','')}</span>${ptBdg(v)}</button>`).join('')}</nav>`; }
+function ptNav(items,isKid){ return items.map(([v,l,i])=>`<button class="nv ${PT.view===v||(v==='library'&&(PT.view==='book'||PT.view==='colores'||PT.view==='bones'||PT.view==='heart'))?'on':''}" data-pview="${v}" onclick="Portal.go('${v}')" ${PT.view===v?'aria-current="page"':''}>${pic(i)}<span>${l}</span>${ptBdg(v)}</button>`).join(''); }
+function ptMbar(items){ return `<nav class="mbar" aria-label="Sections">${items.filter(x=>x[0]!=='progress'&&x[0]!=='children'||items.length<=7).slice(0,7).map(([v,l,i])=>`<button class="${PT.view===v||(v==='library'&&(PT.view==='book'||PT.view==='colores'||PT.view==='bones'||PT.view==='heart'))?'on':''}" data-mv="${v}" onclick="Portal.go('${v}')">${pic(i,22)}<span>${l.replace('Weekly ','')}</span>${ptBdg(v)}</button>`).join('')}</nav>`; }
 
 
 /* ======== Family messages (2026-12-14): parent inbox. Kid mode never shows it. ======== */
@@ -933,7 +933,12 @@ function ptScienceShelf(){
  .boneCase i{flex:1 1 240px;position:relative;background:url(juegos/bones/cover.svg) center/cover;min-height:180px;align-self:stretch}
  .boneCase img{position:absolute;bottom:0;right:0;width:32%;height:67%;object-fit:contain;object-position:bottom}
  </style><div class="mlhead"><h2>Science Lab</h2><p>Science in English</p></div>
- <button type="button" class="boneCase" data-ic-open="bones" onclick="Portal.go('bones')"><span><small>CASE 01 · HUMAN BODY</small><strong>Bone Detectives</strong>Explore the skeletal system with Michi. Can you build an arm that bends?<b>Start mission →</b></span><i aria-hidden="true"><img src="juegos/colores/assets/michi_feliz.webp" alt=""></i></button></section>`;
+ <button type="button" class="boneCase" data-ic-open="bones" onclick="Portal.go('bones')"><span><small>CASE 01 · HUMAN BODY</small><strong>Bone Detectives</strong>Explore the skeletal system with Michi. Can you build an arm that bends?<b>Start mission →</b></span><i aria-hidden="true"><img src="juegos/colores/assets/michi_feliz.webp" alt=""></i></button>
+ <button type="button" class="boneCase" style="background:#552146;box-shadow:0 6px #bf3156" data-ic-open="heart" onclick="Portal.go('heart')"><span><small style="color:#ffd68a">CASE 02 · HUMAN BODY</small><strong>Ruby’s Heart Lab</strong>Power a heartbeat, deliver oxygen and test a running heart.<b>Start mission →</b></span><i style="background:radial-gradient(circle,#fff4ba,#ff997b)"><img style="width:100%;height:94%;object-position:center" src="juegos/heart/ruby.svg" alt=""></i></button></section>`;
+}
+function ptHeart(k){
+ const title='Ruby’s Heart Lab',sub='Science in English · How your heart works';
+ return (k?ptKidTop(k,title,sub):ptTop(title,sub,''))+`<div class="page"><div class="card mlbook mlgame ${k?'mlkid':'par'}" data-ml-reader><div class="mlbar"><button type="button" class="mla" onclick="Portal.go('library')">‹ Library</button><span class="mlsp"></span><button type="button" class="mla" data-ml-full onclick="Portal.bookFull()" aria-pressed="false">⛶ Full screen</button></div><iframe class="mlframe" src="juegos/heart/index.html" title="Ruby’s Heart Lab" lang="en" allowfullscreen></iframe></div></div>`;
 }
 function ptBones(k){
  const head=k?ptKidTop(k,'Bone Detectives','Science in English · The skeletal system'):ptTop('Bone Detectives','Science in English · The skeletal system','');
@@ -951,7 +956,7 @@ function ptMLFeatured(){
 /* ======================= PARENT ======================= */
 function ptParentShell(){
  const d=ptD(), me=d.me||{}, nm=me.name||d.family.parents||'', first=pFirst(nm)||'there';
- const views={home:ptParentHome,children:ptParentChildren,schedule:ptParentSchedule,reports:ptParentReports,messages:ptParentMessages,homework:ptParentHomework,library:ptParentLibrary,book:ptParentBook,colores:ptParentGame,bones:()=>ptBones(),payments:ptParentPayments};
+ const views={home:ptParentHome,children:ptParentChildren,schedule:ptParentSchedule,reports:ptParentReports,messages:ptParentMessages,homework:ptParentHomework,library:ptParentLibrary,book:ptParentBook,colores:ptParentGame,heart:()=>ptHeart(),bones:()=>ptBones(),payments:ptParentPayments};
  if(!views[PT.view]) PT.view='home';
  const ini=nm?nm.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join(''):'P';
  return `<div class="proot pp"><div class="app parent c2" data-portal="parent">
@@ -1050,7 +1055,7 @@ function ptLibGrid(max,parent){
 /* ======================= STUDENT (kid mode) ======================= */
 function ptKidNow(){ return ptKids().find(k=>k.profile&&k.profile.id===PT.kid)||null; }
 function ptStudentShell(){
- const k=ptKidNow(); const views={home:ptKidHome,classes:ptKidClasses,homework:ptKidHomework,vocab:ptKidVocab,library:ptKidLibrary,book:ptKidBook,colores:ptKidGame,bones:ptBones,progress:ptKidProgress};
+ const k=ptKidNow(); const views={home:ptKidHome,classes:ptKidClasses,homework:ptKidHomework,vocab:ptKidVocab,library:ptKidLibrary,book:ptKidBook,colores:ptKidGame,heart:ptHeart,bones:ptBones,progress:ptKidProgress};
  const cas=ptCasitaOn(k); if(cas){ views.home=ptKidTown; views.bank=ptKidBank; views.casita=ptKidCasita; ptSyncSoon(900); }
  if(!views[PT.view]) PT.view='home';
  const c=ptClassesOf(k.sid)[0];

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruby’s Heart Lab • Science Lab</title>
+<link rel="stylesheet" href="heart.css">
+<header><strong><span>♥</span> Ruby’s Heart Lab</strong><button id="sound">▶ Listen</button></header>
+<main>
+<nav aria-label="Lesson steps"></nav>
+<article>
+<figure>
+<svg id="heart" viewBox="0 0 440 424" role="img" aria-label="Simplified heart from the front. The body's right is on your left.">
+<defs>
+<linearGradient id="muscle" x2=".75" y2="1"><stop stop-color="#ff9683"/><stop offset=".5" stop-color="#fa5362"/><stop offset="1" stop-color="#bd1c4d"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#4897da"/><stop offset="1" stop-color="#2850ac"/></linearGradient>
+<linearGradient id="rose" x2="0" y2="1"><stop stop-color="#ec4061"/><stop offset="1" stop-color="#a81241"/></linearGradient>
+</defs>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#c43152" stroke-width="23" d="M213 82L206 34M243 78L251 25M269 85L297 46"/>
+<path stroke="url(#muscle)" stroke-width="48" d="M255 202C259 108 177 134 203 83S323 64 303 177"/>
+<path stroke="#ffb5a6" stroke-width="7" d="M193 89Q206 48 255 57"/>
+<path stroke="url(#blue)" stroke-width="42" d="M145 174L132 69M169 240Q173 119 336 96"/>
+<path stroke="#9ceaff" stroke-width="7" d="M123 72L129 126M222 138Q273 100 333 89"/>
+<path stroke="#ec4161" stroke-width="26" d="M293 174L366 142M305 203L377 184"/>
+</g>
+<g id="pump">
+<path fill="url(#muscle)" stroke="#b73957" stroke-width="4" d="M213 152C118 74 48 205 105 280Q148 356 278 390C337 409 367 235 342 177Q312 106 213 152Z"/>
+<g stroke="#fff2df" stroke-width="5" stroke-linejoin="round">
+<path class="room" fill="url(#blue)" d="M200 216Q137 207 101 224C85 135 172 116 197 171Z"/>
+<path class="room vent" fill="url(#blue)" d="M103 238Q146 220 202 232Q213 291 237 352Q119 311 103 238Z"/>
+<path class="room" fill="url(#rose)" d="M223 215L226 165Q318 115 331 211Q274 196 223 215Z"/>
+<path class="room vent" fill="url(#rose)" d="M225 231Q260 215 320 226Q326 310 278 362Q241 334 225 231Z"/>
+</g>
+<g fill="white" font-weight="900" font-family="system-ui" text-anchor="middle" font-size="23"><text x="153" y="186">1</text><text x="167" y="275">2</text><text x="272" y="184">3</text><text x="275" y="278">4</text></g>
+<g stroke="#ffda5e" stroke-width="9" stroke-linecap="round" fill="none" id="gates"><path d="M128 221L151 241M174 221L151 241M249 219L270 239M291 219L270 239"/></g>
+<path fill="none" stroke="#ffafa1" stroke-width="6" stroke-linecap="round" d="M329 283Q327 328 296 371"/>
+</g>
+<g id="arrows" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#2850ac" d="M85 85V132L75 122M85 132L95 122M300 68L345 58L331 49M345 58L337 72"/>
+<path stroke="#b91e47" d="M403 127L368 116L375 131M368 116L384 109M170 58L163 16L154 31M163 16L177 26"/>
+</g></svg>
+<div id="demo" hidden></div>
+<img src="ruby.svg" alt="Ruby the red blood cell" id="ruby">
+<div id="caption">Heart model · front view</div>
+</figure>
+<section><small id="label"></small><h1></h1><p id="question"></p>
+<div id="actions"></div><div id="feedback" role="status"></div>
+<footer><button id="back">← Back</button><button id="next">Next →</button></footer>
+</section></article>
+<details><summary>For grown-ups · Grade 4 science guide</summary>
+<p>Plan for 15–20 minutes. Ask your child to trace the path, describe what a valve does and use a measured difference to explain how a faster pump helps working muscles. Tomorrow, draw the loop again without labels.</p>
+<p>This model shows four chambers and the two valves between them. Two more valves guard the exits. Blue represents oxygen-poor blood, which is actually dark red. The heart’s right side appears on your left. Sizes, timing and paths are simplified. The experiments use pretend rates, not health targets.</p>
+<p>Practices structure and function and reasoning from evidence in NGSS 4-LS1-1. <a href="https://www.nhlbi.nih.gov/health/heart/blood-flow" target="_blank" rel="noopener">Explore the science with NHLBI</a>. Synthetic US English narration. Progress lasts for this visit.</p></details>
+</main><script src="heart.js"></script></html>
