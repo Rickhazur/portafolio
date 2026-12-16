@@ -917,6 +917,11 @@ function ptArtColores(){ return `<svg viewBox="0 0 240 130" class="icart" aria-h
 function ptInteractive(kid){
  return `<section class="mlsec icsec${kid?'':' par'}" data-lib="interactive" aria-label="Clases interactivas · Interactive classes"><div class="mlhead"><h2><span class="libico" aria-hidden="true">🎮</span> <span lang="es">Clases interactivas</span> <span class="libdot">·</span> <span class="liben">Interactive classes</span></h2><p>${kid?'<span lang="es">¡Aprende español jugando!</span> · Learn Spanish by playing!':'Play-and-learn games in Spanish for your children. <span lang="es">¡Aprende español jugando!</span>'}</p></div><div class="icgrid">
   <button type="button" class="icc open" data-ic-open="colores" onclick="Portal.game('colores')" aria-label="Play Los colores con Michi · The colors with Michi">${ptArtColores()}<span class="ict" lang="es">Los colores con Michi</span><small>The colors with Michi · 4 games</small><span class="icgo">▶ <span lang="es">¡Jugar!</span> · Play</span></button>
+  <button type="button" class="icc open" data-song="michi" onclick="const d=this.getRootNode().getElementById('michiSong');d.showModal();d.querySelector('video').play().catch(()=>{})"><img src="juegos/colores/michi-poster.webp" style="width:100%;border-radius:14px" alt=""><span class="ict" lang="es">Canta con Michi</span><small>English &amp; Spanish · 1 min</small><span>▶ Sing along</span></button>
+  <dialog id="michiSong" aria-label="Canta con Michi" style="border:none;border-radius:20px;background:#fffaf0;width:min(94vw,980px);padding:12px" onclose="this.querySelector('video').pause()">
+   <form method="dialog" style="text-align:right;margin-bottom:8px"><button type="submit" class="btn small">Close ✕</button></form>
+   <video controls playsinline preload="none" poster="juegos/colores/michi-poster.webp" style="display:block;width:100%;max-height:75vh;background:#102f45;border-radius:12px" src="juegos/colores/Canta-con-Michi.mp4"><track kind="captions" label="English &amp; español" srclang="es" src="juegos/colores/canta.vtt"></video>
+  </dialog>
   <div class="icc soon" data-ic-soon="numeros" role="group" aria-label="Los números: coming soon"><span class="icemoji" aria-hidden="true">🔢</span><span class="ict" lang="es">Los números</span><small>Numbers</small><span class="mlsoon"><span lang="es">Muy pronto</span> · Coming soon</span></div>
   <div class="icc soon" data-ic-soon="animales" role="group" aria-label="Los animales: coming soon"><span class="icemoji" aria-hidden="true">🐶</span><span class="ict" lang="es">Los animales</span><small>Animals</small><span class="mlsoon"><span lang="es">Muy pronto</span> · Coming soon</span></div>
  </div></section>`;
@@ -3380,17 +3385,25 @@ function pmSentHtml(){
    <ul class="pmFams">${rows.slice().sort((a,b)=>String((famById(a.family_id)||{}).name||a.family_id).localeCompare(String((famById(b.family_id)||{}).name||b.family_id))).map(x=>`<li><span>${esc((famById(x.family_id)||{}).name||x.family_id)}</span>${x.read_at?`<span class="pill ok">✓ Leído · Read ${esc(pmFmt(x.read_at))}</span>`:`<span class="pill mute">Sin leer · Unread</span>`}</li>`).join('')}</ul></details>`; }).join('');
 }
 /* ---------- Equipo · Team messages (staff only; private thread teacher <-> Samantha). Migration 019. No email, no WhatsApp. ---------- */
-const TM={rows:null,threads:null,sel:'',draft:'',busy:false,err:'',loading:false,timer:null,unread:0};
+function tmEmpty(){return {rows:null,threads:null,sel:'',draft:'',busy:false,err:'',loading:false,timer:null,unread:0};}
+let TM=tmEmpty();
+function tmReset(){
+ clearInterval(TM.timer); TM=tmEmpty();
+ if(DB.view==='equipo')document.getElementById('view')?.replaceChildren();
+ document.querySelector('#nav .tmBadge')?.remove();
+}
 function tmWhen(ts){ const d=new Date(ts); return d.toLocaleDateString('es-CO',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}); }
 function tmStaff(){ return appEntered && !document.body.classList.contains('portalMode') && !!SESSION; }
 async function tmLoad(force){
+ const state=TM;
  if(!SB||!SESSION||TM.loading) return; if(TM.rows&&!force) return;
  TM.loading=true;
  try{
   const [t,m]=await Promise.all([SB.rpc('staff_message_threads'),SB.from('staff_messages').select('id,teacher_id,sender_id,body,created_at,read_at').order('created_at',{ascending:true}).limit(1000)]);
+  if(state!==TM)return;
   if(t.error) throw t.error; if(m.error) throw m.error;
   TM.threads=t.data||[]; TM.rows=m.data||[]; TM.err='';
- }catch(e){ TM.err='No se pudieron cargar los mensajes del equipo. · Could not load team messages.'; if(!TM.rows) TM.rows=[]; if(!TM.threads) TM.threads=[]; }
+ }catch(e){ if(state!==TM)return; TM.err='No se pudieron cargar los mensajes del equipo. · Could not load team messages.'; if(!TM.rows) TM.rows=[]; if(!TM.threads) TM.threads=[]; }
  TM.loading=false;
  const me=SESSION&&SESSION.user?SESSION.user.id:'';
  TM.unread=(TM.rows||[]).filter(x=>!x.read_at&&x.sender_id!==me).length;
@@ -3412,12 +3425,13 @@ async function tmMarkRead(){
 function tmOpen(tid){ TM.sel=tid; TM.draft=''; render(); tmMarkRead(); }
 function tmBack(){ TM.sel=''; render(); }
 async function tmSend(){
+ const state=TM;
  const ta=document.getElementById('tm-body'); const body=(ta?ta.value:TM.draft).trim(); if(!body||TM.busy) return;
  const tid=isOwner()?TM.sel:(SESSION&&SESSION.user?SESSION.user.id:''); if(!tid) return;
  TM.busy=true; TM.draft=body; render();
- try{ const r=await SB.from('staff_messages').insert({teacher_id:tid,body:body}).select('id,teacher_id,sender_id,body,created_at,read_at').single(); if(r.error) throw r.error;
+ try{ const r=await SB.from('staff_messages').insert({teacher_id:tid,body:body}).select('id,teacher_id,sender_id,body,created_at,read_at').single(); if(state!==TM)return; if(r.error) throw r.error;
   TM.rows=(TM.rows||[]).concat([r.data]); TM.draft=''; TM.err=''; }
- catch(e){ TM.err='No se pudo enviar el mensaje. Intenta otra vez. · Could not send the message.'; }
+ catch(e){ if(state!==TM)return; TM.err='No se pudo enviar el mensaje. Intenta otra vez. · Could not send the message.'; }
  TM.busy=false; render();
 }
 function tmStart(){ if(TM.timer) return; TM.timer=setInterval(()=>{ if(tmStaff()&&document.visibilityState!=='hidden') tmLoad(true); },60000); setTimeout(()=>tmLoad(true),2500); }
@@ -3700,6 +3714,7 @@ async function submitFamilyRequest(event){
  return false;
 }
 function handleSession(event,session){
+ if(SESSION?.user?.id!==session?.user?.id) tmReset();
  SESSION=session||null;
  if(!session){
    if(typeof portalExit==='function') portalExit();
@@ -3771,6 +3786,7 @@ async function doSetPassword(ev){
  btn.disabled=false; return false;
 }
 async function signOutNow(){
+ tmReset();
  clearTimeout(pushTimer);
  try{ if(SESSION && remoteLoaded && wantsCloud() && !pushInFlight) await pushToSupabase(false); }catch(e){}
  try{ await SB.auth.signOut(); }catch(e){}
