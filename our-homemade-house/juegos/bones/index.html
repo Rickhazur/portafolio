@@ -1,62 +1,74 @@
 <!doctype html>
-<html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bone Detectives • Science Lab</title>
+<html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bone Detectives · Skate Lab</title>
 <style>
-*{box-sizing:border-box}body{background:#f5f3ea;color:#152e49;margin:0;font:17px/1.45 "Trebuchet MS",sans-serif}
-main{max-width:1120px;margin:auto;padding:14px}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-header{background:#102940;color:white;padding:10px 3%}
-button,input,select{font:inherit;color:inherit;border-radius:15px;border:2px solid #dbe3ea;padding:10px 14px;background:white;max-width:100%}
-button{cursor:pointer;font-weight:bold;min-height:44px;transition:background .18s}
-button:hover{background:#dbf8f1;border-color:#167061}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #f39b38;outline-offset:2px}
-header button,.primary{background:#ffda61;color:#142c49;border:none;box-shadow:0 3px #ce952a}
-header button{font-size:14px}
-article{display:grid;grid-template-columns:44% 56%;border-radius:26px;background:white;overflow:hidden;box-shadow:0 5px 22px #182d4212}
-figure{position:relative;margin:0;display:grid;place-items:center;min-height:410px;background:radial-gradient(ellipse at 50% 45%,#196575,#102a43 78%);isolation:isolate}
-figure:before{content:'';position:absolute;inset:0;background:linear-gradient(#acffff10 1px,transparent 1px),linear-gradient(90deg,#acffff10 1px,transparent 1px);background-size:25px 25px;z-index:-1}
-#visual{width:100%;position:relative}
-#visual>svg{display:block;width:100%;height:clamp(360px,65vh,540px);overflow:hidden!important}
-#visual #layer4,#visual #layer1{display:none!important}
-#visual #layer3{filter:drop-shadow(2px 5px 6px #0004)}
-#visual .lit{filter:drop-shadow(0 0 5px #69ffdf)}
-#visual .lit path,#visual path.lit{fill:#64f5d4!important;stroke:#215b71!important;stroke-width:.45px}
-#mascot{position:absolute;width:30%;bottom:0;right:0}
-section{align-self:center;padding:clamp(18px,3vw,36px)}
-h1,h2{font:bold clamp(28px,4vw,46px)/1.06 Georgia;margin:12px 0;color:#112c48}
-small{font:bold 12px Arial;letter-spacing:1.4px;color:#007367}
-p{margin:12px 0}
-nav{display:flex;gap:6px;align-items:center;margin:0 0 14px}
-nav button{flex:1;padding:0;min-width:0;font-size:14px;border-radius:12px}
-nav .now{background:#183555;color:white}nav .done,.right{background:#c7f4e6;color:#12594d;border-color:#74c4af}
-#work{display:grid;gap:9px;margin:16px 0}
-#work button{text-align:left}
-#note:not(:empty){background:#fff2c8;padding:12px;border-radius:14px;margin:12px 0}
-footer{margin-top:16px}
-details{margin:20px 0;padding:12px;font-size:15px}summary{font-weight:bold;cursor:pointer}
-dialog{border:none;border-radius:22px;width:min(700px,96vw);color:inherit;padding:20px}
-dialog::backdrop{background:#071930ba}
-#bones{display:grid;max-height:45vh;overflow:auto;gap:8px;margin-top:14px}
-#bones div{background:#f0f6f4;padding:12px;border-radius:12px}
-#bones strong{display:block;text-transform:capitalize}
-input{width:100%;accent-color:#008076}label{font-weight:bold}
-#pin{position:absolute;left:10px;top:10px;color:#adf9ed;background:#102940eb;border-radius:15px;padding:5px 10px;font-size:13px}
+*{box-sizing:border-box}
+body{margin:0;background:#fcf7e9;color:#193550;font:17px/1.42 'Trebuchet MS',system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:clamp(10px,2.3vw,28px)}
+header,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin-bottom:18px}header strong{font-size:21px;letter-spacing:-.6px}
+a{color:#17586a;font-weight:bold;font-size:14px}
+button{font:inherit;font-weight:700;cursor:pointer;border-radius:16px;color:inherit;background:white;border:2px solid #dae4e9;min-height:44px;padding:9px 14px;touch-action:manipulation}
+button:hover{border-color:#008681}button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #b24600;outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+nav{margin-bottom:14px;gap:6px}
+nav button{flex:1;background:#efe9da;border:0;font-size:15px}
+nav .on{background:#153a54;color:white}
+nav .complete{background:#c1ebdb;color:#135d50}
+article{display:grid;grid-template-columns:49% 51%;background:white;box-shadow:0 8px 32px #514a3512;border-radius:30px;overflow:hidden;border:1px solid #e3dfcf}
+figure{margin:0;position:relative;background:linear-gradient(#72cfe1,#c6f2ed 59%,#e7fbf5 80%,#91d7b5 80%);display:grid;place-items:center;isolation:isolate}
+#scene{width:100%;position:relative}
+svg{display:block;width:100%;height:clamp(440px,69vh,610px);overflow:hidden}
+#dots{position:absolute;inset:0;pointer-events:none}
+.dot{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);padding:0;background:#143e5e;color:white;border:3px solid white;box-shadow:0 3px 0 #21506b55,0 0 0 5px #ffffff66;width:36px;min-height:36px;font-size:16px;border-radius:50%}
+.dot.hit{background:#087668}.dot.focus{color:#12354c;background:#ffda51;box-shadow:0 0 0 7px #ffe78a99}
+section{padding:clamp(18px,3vw,40px);align-self:center}
+h1{font:900 clamp(30px,4.4vw,52px)/1.03 'Trebuchet MS',system-ui,sans-serif;letter-spacing:-1.5px;margin:12px 0}
+p{margin:12px 0}small{color:#076f6c;letter-spacing:1.5px;font:bold 12px system-ui}
+#voice{background:#fff6d3;border-color:#f7df94;font-size:14px}
+#tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+#tray button{font-size:16px;text-align:left;padding:10px}
+#tray .selected{background:#fff3b7;border-color:#e49a24}
+#tray .ok{background:#d9f6e7;color:#135e50;border-color:#7cd1ac}
+#tray.single{grid-template-columns:1fr}
+#hint{background:#eef8f4;padding:12px;border-radius:16px;display:flex;align-items:center;gap:10px;font-size:15px}
+#hint img{width:54px;height:62px;object-fit:contain}
+footer{margin-top:18px;flex-wrap:wrap}
+#go{background:#ffda55;border:0;box-shadow:0 4px #dc921e}
+#progress{font-weight:bold;font-size:14px}
+#slider{accent-color:#04796e;width:100%;height:36px}
+#tools{position:absolute;bottom:9px;width:100%;display:flex;justify-content:center;gap:6px}
+#tools button{background:#fffcf2;font-size:14px;border:0;padding:6px 12px;box-shadow:0 2px 5px #13304c25}
+details{padding:16px 4px;font-size:15px}summary{cursor:pointer;font-weight:bold}
 [hidden]{display:none!important}
-@media(max-width:650px){article{display:block}figure{min-height:0}#visual>svg{height:245px}main{padding:8px}nav{gap:2px;margin-bottom:8px}nav button{font-size:11px;border-width:1px;min-height:36px}body{font-size:16px}header{font-size:14px}header button{padding:6px 9px}#pin{font-size:10px}#mascot{max-width:100px}}
+.drag{position:fixed;pointer-events:none;z-index:5;transform:translate(-50%,-100%);padding:10px 15px;background:#ffdd61;border-radius:18px;font-weight:bold}
+@media(max-width:680px){article{display:block}header strong{font-size:17px}header{margin-bottom:10px}nav button{padding:4px;font-size:13px}nav{gap:4px;margin-bottom:8px}svg{height:345px}section{padding:15px}h1{font-size:29px;margin:6px 0}body{font-size:16px}#tray{gap:6px;margin:10px 0}#tray button{font-size:14px}#tools button{min-height:36px}#voice{padding:7px}header a{font-size:12px}.dot{width:32px;min-height:32px;font-size:14px}#hint img{width:40px;height:50px}}
 </style>
-<header><strong>✦ Science Lab</strong><div class="row"><button id="atlasBtn">206 bones</button><button id="sound">▶ Listen</button></div></header>
-<main><nav aria-label="Jump to a mission"></nav>
-<article><figure><div id="visual"></div><img id="mascot" src="../colores/assets/michi_feliz.webp" alt="Michi"><span id="pin"></span></figure>
-<section><small id="tag"></small><h1></h1><p id="story"></p><div id="work"></div><div id="note" role="status"></div>
-<footer><button id="back">← Back</button><button id="next" class="primary">Let's go →</button></footer></section></article>
-<details><summary>For families & teachers · Grade 4 • 3 short sessions</summary>
-<p>Start with bone growth and missions 1–4. Next time, recall the skull and ribs from memory, then try 5–10. Finish with the arm model and evidence challenge. Pick any number to revisit a mission. Progress is saved on this browser only.</p>
-<p>Hands-on model: overlap two cardboard strips. Use a fingertip as a pivot. Turn one strip. Try the same motion with a single stiff strip. Ask what the pivot represents and what a real arm needs to move. A hinge models bending but leaves out forearm rotation.</p>
-<p>Ask for a claim, evidence and reasoning. Look for a named structure, an observation about its shape, and an explanation of how that helps survival. Tomorrow ask for a new example without the picture. The atlas is for exploration and recall over several days.</p>
-<p>Practices part of <a href="https://www.nextgenscience.org/sites/default/files/evidence_statement/black_white/4%20LS%20Evidence%20Statements%20June%202015%20asterisks.pdf" target="_blank" rel="noopener">NGSS 4-LS1-1</a>. References: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction" target="_blank" rel="noopener">OpenStax Anatomy & Physiology</a> and <a href="https://kidshealth.org/en/parents/bones-muscles-joints.html" target="_blank" rel="noopener">Nemours KidsHealth</a>. Public domain skeleton by <a href="https://commons.wikimedia.org/wiki/File:Human_skeleton_front_-_no_labels.svg" target="_blank" rel="noopener">LadyofHats</a>. Synthetic US English narration with Kokoro.</p></details>
-<dialog><div class="row"><small>FIELD GUIDE</small><button id="close">Close ×</button></div><h2>My bone atlas</h2>
-<p>A typical adult has 80 bones in the central skeleton and 126 in the limbs and their supports. Some bones fuse as you grow. Your count can be different!</p>
-<select aria-label="Region" id="region"></select><p><input type="search" id="search" placeholder="Find a bone or a job…" aria-label="Search bones"></p>
-<div class="row"><b id="total"></b><button id="recall">Quiz me</button></div><div id="bones"></div></dialog>
-</main>
-<script src="course.js"></script><script src="lab.js"></script></html>
+<main>
+<header><strong>✦ Bone Detectives</strong><a href="advanced.html">Advanced lab ↗</a></header>
+<nav aria-label="Mission steps"></nav>
+<article>
+<figure><div id="scene"><svg viewBox="0 0 440 550" role="img" aria-label="An articulated skeleton on a skateboard">
+<defs>
+<linearGradient id="bone" x2=".9" y2=".3"><stop stop-color="#ffd3a1"/><stop offset=".4" stop-color="#fffdf2"/><stop offset="1" stop-color="#ffe3bc"/></linearGradient>
+<linearGradient id="shell" x2=".3" y2="1"><stop stop-color="#ff9573"/><stop offset="1" stop-color="#e74a4e"/></linearGradient>
+<pattern id="stripe" width="32" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="32" height="20" fill="#fff5d1"/><rect width="16" height="20" fill="#ff765d"/></pattern>
+</defs>
+<circle cx="365" cy="74" r="45" fill="#fff5ad"/>
+<path fill="#ffffffad" d="M-10 102q12-25 33-22a34 34 0 0 1 66 4q22-4 33 18zM310 167q8-18 24-16a30 30 0 0 1 58-3q26-2 34 19z"/>
+<path fill="#80c7bb" d="M0 333Q88 208 170 330Q350 210 440 302V465H0Z"/>
+<path fill="#429c90" d="M0 354Q57 311 142 372Q383 262 440 346V450H0Z"/>
+<path fill="#ffca90" stroke="#fff2c3" stroke-width="7" d="M-8 310Q52 447 149 427H306Q400 428 449 317V553H-8Z"/>
+<path fill="#e4aa84" d="M0 435L440 456V550H0Z"/>
+<ellipse cx="220" cy="481" rx="150" ry="12" fill="#a8635e55"/>
+<g id="model"></g></svg><div id="dots"></div></div><div id="tools"></div></figure>
+<section><div class="line"><small id="tag"></small><button id="voice">▶ Listen</button></div>
+<h1></h1><p id="copy"></p><div id="tray"></div>
+<div id="hint"><img src="../colores/assets/michi_feliz.webp" alt="Michi"><span role="status" id="msg"></span></div>
+<footer><span id="progress"></span><button id="go"></button></footer></section>
+</article>
+<details><summary>Grown-ups · Grade 4 lesson guide</summary>
+<p>Allow 20–30 minutes. Ask your scientist to predict which parts protect organs and which parts let a skater move. Compare a straight leg and a bent leg. Use two cardboard strips joined with a fingertip to model a hinge.</p>
+<p>Listen for a claim, something the child actually observed, and a reason it helps the body. Tomorrow, ask for a different example. The simplified front and side models are not to scale. The advanced lab includes the adult bone atlas, growth, marrow and hearing.</p>
+<p>Practices structure and function and evidence-based reasoning from NGSS 4-LS1-1. Synthetic US English audio. Mission progress lasts for this visit.</p></details>
+</main><script src="skate.js"></script></html>
