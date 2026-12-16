@@ -921,21 +921,35 @@ function ptInteractive(kid){
  </div></section>`;
 }
 function ptScienceShelf(){
- return `<section class="mlsec" aria-label="Science in English" data-lib="science">
+ return `<section class="mlsec" data-lib="science" aria-label="Science in English">
  <style>
- .boneCase{display:flex;align-items:center;flex-wrap:wrap-reverse;width:100%;background:linear-gradient(120deg,#182651,#103551);color:white;font:inherit;text-align:left;border:0;border-radius:26px;overflow:hidden;box-shadow:0 6px #067d86;cursor:pointer;margin:14px 0}
- .boneCase:focus-visible{outline:4px solid #ee8530;outline-offset:6px}
- .boneCase>span{flex:1 1 260px;padding:24px;display:grid;justify-items:start;gap:10px}
- .boneCase strong{font:bold clamp(28px,4vw,48px)/1.04 Georgia,serif;color:white}
- .boneCase b{background:#ffdb70;color:#17284d;border-radius:30px;padding:12px 19px}
- .boneCase:hover b{background:white}
- .boneCase small{letter-spacing:2px;color:#80f4e2;font:bold 12px Arial}
- .boneCase i{flex:1 1 240px;position:relative;background:url(juegos/bones/cover.svg) center/cover;min-height:180px;align-self:stretch}
- .boneCase img{position:absolute;bottom:0;right:0;width:32%;height:67%;object-fit:contain;object-position:bottom}
- </style><div class="mlhead"><h2>Science Lab</h2><p>Science in English</p></div>
- <button type="button" class="boneCase" data-ic-open="bones" onclick="Portal.go('bones')"><span><small>CASE 01 · HUMAN BODY</small><strong>Bone Detectives</strong>Explore the skeletal system with Michi. Can you build an arm that bends?<b>Start mission →</b></span><i aria-hidden="true"><img src="juegos/colores/assets/michi_feliz.webp" alt=""></i></button>
- <button type="button" class="boneCase" style="background:#552146;box-shadow:0 6px #bf3156" data-ic-open="heart" onclick="Portal.go('heart')"><span><small style="color:#ffd68a">CASE 02 · HUMAN BODY</small><strong>Ruby’s Heart Lab</strong>Power a heartbeat, deliver oxygen and test a running heart.<b>Start mission →</b></span><i style="background:radial-gradient(circle,#fff4ba,#ff997b)"><img style="width:100%;height:94%;object-position:center" src="juegos/heart/ruby.svg" alt=""></i></button>
- <button type="button" class="boneCase" style="background:#075958;box-shadow:0 6px #113d47" data-ic-open="lungs" onclick="Portal.go('lungs')"><span><small style="color:#ffdf80">CASE 03 · HUMAN BODY</small><strong>Team Body</strong>How does a breath help you run? Deliver oxygen and fuel with Ruby.<b>Start mission →</b></span><i style="background:#8ae0cf url(juegos/lungs/team.svg) center/contain no-repeat"></i></button></section>`;
+ .sciBox{border-radius:24px;background:#f1f8f5;border:1px solid #bcdbd3;overflow:hidden;color:#10354a;margin:18px 0}
+ .sciBox summary{display:flex;align-items:center;gap:20px;cursor:pointer;padding:24px clamp(16px,3vw,40px);background:radial-gradient(circle at 12% 0%,#237a79,transparent 45%),#10384a;color:#fff;list-style:none;flex-wrap:wrap}
+ .sciBox summary::-webkit-details-marker{display:none}
+ .sciBox summary:focus-visible,.sciGrid button:focus-visible{outline:4px solid #ef9243;outline-offset:-5px}
+ .sciBox summary>span{flex:1 1 185px}
+ .sciBox small{display:block;font:bold 12px system-ui;letter-spacing:1.3px;color:#a3fae6}
+ .sciBox summary strong{display:block;font:bold clamp(30px,4vw,46px)/1.15 Georgia;margin:4px 0;color:white}
+ .sciBox summary b{background:#ffdb74;color:#123948;padding:12px 20px;border-radius:28px}
+ .sciBox summary b:after{content:"Open lab  ＋"}
+ .sciBox[open] summary b:after{content:"Close lab  −"}
+ .sciBox summary img{width:clamp(78px,12vw,130px);filter:drop-shadow(0 6px 6px #09253e55)}
+ .sciGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:15px;padding:16px}
+ .sciGrid button{display:flex;flex-direction:column;text-align:left;font:inherit;cursor:pointer;overflow:hidden;background:white;border:1px solid #c3dcd7;border-radius:18px;padding:0 0 16px;color:#143848;gap:9px}
+ .sciGrid button:hover{border-color:#087c72;box-shadow:0 6px 15px #154c4620}
+ .sciGrid img{display:block;width:100%;height:145px;object-fit:contain;background:#12264d}
+ .sciGrid button>*:not(img){margin-inline:16px}
+ .sciGrid small,.sciGrid b{color:#08675f}
+ .sciGrid strong{font:bold 23px Georgia}
+ .sciGrid b{margin-top:auto;padding-top:6px}
+ </style>
+ <details class="sciBox" ontoggle="PT.scienceOpen=this.open" ${PT.scienceOpen?'open':''}>
+ <summary><img src="juegos/heart/ruby.svg" alt=""><span><small>GRADE 4 · IN ENGLISH</small><strong>Science Lab</strong>The human body · 3 investigations</span><b aria-hidden="true"></b></summary>
+ <div class="sciGrid">
+ <button type="button" data-ic-open="bones" onclick="Portal.go('bones')"><img src="juegos/bones/cover.svg" alt=""><small>01 · BONES & JOINTS</small><strong>Bone Detectives</strong><span>Build a skeleton and test how bending a knee helps a skater.</span><b>Build with Michi →</b></button>
+ <button type="button" data-ic-open="heart" onclick="Portal.go('heart')"><img style="background:#ffe3b7" src="juegos/heart/ruby.svg" alt=""><small>02 · CIRCULATION</small><strong>Ruby’s Heart Lab</strong><span>Trace a blood cell’s trip and compare heartbeats at rest and on a run.</span><b>Follow Ruby →</b></button>
+ <button type="button" data-ic-open="lungs" onclick="Portal.go('lungs')"><img style="background:#a9ebde" src="juegos/lungs/team.svg" alt=""><small>03 · BODY SYSTEMS</small><strong>Inside Max</strong><span>Find out how a breath and a bite of breakfast help Max run.</span><b>Investigate Max →</b></button>
+ </div></details></section>`;
 }
 function ptLungs(k){
  const title='Team Body',sub='Science in English · How organs work together';
