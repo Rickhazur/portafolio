@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team Body • Science Lab</title><link rel="stylesheet" href="team.css">
+<header><div><strong>Team Body</strong><span> / Science Lab</span></div><a href="index.html">Investigate Max</a><button id="voice">▶ Listen</button></header>
+<main><nav aria-label="Experiments"></nav>
+<article>
+<figure>
+<svg id="body" viewBox="0 0 480 530" role="img" aria-label="A front view of a child with a brain, breathing tubes, lungs, heart, diaphragm, digestive organs and leg muscles.">
+<defs>
+<linearGradient id="skin" x2=".7" y2="1"><stop stop-color="#ffcb98"/><stop offset="1" stop-color="#d78059"/></linearGradient>
+<linearGradient id="pink" x2=".3" y2="1"><stop stop-color="#ffb1a4"/><stop offset="1" stop-color="#f1657e"/></linearGradient>
+<linearGradient id="shirt" x2=".8" y2="1"><stop stop-color="#276695"/><stop offset="1" stop-color="#1b315c"/></linearGradient>
+<path id="airway" d="M240 95L240 173Q238 184 199 204"/>
+<path id="airway2" d="M240 95L240 173Q245 186 281 204"/>
+<path id="return" d="M207 416C206 320 178 278 232 208L232 228Q184 241 199 204"/>
+<path id="supply" d="M199 204Q221 180 251 208L251 228C303 190 293 270 269 305S218 343 207 416"/>
+<path id="foodway" d="M240 111L254 247Q305 265 253 284Q216 285 234 305L259 305"/>
+<path id="fuel" d="M259 305Q187 327 206 272Q235 263 232 208L232 228Q184 241 199 204Q221 180 251 208L251 228C303 190 293 270 269 305S218 343 207 416"/>
+</defs>
+<circle cx="240" cy="258" r="200" fill="#ffffff40"/><ellipse cx="240" cy="500" rx="135" ry="13" fill="#206c7029"/>
+<g stroke="#563143" stroke-width="3" stroke-linejoin="round">
+<path fill="url(#skin)" d="M218 112V139L172 154 115 298Q111 327 138 322L179 236 175 352 191 481H218L241 358 262 481H290L305 355 301 236 342 322Q370 327 365 298L308 154 262 139V112Z"/>
+<path d="M175 321L305 321 310 393 253 396 241 364 227 396 170 393Z" fill="#7655b4"/>
+<path d="M213 136Q240 157 267 136Q309 138 332 197L300 216 297 202 309 325Q240 338 171 325L183 202 180 216 148 197Q171 142 213 136Z" fill="url(#shirt)"/>
+<path d="M188 474L221 474 220 496H155Q148 478 188 474ZM292 474L259 474 260 496H325Q332 478 292 474Z" fill="#ffb834"/>
+<circle cx="240" cy="76" r="58" fill="url(#skin)"/>
+<path fill="#392840" d="M183 89Q155 51 185 35Q187 5 222 14Q259-8 279 17Q324 29 296 87L281 53 231 64 198 53Z"/>
+<path fill="none" stroke-linecap="round" d="M226 111Q240 122 254 111"/>
+</g>
+<g fill="#35253c"><ellipse cx="218" cy="89" rx="5" ry="7"/><ellipse cx="262" cy="89" rx="5" ry="7"/></g>
+<g id="brain" data-part="brain"><path d="M240 67Q211 81 206 62Q188 54 203 40Q201 27 220 29Q227 16 240 27Q255 15 263 30Q281 28 279 43Q294 58 274 64Q265 81 240 67Z" fill="url(#pink)" stroke="#b34566" stroke-width="3"/><path d="M240 27V66M211 44Q228 37 226 53M259 39Q250 51 267 54M212 64L219 54" stroke="#c64b6c" fill="none" stroke-width="3"/></g>
+<g id="lungs" data-part="lungs">
+<path fill="url(#pink)" d="M230 162C204 142 181 214 189 235Q204 228 230 220Z M250 162C276 142 299 214 291 235Q276 228 250 220Z"/>
+<path d="M240 147V177L205 201M240 177L275 201M215 195L214 214M265 195L269 214" fill="none" stroke="#fff4d4" stroke-linecap="round" stroke-width="7"/>
+</g>
+<path d="M240 101V162" stroke="#fff8d7" stroke-width="10" opacity=".7" stroke-linecap="round"/>
+<path id="diaphragm" data-part="diaphragm" d="M182 248Q240 207 298 248" stroke="#ffd446" stroke-linecap="round" stroke-width="10" fill="none"/>
+<g id="gut" data-part="gut">
+<path d="M248 250V270Q239 286 261 287Q289 287 280 264Q276 257 258 262V250Z" fill="#ffaca3"/>
+<path d="M190 275Q183 244 241 253Q254 271 190 281Z" fill="#ce7745" stroke="#ffc580" stroke-width="2"/>
+<path d="M219 293H268Q281 300 268 306H218Q204 312 218 318H265" stroke="#ffb87c" stroke-linecap="round" stroke-width="9" fill="none"/>
+</g>
+<path id="muscle" data-part="muscle" d="M191 400Q206 378 220 402L208 454Q194 456 191 400" fill="#f04c65" stroke="#b3244b" stroke-width="3"/>
+<g id="vessels" fill="none" stroke-width="6" stroke-linecap="round"><use href="#return" stroke="#5541b4"/><use href="#supply" stroke="#e11344"/></g>
+<g id="heart" data-part="heart"><path fill="#644de2" stroke="#fff" stroke-width="2" d="M242 203C219 178 200 220 242 239Z"/><path fill="#ee204b" stroke="#fff" stroke-width="2" d="M242 203C267 178 285 220 242 239Z"/></g>
+<g id="motion" pointer-events="none"></g><g id="labels"></g>
+</svg>
+<div id="zoom" hidden></div><div id="legend"></div><button id="pause">Ⅱ Pause</button>
+</figure>
+<section><small></small><h1></h1><p id="story"></p><div id="work"></div>
+<div id="hint"><img src="../heart/ruby.svg" alt="Ruby"><div role="status" id="msg"></div></div>
+<footer><button id="back">← Back</button><button id="next">Next →</button></footer></section>
+</article><details><summary>Family & teacher guide · Grade 4</summary>
+<p>Allow 20–25 minutes. Ask the child to trace two different journeys to the same muscle. What arrives from the lungs? What arrives from food? Why do both need moving blood? Look for a claim, a detail observed in the model and an explanation connecting two organs.</p>
+<p>This is a simplified model. It shows selected vessels and a single leg muscle. The body uses both lungs. Blood is always red. Purple shows lower oxygen. The supply game uses pretend units, not medical measurements. No exercise or breath holding is required.</p>
+<p>Practices structure, function and evidence under NGSS 4-LS1-1. Read more about <a href="https://www.nhlbi.nih.gov/health/lungs/breathing" target="_blank" rel="noopener">breathing</a> and <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works" target="_blank" rel="noopener">digestion</a>. Synthetic US English audio. Progress lasts for this visit.</p>
+</details></main><script src="team.js"></script></html>

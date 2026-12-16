@@ -223,4 +223,5 @@ function win(){
  btn('Visit Ruby’s Heart Lab',()=>location.href='../heart/index.html')
  ready('Play again',()=>{complete.clear();go(0)})
 }
-pauseText();go(location.hash==='#swap'?2:0);requestAnimationFrame(frame)
+if(!document.currentScript.hasAttribute('data-guided'))go(location.hash==='#swap'?2:0)
+requestAnimationFrame(frame)
