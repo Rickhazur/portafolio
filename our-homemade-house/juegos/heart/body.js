@@ -93,6 +93,32 @@ function follow(paths,cell=false,oxygen=false){
  }
  frame(start)
 }
+function circulation(){
+ const root=$('#moving')
+ const paths=['M115 342H103'+$('#vein').getAttribute('d')+'L139 181'+$('#pulm').getAttribute('d'),$('#return').getAttribute('d')+'L160 181'+$('#artery').getAttribute('d'),'M304 82V231L300 280','M389 82V231L400 280']
+ const dots=[]
+ paths.forEach((d,i)=>{
+  const ns='http://www.w3.org/2000/svg',p=document.createElementNS(ns,'path')
+  p.setAttribute('d',d);p.setAttribute('fill','none');root.append(p)
+  const length=p.getTotalLength(),n=i<2?11:4
+  for(let j=0;j<n;j++){
+   const dot=document.createElementNS(ns,'circle')
+   dot.setAttribute('fill',i%2?'#ec154c':'#4333ae');dot.setAttribute('stroke','white');dot.setAttribute('stroke-width','2');dot.setAttribute('r',i<2?4.8:6)
+   root.append(dot)
+   dots.push(t=>{const a=p.getPointAtLength(length*((j/n+t/(i<2?6:3))%1));dot.setAttribute('cx',a.x);dot.setAttribute('cy',a.y)})
+  }
+ })
+ let stopped=quiet,t=0,last=performance.now()
+ const pause=btn(stopped?'▶ Play blood flow':'Ⅱ Pause blood flow',b=>{stopped=!stopped;b.textContent=stopped?'▶ Play blood flow':'Ⅱ Pause blood flow'})
+ function update(now){
+  if(!root.isConnected)return
+  if(!stopped)t+=Math.min(60,now-last)/1000
+  last=now;dots.forEach(fn=>fn(t))
+  $('#little').style.transform='scale('+(1-.14*Math.max(0,Math.sin(t*5)))+')'
+  mark=requestAnimationFrame(update)
+ }
+ update(last)
+}
 function bodyLesson(trip=false,i=0){
  anatomy()
  const sequence=trip?tripFrames:beatFrames
@@ -110,7 +136,14 @@ function bodyLesson(trip=false,i=0){
  ]
  const closeUp=[null,'M317 85V145','M317 145V232','M317 232L304 283',null,'M404 85V145','M404 145V232','M404 232L412 283',null]
  if(trip&&closeUp[i])paths[i].push(closeUp[i])
- follow(paths[i],trip,trip&&i>=4&&i<=7)
+ if(!trip&&!i){
+  cancelAnimationFrame(mark)
+  $('#little').getAnimations().forEach(a=>a.cancel())
+  ask('Follow the blood','The heart pumps blood to the lungs to pick up oxygen. Blood returns to the heart, which sends it to your muscles. Follow the moving dots back to the heart.','Purple = less oxygen · Red = more','circulate')
+  feedback.textContent='Real blood is always red. The lungs add oxygen and remove carbon dioxide. The close-up shows the same heart.'
+  circulation()
+  btn('Explore the air sacs ↗',()=>location.href='../lungs/index.html#swap')
+ }else follow(paths[i],trip,trip&&i>=4&&i<=7)
  $('#back').hidden=!trip&&!i
  $('#back').onclick=()=>i?bodyLesson(trip,i-1):go(2)
  if(i)btn('↻ Replay this step',()=>bodyLesson(trip,i))
