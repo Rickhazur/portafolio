@@ -50,8 +50,8 @@ function go(n){
  heart.querySelectorAll('.active').forEach(x=>x.classList.remove('active'))
  panel.replaceChildren();panel.className='';feedback.textContent='';next.hidden=true
  $('#back').hidden=!n;$('#back').onclick=()=>go(n-1)
- $('#ruby').hidden=n!==0;heart.hidden=n===3||n===4
- demo.hidden=!heart.hidden;demo.replaceChildren()
+ $('#ruby').hidden=n!==0;heart.toggleAttribute('hidden',n===3||n===4)
+ demo.hidden=n!==3&&n!==4;demo.replaceChildren()
  $('#label').textContent='MISSION '+(n+1)+' OF 6   /   GRADE 4'
  $('nav').replaceChildren()
  titles.forEach((t,i)=>{const b=btn(t,()=>go(i),$('nav'));b.className=n===i?'now':finished.has(i)?'done':'';if(n===i)b.setAttribute('aria-current','step')})
@@ -114,21 +114,81 @@ function valve(){
  })
 }
 function route(){
- ask('Deliver oxygen!','Ruby just delivered oxygen to your muscles. Where does she go next? Choose each stop.','Follow the loop · 0 / 4','route')
- const stations=['Right heart','Lungs','Left heart','Body']
- const why=['The right side receives blood from your body. Where can Ruby collect oxygen?','Ruby drops off carbon dioxide and picks up oxygen. Which pump sends her to your muscles?','The left side pumps oxygen-rich blood out through the aorta. Who needs that oxygen?','Delivery complete! Body → right heart → lungs → left heart → body.']
- let k=0
- demo.innerHTML='<div class="stop filled">Body · oxygen delivered</div>'+stations.map((_,i)=>'<div class="stop">↓ Stop '+(i+1)+'</div>').join('')
- panel.className='grid'
- for(const i of [2,3,0,1])btn(stations[i],b=>{
-  if(k!==i){feedback.textContent=['Start with the side that receives blood from your body.','Find the place where you breathe in oxygen.','Go to the opposite side of the heart.','The muscles are waiting.'][k];return}
-  const slot=demo.children[k+1];slot.className='stop filled';slot.textContent='↓ '+stations[i]+[' · oxygen low',' · oxygen loaded',' · oxygen high',' · oxygen delivered'][i]
-  demo.querySelector('img')?.remove()
-  const ruby=new Image();ruby.src='ruby.svg';ruby.alt='Ruby';ruby.width=32;ruby.height=27;slot.prepend(ruby)
-  if(!quiet)slot.animate([{transform:'translateY(-15px)',opacity:.1},{transform:'none',opacity:1}],360)
-  feedback.textContent=why[k++];b.className='yes';b.disabled=true;$('#caption').textContent='Follow the loop · '+k+' / 4'
-  if(k===4){done();btn('Rebuild the route',()=>go(3))}
- })
+ const narration=["Ruby is a red blood cell. She just gave oxygen to your leg muscles to help you run. Now she needs more. Follow the arrows with Ruby!","Blood travels from your muscles back to the right side of your heart. It enters the right atrium and fills the right ventricle. Squeeze! The heart sends Ruby to the lungs.","Take a breath. Oxygen from the air moves into your blood. Ruby picks it up here in the lungs. Carbon dioxide moves out of the blood, ready for you to breathe out.","Ruby carries oxygen from your lungs back to the left side of your heart. Blood enters the left atrium and fills the left ventricle. This strong pump sends blood to your body.","Ruby delivers oxygen to your muscles. They use it to release energy so you can move. Then the blood returns to the right side of the heart. The trip starts again!","Your turn! Start at the muscles. Choose where Ruby travels next. Remember, the heart pumps the blood, and the lungs supply oxygen."]
+ const titles=['Ruby needs a refill','First, the right side','A breath of oxygen','Back to the heart','Delivery complete!']
+ const captions=['Muscles used oxygen','Right side → lungs','Oxygen picked up!','Left side → body','Oxygen delivered!']
+ const tips=['Blood moves in a loop. Ruby stays in the blood the whole time.','The top room receives blood. The bottom room squeezes it out toward the lungs.','The little O₂ bubble stands for oxygen. Watch Ruby carry it back to the heart.','One heart, two pumps. The right side sends blood to the lungs. The left side sends it to the body.','Trace it with your finger. Body → right heart → lungs → left heart → body.']
+ const labels=['Leg muscles','Right heart','Lungs','Left heart']
+ const paths=['M210 342C40 342 39 190 168 190L168 241','M168 241C36 241 43 70 210 70','M210 70C378 70 384 190 252 190L252 241','M252 241C381 241 376 342 210 342']
+ demo.innerHTML=`<svg viewBox="0 0 420 414" role="img" aria-label="Blood flows from leg muscles to the right heart, through the lungs, back to the left heart and out to the muscles." style="display:block;width:100%;height:clamp(330px,56vh,460px)">
+ <rect x="3" y="3" width="414" height="408" rx="36" fill="#fffaf0" fill-opacity=".94"/>
+ <g fill="none" stroke-width="13" stroke-linecap="round">${paths.map((p,i)=>'<path id="road'+i+'" d="'+p+'" stroke="'+(i<2?'#5961ae':'#ea4361')+'"/>').join('')}</g>
+ <g stroke="white" stroke-width="3.5" fill="none" stroke-linejoin="round">
+ <path d="M80 299l-1-10 10 2M91 115l4-11 10 2M315 106l10-2 4 11M331 291l10-2-1 10"/>
+ </g>
+ <g fill="#ff9da2" stroke="#b6475e" stroke-width="3"><path d="M201 48C173 23 136 111 169 104L200 94Z"/><path d="M219 48C247 23 284 111 251 104L220 94Z"/></g>
+ <path d="M210 36V62L185 82M210 62L235 82" fill="none" stroke="#8d3752" stroke-width="7" stroke-linecap="round"/>
+ <path d="M210 174C153 126 74 206 210 279Z" fill="#646bc0"/><path d="M210 174C267 126 346 206 210 279Z" fill="#e13455"/>
+ <path d="M210 172V278M134 212H286" stroke="white" stroke-width="5"/>
+ <path d="M151 340Q210 303 269 340Q210 377 151 340" fill="#e95366" stroke="#9e2c49" stroke-width="3"/>
+ <path d="M167 340H253M181 334H239M181 346H239" stroke="#ffb492" stroke-width="3"/>
+ <g font-family="system-ui" font-weight="800" font-size="19" fill="#39254d" text-anchor="middle">
+ <text x="210" y="27">Lungs</text><text x="147" y="146">Right</text><text x="273" y="146">Left</text>
+ <text x="210" y="300">One heart</text><text x="210" y="390">Leg muscles</text>
+ </g>
+ <g id="traveler"><image href="ruby.svg" x="-30" y="-26" width="60" height="52"/>
+ <g id="oxygen"><circle cx="26" cy="-15" r="17" fill="#a1f7e8" stroke="#226565" stroke-width="2"/><text x="26" y="-10" text-anchor="middle" font-size="15" font-weight="bold" fill="#123e47">O₂</text></g></g></svg>`
+ demo.firstElementChild.classList.add('journey')
+ const ruby=$('#traveler'),oxygen=$('#oxygen')
+ let moving=false
+ function place(n,animate,after=()=>{}){
+  cancelAnimationFrame(mark)
+  const line=$('#road'+Math.max(0,n-1)),start=performance.now()
+  const duration=animate&&!quiet?1350:0
+  moving=!!duration
+  function tick(now){
+   const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1
+   const pos=line.getPointAtLength((n?t:0)*line.getTotalLength())
+   ruby.setAttribute('transform','translate('+pos.x+' '+pos.y+')')
+   oxygen.style.display=(n===2&&t===1||n===3||n===4&&t<1)?'':'none'
+   if(t<1)mark=requestAnimationFrame(tick)
+   else{moving=false;after()}
+  }
+  tick(start)
+ }
+ function teach(i,animate=true){
+  panel.replaceChildren();panel.className='';next.hidden=true
+  $('#label').textContent='RUBY’S JOURNEY  /  '+(i+1)+' OF 5'
+  ask(titles[i],narration[i],captions[i],'trip'+i)
+  feedback.textContent=tips[i]
+  $('#back').onclick=()=>i?teach(i-1,false):go(2)
+  place(i,animate,()=>{
+   if(i)btn('↻ Watch this step again',()=>teach(i))
+   ready(['Follow Ruby →','To the lungs →','Follow the oxygen →','To the muscles →','My turn →'][i],()=>i===4?practice():teach(i+1))
+  })
+ }
+ function practice(){
+  panel.replaceChildren();panel.className='grid';next.hidden=true
+  $('#label').textContent='YOUR TURN  /  TRACE THE LOOP'
+  ask('Where to next?',narration[5],'Start at the muscles','trip5')
+  $('#back').onclick=()=>teach(0,false)
+  place(0,false)
+  let k=0
+  const hints=['Which side receives blood from the body?','Where does oxygen from the air enter the blood?','Which side pumps oxygen-rich blood out to the body?','Which part needs oxygen to help you run?']
+  feedback.textContent=hints[0]
+  for(const i of [3,1,0,2])btn(labels[i],b=>{
+   if(moving||k>=4)return
+   if(i!==(k+1)%4){feedback.textContent='Try again. '+hints[k];return}
+   b.className='yes';b.disabled=true
+   $('#caption').textContent='Traveling to '+labels[i].toLowerCase()+'…'
+   place(++k,true,()=>{
+    $('#caption').textContent=captions[k]
+    feedback.textContent=k===4?tips[4]:hints[k]
+    if(k===4){done();btn('Play again',practice)}
+   })
+  })
+ }
+ teach(0)
 }
 
 function race(){

@@ -29,6 +29,7 @@ footer{margin-top:20px;flex-wrap:wrap}
 #next,.main{background:#ae1848;color:white;border-color:#ae1848;box-shadow:0 4px #761534}
 #next{margin-left:auto}
 #demo{width:90%;text-align:center}
+@media(max-width:680px){#demo .journey{height:235px!important}}
 #demo h2{margin:6px}
 .room.active{stroke:#ffe451;stroke-width:10;filter:brightness(1.2)}
 #pump{transform-box:fill-box;transform-origin:center}
