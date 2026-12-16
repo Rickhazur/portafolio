@@ -5,7 +5,7 @@ const player=new Audio(),sound=$('#sound'),quiet=matchMedia('(prefers-reduced-mo
 let current=0,voice='meet',narrate=false,timer,reset,mark,loop,selectRoom
 const finished=new Set()
 const titles=['Beat','Rooms','Valves','Route','Race','Prove']
-const steps=[meet,rooms,valve,route,race,prove]
+const steps=[()=>bodyLesson(),rooms,valve,()=>bodyLesson(true),race,prove]
 function play(){
  player.src='audio/'+voice+'.mp3'
  player.play().catch(e=>{if(e.name!=='AbortError')sound.textContent='Retry audio'})
@@ -113,7 +113,7 @@ function valve(){
   squeeze.className='main';feedback.textContent='Test your prediction. Watch the gold doors change position.'
  })
 }
-function route(){
+function route(practiceOnly=false){
  const narration=["Ruby is a red blood cell. She just gave oxygen to your leg muscles to help you run. Now she needs more. Follow the arrows with Ruby!","Blood travels from your muscles back to the right side of your heart. It enters the right atrium and fills the right ventricle. Squeeze! The heart sends Ruby to the lungs.","Take a breath. Oxygen from the air moves into your blood. Ruby picks it up here in the lungs. Carbon dioxide moves out of the blood, ready for you to breathe out.","Ruby carries oxygen from your lungs back to the left side of your heart. Blood enters the left atrium and fills the left ventricle. This strong pump sends blood to your body.","Ruby delivers oxygen to your muscles. They use it to release energy so you can move. Then the blood returns to the right side of the heart. The trip starts again!","Your turn! Start at the muscles. Choose where Ruby travels next. Remember, the heart pumps the blood, and the lungs supply oxygen."]
  const titles=['Ruby needs a refill','First, the right side','A breath of oxygen','Back to the heart','Delivery complete!']
  const captions=['Muscles used oxygen','Right side → lungs','Oxygen picked up!','Left side → body','Oxygen delivered!']
@@ -171,7 +171,7 @@ function route(){
   panel.replaceChildren();panel.className='grid';next.hidden=true
   $('#label').textContent='YOUR TURN  /  TRACE THE LOOP'
   ask('Where to next?',narration[5],'Start at the muscles','trip5')
-  $('#back').onclick=()=>teach(0,false)
+  $('#back').onclick=()=>bodyLesson(true,8)
   place(0,false)
   let k=0
   const hints=['Which side receives blood from the body?','Where does oxygen from the air enter the blood?','Which side pumps oxygen-rich blood out to the body?','Which part needs oxygen to help you run?']
@@ -188,7 +188,8 @@ function route(){
    })
   })
  }
- teach(0)
+ if(practiceOnly)practice()
+ else teach(0)
 }
 
 function race(){
